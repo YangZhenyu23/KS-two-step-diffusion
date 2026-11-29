@@ -39,6 +39,7 @@
 
 ### 变更
 
+- **`final/杨振宇.md`**：写入杨振宇负责的引言、KPP 和双参数。引言按不变测度、粒子交互法、DeepParticle 的泛化、最优传输开销和 MeanFlow 粗运加重修来写。KPP 含方程、不变测度的用途、与 Keller–Segel 的网络差别，以及 \(W_2\) 曲线、热力图、特征值收敛三张图。双参数写连续依赖和 two-step 是否仍适用，以及 200 格上的抽样。`结构.md` 只更新认领
 - **同步纪律**：每一版都留在本地工作目录，并在同一轮用 `sync.ps1` 推到 GitHub。`final/` 的稿和 Beamer 草稿同样适用。推送之后不删本地文件
 - **`final/`**：终稿演讲的工作目录。Beamer 草稿从 `slides/` 移到 `final/beamer/`。共同稿是 `final/结构.md`。`杨振宇.md`、`刘嘉林.md`、`彭博洋.md` 各自独占，写进 `.cursor/rules/final-presentation-ownership.mdc`：AI 不得改另外两份个人稿
 - **`personal/harry-two-day-notes/`**：11 月 18 日与 11 月 20 日写给 Harry 的笔记、报告、草稿和讨论记录从 `docs/` 移入此目录，并注明与代码主体和终稿无关，之后默认不读。图仍留在 `results/`，笔记里的图片路径改为上两级
