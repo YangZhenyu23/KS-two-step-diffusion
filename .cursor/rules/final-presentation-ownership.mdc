@@ -8,7 +8,7 @@ alwaysApply: true
 `final/` 里只有四份工作用 Markdown：
 
 - `final/结构.md`：全组可以改。只放演讲结构、每章要讲什么、认领人。
-- `final/杨振宇.md`：只属于杨振宇。
+- `final/杨振宇.md` 和 `final/杨振宇/`：只属于杨振宇。演讲稿、英文稿和 Beamer 提纲都在这个目录里。
 - `final/刘嘉林.md`：只属于刘嘉林。
 - `final/彭博洋.md`：只属于彭博洋。
 
