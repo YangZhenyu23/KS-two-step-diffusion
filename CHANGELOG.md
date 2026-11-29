@@ -17,6 +17,7 @@
 
 ### 新增
 
+- **`docs/求职项目材料-两步扩散.md`**：给简历 skill 的履历库材料，不是简历正文。课程写成香港大学人工智能硕士 ARIN7600，口头报告日 2026-11-27。主数字用充分训练的 38.4%，并标明 27.1% 旧基线与已作废的 μ Hölder 不可引用。未改终稿和个人稿
 - **`slides/final_report.tex`**：ARIN7600 约 40 分钟的 Beamer。六段：引言、DeepParticle、两步扩散、三个方程（Keller–Segel、KPP、Fokker–Planck）、\((\sigma,\mu)\) 连续性、future work。数字取自组内终稿；不同实验的直方图 \(W_2\) 分开报，不横比。Kolmogorov 一节标明是单种子的临时结果
 - **`kpp_ks/`**：并入当前可运行的 KPP 二维/三维两步扩散，以及 `example/` 里的 KS 基础训练。保留源码、训练权重、损失和指标；粒子云、重复备份、压缩包、原论文 PDF 和 MeanFlow 演示 gif 不入库。入口见 `kpp_ks/README.md`。根目录 README 增加 F 部分，并改写「只复现了 3D」那条局限
 - **`scripts/budget_control_detail.py`** → `results/fullscale/harry_followup/budget_controls_detail.json`：不重训，把固定学习率的两个预算对照按 143 格重算。四个平均 \(W_2\) 与已发表值一致（0.12277、0.12465、0.11911、0.10429）。同网络 OT 收回修正器绝对降幅的 19.8%；\(\mu=2.51\)、\(3.98\) 收回 74%、79%，\(\mu=10\) 上 OT 反而高 8.2%。OT 位移的平均步长 0.067，修正器 0.018，平均余弦 0.535
