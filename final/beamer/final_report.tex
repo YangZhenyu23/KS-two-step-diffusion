@@ -2,6 +2,8 @@
 % Numbers follow the group final report
 % (355020_Boyang_Pang_Final_Report_Group_122_...pdf).
 % Histogram distances from different sections are not on one scale.
+% 现有的 Beamer 草稿。终稿内容和分工先写在 final/ 的四个 Markdown 里。
+% 输出形式还没定，可以继续用 Beamer，也可以改成 Google Slides。
 % Compile from this directory:
 %   latexmk -pdf -interaction=nonstopmode -halt-on-error final_report.tex
 \documentclass[aspectratio=169,11pt,t]{beamer}
@@ -44,7 +46,7 @@
 \setbeamertemplate{navigation symbols}{}
 \hypersetup{hidelinks}
 
-\graphicspath{{fig/}{../kpp_ks/kpp_report/figs/}}
+\graphicspath{{fig/}{../../kpp_ks/kpp_report/figs/}}
 % A tabular is an inline box. Without these breaks, the next sentence
 % continues on the table's baseline and collides with the rows.
 \BeforeBeginEnvironment{tabular}{\par\begin{center}}
