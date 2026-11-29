@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "source": "MNIST training split, fixed local references",
+  "digits": [
+    3,
+    5,
+    7,
+    8,
+    9
+  ],
+  "images_per_digit": 1,
+  "n_conditions": 5,
+  "mnist_indices": [
+    7,
+    43245,
+    84,
+    46,
+    19
+  ],
+  "selection": "Fixed, visually reviewed references; no random image selection",
+  "preserved_reference": "CLS:5 is the exact former ID:0 image (MNIST index 43245)",
+  "seed": 88,
+  "train_particles": 8192,
+  "test_particles": 4096,
+  "threshold": 0.15,
+  "jitter_pixels": 0.45,
+  "condition_meaning": "Digit class; internal indices 0..4 map to CLS:3,5,7,8,9",
+  "evaluation_scope": "Fresh particles from the same fixed references; not unseen handwriting",
+  "coordinates": "x=2*(column+0.5+jitter_x)/28-1; y=1-2*(row+0.5+jitter_y)/28"
+}
