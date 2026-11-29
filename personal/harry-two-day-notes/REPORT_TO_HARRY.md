@@ -21,7 +21,7 @@ You asked to re-run the headline and the four-row table with the scheduled stage
 
 The learning rate rises linearly over the first 2% of updates to \(10^{-3}\), then follows a cosine to \(10^{-5}\). The corrector was trained again on the new stage 1, at \(\alpha=1\) and 2,000 updates per cell.
 
-![Stage 1 and its corrector, at a fixed learning rate and with the warm-up.](../results/report_figures/fig_reply_schedule.png)
+![Stage 1 and its corrector, at a fixed learning rate and with the warm-up.](../../results/report_figures/fig_reply_schedule.png)
 
 *Figure 1. Histogram \(W_2\) on the 143 held-out cells, seed 88. Left: stage 1, and the same map after its corrector. Right: the corrector's reduction.*
 
@@ -75,7 +75,7 @@ You asked where \((r,t)\) is sampled, and how far one evaluation on \([0,1]\) is
 
 They are rarely drawn. Two sigmoid samples of \(\mathcal N(-0.4,1)\) are ordered so that \(t\) is the larger. Half the batch is set to \(r=t\). In one million draws, 50.0% lie on the diagonal and 4.2% have length at least 0.5. The one-parameter and two-parameter models use this sampler unchanged. The step length 0.5 was not chosen by a search.
 
-![Where training samples \((r,t)\), and how long the intervals are.](../results/report_figures/fig_reply_intervals.png)
+![Where training samples \((r,t)\), and how long the intervals are.](../../results/report_figures/fig_reply_intervals.png)
 
 *Figure 2. One million draws. Left: density of \((r,t)\). The dashed line has length 0.5. The star is one step, \((0,1)\); the squares are the two sub-steps. Right: the cumulative share of interval length.*
 

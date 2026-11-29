@@ -26,7 +26,7 @@ The corrector is unchanged: \(\alpha=1\), 2,000 updates per cell, batch 2,000, a
 
 The paired corrector is seed 88. Width 112 is seeds 88, 89, and 90.
 
-![Fixed learning rate and the warm-up schedule, seed 88, 143 held-out cells.](../results/report_figures/fig_followup_schedule.png)
+![Fixed learning rate and the warm-up schedule, seed 88, 143 held-out cells.](../../results/report_figures/fig_followup_schedule.png)
 
 *Figure 1. Histogram \(W_2\) on the 143 held-out cells, seed 88. The dashed line is the fixed-learning-rate pair after its corrector, 0.10429.*
 
@@ -43,7 +43,7 @@ Same schedule, on the 112 common cells:
 
 The width-112 seeds are 0.10287, 0.10062, and 0.10297. All three are above (a).
 
-![Four rows on the 112 common cells, warm-up schedule.](../results/report_figures/fig_followup_four_row.png)
+![Four rows on the 112 common cells, warm-up schedule.](../../results/report_figures/fig_followup_four_row.png)
 
 *Figure 2. Left: histogram \(W_2\) on the 112 common held-out cells. The purple bar is the mean of three width-112 seeds; the dots are the seeds. Right: reduction relative to row (a). A negative bar is a higher error.*
 
@@ -63,7 +63,7 @@ Seed 88, fixed learning rate, 143 held-out cells. Each extra row is 80,000 updat
 | 80,000 further MeanFlow updates | 0.12465 | higher by 1.5% |
 | 80,000 updates on the same minibatch OT targets | 0.11911 | lower by 3.0% |
 
-![Stage 1, extra MeanFlow updates, OT updates on the same network, and the paired corrector.](../results/report_figures/fig_followup_budget.png)
+![Stage 1, extra MeanFlow updates, OT updates on the same network, and the paired corrector.](../../results/report_figures/fig_followup_budget.png)
 
 *Figure 3. Seed 88, fixed learning rate, 143 held-out cells. The axis starts at zero. Green is the paired corrector from the 18 November note.*
 
@@ -75,7 +75,7 @@ Further MeanFlow updates at \(10^{-3}\) go from 0.12277 to 0.12465. OT targets o
 
 The sampler is unchanged. Two draws from \(\mathcal N(-0.4,1)\) go through a sigmoid; \(t\) is the larger and \(r\) the smaller. Half the batch is set to \(r=t\). In one million draws, the fraction with \(t-r<0.5\) is 0.9575, and the fraction on the diagonal is 0.5000.
 
-![Density of sampled \((r,t)\), with the one-step pair and the two sub-steps marked.](../results/report_figures/fig_followup_intervals.png)
+![Density of sampled \((r,t)\), with the one-step pair and the two sub-steps marked.](../../results/report_figures/fig_followup_intervals.png)
 
 *Figure 4. One million draws from the training sampler. Left: density of \((r,t)\). The dashed line is interval length 0.5. The star is one step, \((0,1)\); the squares are the two sub-steps. Right: cumulative fraction of \(t-r\).*
 
@@ -94,7 +94,7 @@ Most training intervals are shorter than 0.5, and half of each batch sits on the
 | 89 | 0.12967 | 0.10619 | 0.10301 | lower by 20.6% |
 | 90 | 0.11294 | 0.10180 | 0.10417 | lower by 7.8% |
 
-![Seeds 89 and 90 on their 93 test cells, at three values of alpha.](../results/report_figures/fig_followup_alpha.png)
+![Seeds 89 and 90 on their 93 test cells, at three values of alpha.](../../results/report_figures/fig_followup_alpha.png)
 
 *Figure 5. Mean histogram \(W_2\) on 93 test cells. \(\alpha=2\) was chosen on seed 88.*
 
@@ -108,7 +108,7 @@ Mean absolute relative error of three summaries, same 143 cells, rather than the
 | rms radius | 0.00756 | 0.00590 |
 | anisotropy | 0.0115 | 0.00735 |
 
-![Centroid, rms radius, and anisotropy, with and without the corrector.](../results/report_figures/fig_followup_physics.png)
+![Centroid, rms radius, and anisotropy, with and without the corrector.](../../results/report_figures/fig_followup_physics.png)
 
 *Figure 6. Mean absolute relative error on the same 143 cells. Seed 88, fixed learning rate, \(\alpha=1\).*
 
@@ -126,7 +126,7 @@ This is the run you suggested putting first. One corrector, \(\alpha=1\), traine
 | 89 | 0.12975 | 0.11527 | 11.2% | 143 / 143 |
 | 90 | 0.11203 | 0.10551 | 5.8% | 110 / 143 |
 
-![Stage 1, the shared corrector, and the corrector fitted to each seed.](../results/report_figures/fig_followup_multiseed.png)
+![Stage 1, the shared corrector, and the corrector fitted to each seed.](../../results/report_figures/fig_followup_multiseed.png)
 
 *Figure 7. Left: histogram \(W_2\) on each seed's 143 held-out cells. Green is the corrector fitted to that seed in the earlier note. Orange is the one corrector trained on all three. Right: reduction against that seed's stage 1.*
 

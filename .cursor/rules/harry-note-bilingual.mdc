@@ -5,6 +5,6 @@ alwaysApply: true
 
 # Harry 笔记双语同步
 
-`docs/HARRY_NOTE.md` 是英文原稿，`docs/HARRY_NOTE.zh.md` 是中文译文。
+`personal/harry-two-day-notes/HARRY_NOTE.md` 是英文原稿，`personal/harry-two-day-notes/HARRY_NOTE.zh.md` 是中文译文。这个目录默认不读；只有用户明确要改笔记时才适用本规则。
 
 改其中任何一处表述、数字、图或图注时，**同一轮**改另一份，使两份的数字、公式、图片路径和结论一致。不要只改用户当前打开的那一份。

@@ -146,7 +146,7 @@ The same implementation is used throughout:
 
 With the diffusion coefficient fixed at \(\mu=1\), the map and the corrector are trained at each shear \(\sigma\) from 10 to 200. The metric is the same 16-bin histogram \(W_2\). Error bars are the standard deviation across three seeds.
 
-![Histogram W2 against the shear parameter for the one-parameter model.](../results/report_figures/fig_sigma_w2.png)
+![Histogram W2 against the shear parameter for the one-parameter model.](../../results/report_figures/fig_sigma_w2.png)
 
 *Figure 1. Single-parameter sweep at \(\mu=1\). The map-plus-corrector curve is below the one-step map at every \(\sigma\). The corrector used on its own is not. Completed.*
 
@@ -187,7 +187,7 @@ An earlier draft recomputed the 40-cell design at runtime after the design funct
 
 Paired \(t=6.02\) on 3 seeds. The corrector also cuts the across-seed standard deviation by 70% (0.00892 to 0.00267). That variance reduction appears in the one-parameter system as well (0.0811 to 0.0163, an 80% drop) and is reported separately from the accuracy gain.
 
-![Cross-seed standard deviation and coefficient of variation, with and without the corrector.](../results/report_figures/fig_reproducibility.png)
+![Cross-seed standard deviation and coefficient of variation, with and without the corrector.](../../results/report_figures/fig_reproducibility.png)
 
 *Figure 2. Across-seed scatter of the mean error. Left: standard deviation. Right: coefficient of variation, so the one-parameter and two-parameter systems can be compared after their different error levels. Completed.*
 
@@ -195,7 +195,7 @@ Paired \(t=6.02\) on 3 seeds. The corrector also cuts the across-seed standard d
 
 All four rows are two-parameter networks. They are scored on the **same 112 cells**. Row (c) is a width-112 MeanFlow network: 26,547 parameters against 26,502 for the two-stage model, a difference of 45 parameters (0.17%), trained for the same 32,000 updates per cell. Its three seeds are three initialisations. The purple bar is their mean; the dots are the seeds. Row (b) on this cell set is the seed-88 pair. The three-seed corrector result is §5.1, not a second copy of the green bar.
 
-![Held-out error and relative reduction for the four configurations.](../results/report_figures/fig_matched_cost.png)
+![Held-out error and relative reduction for the four configurations.](../../results/report_figures/fig_matched_cost.png)
 
 *Figure 3. Left: histogram \(W_2\) on the 112 common held-out cells. The purple bar is the mean of three width-112 seeds; the dots are those seeds. Right: error reduction relative to the one-step map. The error bar on (c) is the standard deviation of the three seeds. The green bar is one fitted pair, so it has no seed bar. Completed.*
 
@@ -222,7 +222,7 @@ On the 143-cell headline set, the same stage-1 weights are evaluated on \(N\in\{
 
 More stage-1 steps raise the error through \(N=8\). One corrector pass after two, four, or eight steps still lowers it relative to the one-step map, by less than the corrector does after a single step. From \(N=4\) to \(N=8\) the stage-1 error is almost flat, and the corrected error moves from 0.11243 to 0.11183. These 143 cells are not the 112 cells of Figure 3; the one-step corrector differs by 0.00007 (0.10429 against 0.10422).
 
-![Held-out error for one, two, four, and eight stage-1 steps, with and without one corrector pass.](../results/report_figures/fig_nstep.png)
+![Held-out error for one, two, four, and eight stage-1 steps, with and without one corrector pass.](../../results/report_figures/fig_nstep.png)
 
 *Figure 4. Same stage-1 weights at every \(N\). The corrector is one pass after those sub-steps, still at horizon \(T\). Completed, 143 cells.*
 
@@ -245,7 +245,7 @@ The 143 held-out cells of the seed-88 checkpoint were split once, with the split
 | \(\alpha=1\) | 0.10477 | +15.2% |
 | \(\alpha=2\) | **0.09558** | **+22.6%** |
 
-![Development curve for the correction strength, with the untouched test points.](../results/report_figures/fig_alpha.png)
+![Development curve for the correction strength, with the untouched test points.](../../results/report_figures/fig_alpha.png)
 
 *Figure 5. \(\alpha\) scaled at inference. The development curve is flat between 1.5 and 2.0, so the selected value is a point on a plateau. The claim this supports is that the training value \(\alpha=1\) is conservative on this split. Completed.*
 
@@ -285,7 +285,7 @@ Mean absolute relative error on six cells spanning the box. The anisotropy \(\la
 
 The rms radius is the entry the corrector makes slightly worse. It is left in the table.
 
-![Anisotropy scatter and mean relative error of five physical summaries.](../results/report_figures/fig_physics.png)
+![Anisotropy scatter and mean relative error of five physical summaries.](../../results/report_figures/fig_physics.png)
 
 *Figure 6. Left: predicted against reference anisotropy on the six cells. Right: mean absolute relative error. Completed.*
 
@@ -300,7 +300,7 @@ The map is trained on pairs \((x_{\mathrm{src}}, x_{\mathrm{tgt}})\) at one hori
 | 4 | 4.53 – 82.5 | 29× – 529× |
 | 8 | **1,968 – 41,678** | **12,610× – 267,049×** |
 
-![Log-scale error against the number of times the one-step map is applied.](../results/report_figures/fig_rollout.png)
+![Log-scale error against the number of times the one-step map is applied.](../../results/report_figures/fig_rollout.png)
 
 *Figure 7. Six cells. The dashed line is the reproducibility floor of that particle count. Every cell leaves the floor by the second application. The worst cell is kept. Completed.*
 
@@ -310,7 +310,7 @@ The corrector does not introduce a new unstable minority. On the six cells, the 
 
 Spending the second forward pass on another MeanFlow sub-step, at the same two-pass budget, is worse than spending it on the corrector:
 
-![Error after four applications, three maps, three cells.](../results/report_figures/fig_rollout_method.png)
+![Error after four applications, three maps, three cells.](../../results/report_figures/fig_rollout_method.png)
 
 *Figure 8. After four applications. Each bar is two forward passes. The orange bars are a second stage-1 sub-step. The worst cell shown, `s19_m09`, goes from 82.5 (stage 1) to 77.2 (corrector) to 318 (two-step stage 1). Completed.*
 
@@ -353,7 +353,7 @@ Training cells and held-out interior cells agree to 0.2% in stage-1 error, so th
 | \(\mu\) leaves the box, \(\sigma\) stays inside | 15 | 0.35296 | +2.4% |
 | both leave | 5 | 0.38412 | +2.7% |
 
-![Stage-1 and corrected error by region, and the corrector's relative gain.](../results/report_figures/fig_extrapolation.png)
+![Stage-1 and corrected error by region, and the corrector's relative gain.](../../results/report_figures/fig_extrapolation.png)
 
 *Figure 9. The left-hand "interior" bar pools the 45 training cells with the 90 held-out interior cells (135 cells, gain 14.7%). The table above splits them. The three right-hand bars are the outside zones. Completed, on the 45-cell interior-only run.*
 
@@ -461,7 +461,7 @@ On the latency–quality trade-off, task success was unchanged. Under that condi
 
 The figure is a density picture, not the metric. It is the cell \((\sigma,\mu)=(120,10)\), chosen because it is the largest corrector gain on the grid, so it is a favourable cell rather than a typical one. \(\mu=10\) sits on the edge of the parameter grid. The \(L^1\) density residual on the \(x\)–\(z\) view moves from 0.304 to 0.292. The distributional claim in this note is the \(W_2\) table, and this picture is here so the object is visible: a sheared, anisotropic terminal cloud, and a residual that is still spatially structured after the corrector.
 
-![Three orthogonal projections of the reference, the one-step map, and the corrected map, with a signed density error.](../results/figures/projection_hero_combined.png)
+![Three orthogonal projections of the reference, the one-step map, and the corrected map, with a signed density error.](../../results/figures/projection_hero_combined.png)
 
 *Figure 10. Rows: reference, one-step map, map plus corrector. Columns: \(x\)–\(y\), \(x\)–\(z\), \(y\)–\(z\), and the signed \(x\)–\(z\) density error. Completed as a visualisation of one selected cell.*
 
