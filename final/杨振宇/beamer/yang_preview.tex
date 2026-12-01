@@ -9,6 +9,7 @@
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
+\usepackage[normalem]{ulem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 
@@ -18,7 +19,7 @@
 \definecolor{HKUGrey}{RGB}{70,78,76}
 \definecolor{HKURed}{RGB}{176,20,20}
 \definecolor{HKURedPale}{RGB}{255,236,236}
-\newcommand{\kw}[1]{\textcolor{HKURed}{\underline{#1}}}
+\newcommand{\kw}[1]{\textcolor{HKURed}{\uline{#1}}}
 \newcommand{\take}[1]{%
   \par\vspace{0.22em}%
   \noindent
@@ -200,18 +201,10 @@
 \section[KPP]{KPP}
 
 \begin{frame}{The KPP equation, and what the cloud is for}
-  \setlength{\abovedisplayskip}{1pt}%
-  \setlength{\belowdisplayskip}{1pt}%
-  \setlength{\abovedisplayshortskip}{0pt}%
-  \setlength{\belowdisplayshortskip}{0pt}%
-  \setlength{\topsep}{1pt}%
-  \setlength{\partopsep}{0pt}%
-  \setlength{\aboverulesep}{0.35ex}%
-  \setlength{\belowrulesep}{0.35ex}%
-  \renewcommand{\arraystretch}{0.9}%
+  \setlength{\abovedisplayskip}{4pt}%
+  \setlength{\belowdisplayskip}{4pt}%
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.57\textwidth}
-      \footnotesize
+    \begin{column}{0.56\textwidth}
       The concentration in a periodic flow satisfies
       \[
         \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
@@ -222,9 +215,9 @@
         c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
       \]
     \end{column}
-    \begin{column}{0.41\textwidth}
-      \scriptsize
-      \setlength{\tabcolsep}{3pt}%
+    \begin{column}{0.42\textwidth}
+      \renewcommand{\arraystretch}{1.28}%
+      \footnotesize
       \begin{tabular}{@{}ll@{}}
         \toprule
         Symbol & Meaning \\
@@ -238,25 +231,9 @@
       \end{tabular}
     \end{column}
   \end{columns}
-  \vspace{0.05em}
-  {\scriptsize \(\mu(\lambda)\) is the principal eigenvalue of
-  \(\mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t\).
-  KPP uses a \kw{different map} from Keller--Segel.\par}
-  \vspace{0.02em}
-  \scriptsize
-  \setlength{\tabcolsep}{3.5pt}%
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-     & Keller--Segel & KPP \\
-    \midrule
-    Domain & Euclidean \(\mathbb{R}^3\) & Torus \(\mathbb{T}^2,\mathbb{T}^3\) \\
-    Coordinates & Raw \(x\) & \((x,\sin x,\cos x)\) \\
-    Coupling & Straight line & Periodic geodesic \\
-    Corrector & 4 residual blocks & 6 residual blocks \\
-    The cloud is & A terminal law & A warm start for \(\mu(\lambda)\) \\
-    \bottomrule
-  \end{tabular}
-  \vspace{-0.15em}
+  \vspace{0.35em}
+  {\footnotesize \(\mu(\lambda)\) is the principal eigenvalue of
+  \(\mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t\).}
   \take{A Feynman--Kac warm start returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\). Here \(\sigma=\kappa\) and \((\lambda,\theta)=(2,1)\).}
 \end{frame}
 
@@ -322,12 +299,25 @@
   \take{This corrector is lower on \kw{all 11} values, including the first three \(\sigma\) and every extrapolation. Source MeanFlow mean \(0.0769\); at \(4.50\) the source is \(0.0456\).}
 \end{frame}
 
-\begin{frame}{Extrapolation: the largest \(W_2\) drop}
-  \centering
-  \includegraphics[width=\textwidth]{kpp_heat_extrap.png}\\[-0.15em]
-  {\scriptsize \(\sigma=2^{-4.50}\). Held-out drops:
-  \(4.00\) is \(0.0083\), \(4.25\) is \(0.0124\), \(4.50\) is \(0.0190\).}
-  \take{This sigma is the largest drop, \(0.2629\to 0.2439\), not the smallest error. The \kw{ridge} is still in MeanFlow and MeanFlow+DP.}
+\begin{frame}{Why the corrector moves \(W_2\) so little}
+  The plotted \(W_2\) compares two \kw{empirical clouds}.
+  Split one reference cloud in half and the same 72-bin distance is already \(0.063\) to \(0.068\).
+  Two copies of the same law do not score zero.
+  That \kw{noise floor} is the lower bound of this estimator.
+  \vspace{0.25em}
+  \footnotesize
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+     & Floor & MeanFlow & MeanFlow+DP \\
+    \midrule
+    KPP, \(-\log_2\sigma=2.00\) & \(0.068\) & \(0.0962\) & \(0.0859\) \\
+    Keller--Segel, reproduced & --- & \(0.3545\) & \(0.1902\) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.15em}
+  At this KPP level the drop is \(0.010\), the room left above the floor.
+  On Keller--Segel, MeanFlow was still far from the reference, and the same second step drops \(W_2\) by \(0.164\).
+  \take{On KPP, MeanFlow+DP is already near the \kw{empirical lower bound}, so the corrector has little left to remove. On Keller--Segel, MeanFlow had not reached that bound, and the refinement was large.}
 \end{frame}
 
 \renewcommand{\sectime}{About five minutes}
