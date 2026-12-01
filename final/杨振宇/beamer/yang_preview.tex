@@ -130,70 +130,77 @@
   \end{center}
 \end{frame}
 
-\renewcommand{\sectime}{About four minutes}
+\renewcommand{\sectime}{About five minutes}
 \section[Introduction]{Introduction}
 
-\begin{frame}{What the measure is for}
-  The object we have to deliver is a particle cloud: a terminal law, or an invariant measure.
-  It is usable only when its mass, spread, and geometry agree with the reference.
+\begin{frame}{The object is the invariant measure of a PDE}
+  \footnotesize
+  The method is for a family of PDEs.
+  A \kw{physical parameter} goes in.
+  The \kw{invariant measure} comes out, as a particle cloud.
+  For Keller--Segel the cloud is the finite-time terminal law.
+  It is usable when its mass, spread, and geometry agree with the reference.
   The score is \(W_2\).
-  \vspace{0.15em}
+  \vspace{0.2em}
   \small
-  \begin{tabular}{@{}p{5.6cm}p{6.4cm}@{}}
+  \begin{tabular}{@{}p{6.6cm}p{5.6cm}@{}}
     \toprule
-    What the measure is used for & Example \\
+    What the measure is used for & Where \\
     \midrule
-    To represent the solution & The Keller--Segel terminal cloud \\
-    To carry the principal eigenvalue & The KPP speed
-    \(c^*(e)=\inf_{\lambda>0}\mu(\lambda)/\lambda\) \\
+    To represent the solution & Keller--Segel \\
+    To carry the eigenvalue, then the front speed & KPP \\
+    The stationary law, and how fast it relaxes & Fokker--Planck \\
     \bottomrule
   \end{tabular}
-  \src{Group report, Introduction.}
+  \take{One cloud, three uses. The method has to return a measure that can be used.}
 \end{frame}
 
-\begin{frame}{A new parameter should not repeat the solve}
-  The interacting-particle method builds one reference cloud for each parameter.
-  The trajectory is long, and the next parameter starts it again.
-  \vspace{0.1em}
-  \small
-  \begin{tabular}{@{}p{3.3cm}p{4.5cm}p{4.6cm}@{}}
-    \toprule
-     & Interacting particles & Conditioned DeepParticle \\
-    \midrule
-    Parameter changes & Recompute the trajectory & Same network, new \(\eta\) \\
-    Unseen \(\eta\) & No cloud is stored & Output must still be usable \\
-    Cost & A long integration & Train once, then two passes \\
-    \bottomrule
-  \end{tabular}
-  \src{Group report, Introduction.}
-\end{frame}
-
-\begin{frame}{MeanFlow first, so the coupling stays local}
-  The original DeepParticle loss is an optimal-transport coupling.
+\begin{frame}{DeepParticle: the parameter in, the measure out}
+  \footnotesize
+  DeepParticle is the network we start from.
+  The physical parameter \(\eta\) is the \kw{input}.
+  The particle cloud is the \kw{output}.
+  One trained network answers a new \(\eta\).
+  The particle solver only builds the reference clouds used in training.
+  \vspace{0.35em}
+  The training objective is an \kw{optimal-transport} coupling
+  between the generated cloud and the reference.
   On \(10^5\) particles the full cost matrix does not fit in one training step.
-  MeanFlow moves the prior near the support, and the corrector only finishes a local move.
-  \vspace{0.05em}
+  The cost is this coupling. It grows with the number of particles.
+  \take{The idea stays: parameters in, the measure out. What has to change is the training cost.}
+\end{frame}
+
+\begin{frame}{Flow matching first, so the correction stays cheap}
+  \footnotesize
+  Flow matching maps the prior to an \kw{approximate cloud}.
+  That cloud is already close to the true measure.
+  Here the map is MeanFlow: one evaluation, and no optimal transport,
   \[
-    \epsilon
-    \longmapsto
-    x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta)
-    \longmapsto
+    x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta).
+  \]
+  DeepParticle then corrects only a short distance,
+  \[
     \hat x=f_\phi(x_{\mathrm{MF}},\eta),
     \qquad
     f_\phi(x,\eta)=x+\alpha h_\phi(x,\eta).
   \]
-  \vspace{-0.55em}
-  \footnotesize
-  \begin{tabular}{@{}llp{5.8cm}@{}}
+  The two clouds are already close, so the optimal-transport cost of this second step drops.
+  \take{This split is two-step diffusion. DeepParticle remains, and it trains on a nearby cloud.}
+\end{frame}
+
+\begin{frame}{Four checks follow from this method}
+  \small
+  \begin{tabular}{@{}p{3.4cm}p{9.2cm}@{}}
     \toprule
-    Stage & Transport & Role \\
+    Work & What is checked \\
     \midrule
-    Reference cloud & None in the training step & Euler--Maruyama or genetic particles \\
-    MeanFlow & None & One evaluation, onto the support \\
-    DeepParticle & Mini-batch, local & Near-identity corrector, \(f=x+\alpha h\) \\
+    Three equations & One skeleton on Keller--Segel, KPP, and Fokker--Planck \\
+    The KPP cloud & Whether it gives the eigenvalue and the front speed \\
+    Two parameters & Whether the cloud still depends continuously on \((\sigma,\mu)\) \\
+    Beyond the PDE & The same sampler on handwritten digits \\
     \bottomrule
   \end{tabular}
-  \src{Group report, Introduction. The particle solver is not called at inference.}
+  \take{The method is the two-step split. The rest of the talk is these four checks.}
 \end{frame}
 
 \renewcommand{\sectime}{About six minutes}
