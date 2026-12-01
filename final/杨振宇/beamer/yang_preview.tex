@@ -199,45 +199,29 @@
 \renewcommand{\sectime}{About six minutes}
 \section[KPP]{KPP}
 
-\begin{frame}{The front speed is the motion of the interface}
-  \setlength{\abovedisplayskip}{3pt}%
-  \setlength{\belowdisplayskip}{3pt}%
+\begin{frame}{The KPP equation, and what the front speed is}
+  \setlength{\abovedisplayskip}{2pt}%
+  \setlength{\belowdisplayskip}{2pt}%
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.38\textwidth}
+    \begin{column}{0.40\textwidth}
       \footnotesize
       The concentration in a periodic flow satisfies
       \[
         \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
       \]
-      The \kw{front speed} \(c\) is the speed at which the interface between the two phases moves in time.
+      The prediction is an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
+      The \kw{front speed} read from that cloud is
+      \[
+        c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
+      \]
+      \(c\) is the speed at which the interface between the two phases moves in time.
     \end{column}
-    \begin{column}{0.60\textwidth}
+    \begin{column}{0.58\textwidth}
       \centering
       \includegraphics[width=\textwidth]{kpp_front_speed.png}
     \end{column}
   \end{columns}
-  \take{Yellow has burned, purple has not. The edge moves at a \kw{steady speed}, \(c=1.23\) in this direct solution at \(\sigma=2^{-4.5}\).}
-\end{frame}
-
-\begin{frame}{From the invariant measure to the eigenvalue}
-  \setlength{\abovedisplayskip}{2pt}%
-  \setlength{\belowdisplayskip}{2pt}%
-  \footnotesize
-  The invariant measure has \kw{no closed form}.
-  Prediction target: an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
-  We vary the diffusion \(\sigma\) and generate one reference law per condition by a Feynman--Kac particle system.
-  Each particle follows the twisted diffusion on the torus,
-  \[
-    \mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t,
-  \]
-  picks up a weight \(e^{V\,\mathrm{d}t}\), and is resampled.
-  The cloud that remains is the \kw{invariant measure}.
-  The same weights are the \kw{eigenvalue}:
-  \[
-    \mu_T=\kappa+\frac1T\sum_t\log(\text{mean weight}),
-    \qquad c_T=\frac{\mu_T}{\lambda}.
-  \]
-  \take{Positions of the cloud are the measure. Growth of the weights is \(\mu(\lambda)\). Dividing by \(\lambda\) is the speed of the interface.}
+  \take{The edge moves at a \kw{steady speed}, \(c=1.23\). We compute the \kw{invariant measure} to obtain the \kw{eigenvalue}, and from that the front speed.}
 \end{frame}
 
 \begin{frame}{One sigma: Reference, MeanFlow, DeepParticle, MeanFlow+DP}
