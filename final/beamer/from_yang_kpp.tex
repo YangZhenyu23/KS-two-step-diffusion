@@ -1,0 +1,132 @@
+\begin{frame}{The KPP equation, and what the front speed is}
+  \setlength{\abovedisplayskip}{2pt}%
+  \setlength{\belowdisplayskip}{2pt}%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      \footnotesize
+      The concentration in a periodic flow satisfies
+      \[
+        \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
+      \]
+      The prediction is an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
+      The \kw{front speed} read from that cloud is
+      \[
+        c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
+      \]
+      \(c\) is the speed at which the interface between the two phases moves in time.
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{kpp_front_speed.png}
+    \end{column}
+  \end{columns}
+  \take{The edge moves at a \kw{steady speed}, \(c=1.23\). We compute the \kw{invariant measure} to obtain the \kw{eigenvalue}, and from that the front speed.}
+\end{frame}
+
+\begin{frame}{One sigma: Reference, MeanFlow, DeepParticle, MeanFlow+DP}
+  \centering
+  \includegraphics[width=\textwidth]{kpp_heat_train.png}\\[-0.2em]
+  {\scriptsize \(\sigma=2^{-3.75}\), end of training, one color scale.
+  DeepParticle is the stage-II map on the prior; it was trained to correct MeanFlow.}
+  \take{The \kw{ridge} is the structure of the cloud. MeanFlow has already reproduced it. With DP the particles gather more densely, and the structure becomes clearer. DeepParticle alone cannot learn it. \kw{Two-step diffusion} learned the structure.}
+\end{frame}
+
+\begin{frame}{A few generations already give the speed}
+  \setlength{\abovedisplayskip}{2pt}%
+  \setlength{\belowdisplayskip}{2pt}%
+  \footnotesize
+  The eigenvalue and the front speed are
+  \[
+    \mu_T=\kappa+\frac1T\sum_t\log(\text{mean weight}),
+    \qquad c_T=\frac{\mu_T}{\lambda}.
+  \]
+  At \(\sigma=2^{-4.5}\) the long-run value is \(0.7842\).
+  A cold start near \(0.51\) still needs about \(10^2\) generations.
+  The \kw{invariant measure} from two-step diffusion is already there by \(T=4\).
+  \vspace{0.1em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \(T\) & MeanFlow & MeanFlow+DP \\
+        \midrule
+        \(1\) & \(0.8180\) & \(0.8205\) \\
+        \(4\) & \(0.7794\) & \(0.7831\) \\
+        \(128\) & \(0.7841\) & \(0.7838\) \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[height=0.32\textheight]{kpp_eigen_latest.png}
+    \end{column}
+  \end{columns}
+  \vspace{-0.2em}
+  \take{Convergence takes only a \kw{few generations}. This cloud is an \kw{accurate} way to compute the eigenvalue and the front speed.}
+\end{frame}
+
+\begin{frame}{The \(W_2\) loss, and how much it drops}
+  \vfill
+  \centering
+  {\footnotesize A uniform cloud stays between \(1.05\) and \(1.17\).
+  The dashed line is the end of training, \(-\log_2\sigma=3.75\).}\par
+  \vspace{0.35em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \(-\log_2\sigma\) & MF & +DP & Drop \\
+        \midrule
+        \(2.00\) & \(0.0962\) & \(0.0859\) & \(0.0103\) \\
+        \(3.75\) & \(0.1424\) & \(0.1274\) & \(0.0150\) \\
+        \(4.50\) & \(0.2629\) & \(0.2439\) & \(0.0190\) \\
+        \midrule
+        Mean & \(0.1434\) & \(0.1333\) & \(0.0101\) \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{kpp_w2_2d_latest.png}
+    \end{column}
+  \end{columns}
+  \take{The DP corrector of two-step diffusion \kw{improves} MeanFlow at every level, and the gain still holds in the \kw{extrapolation} range. The algorithm stays \kw{effective}.}
+  \vfill
+\end{frame}
+
+\begin{frame}{Why the corrector moves \(W_2\) so little}
+  \setlength{\abovedisplayskip}{1pt}%
+  \setlength{\belowdisplayskip}{1pt}%
+  \setlength{\topsep}{0pt}%
+  \setlength{\partopsep}{0pt}%
+  \footnotesize
+  The true measure has \kw{no closed form}, and we never see what it looks like.
+  The only object we can write down is the \kw{empirical measure}
+  \(\displaystyle\hat\nu_N=\frac1N\sum_{i=1}^{N}\delta_{X_i}\),
+  \(N=2\times 10^4\).
+  The loss bins both clouds on a \(72\times 72\) torus and takes the exact EMD
+  \[
+    W_2(\hat p,\hat q)
+    =\Bigl(\min_{\pi}\sum_{b,c}\pi_{bc}\,d_{\mathbb{T}}^2(x_b,x_c)\Bigr)^{1/2}.
+  \]
+  \kw{Monte Carlo} is a random algorithm: each \(X_i\) is one random draw.
+  Two draws from the same law do not land on the same histogram.
+  That sampling error is a \kw{noise floor}, measured here by a bootstrap
+  (three pairs of clouds of size \(N\), drawn with replacement from one reference).
+  The floor is \(0.063\) to \(0.068\), and it is the \kw{lower bound} of this \(W_2\).
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}%
+  \renewcommand{\arraystretch}{0.95}%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \(-\log_2\sigma\) & Floor & MeanFlow & MeanFlow+DP & Still above \\
+    \midrule
+    \(2.00\) & \(0.0683\) & \(0.0962\) & \(0.0859\) & \(0.0176\) \\
+    \(2.50\) & \(0.0665\) & \(0.0965\) & \(0.0880\) & \(0.0215\) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-0.25em}
+  \take{The Monte Carlo error is the noise floor, and that floor is the \kw{lower bound}. MeanFlow is only \(0.0279\) and \(0.0300\) above it; the corrector removes \(0.0103\) and \(0.0085\).}
+\end{frame}

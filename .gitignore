@@ -35,4 +35,11 @@ desktop.ini
 # ---- 临时与日志 ----
 *.log
 *.tmp
+*.aux
+*.nav
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 HARRY_NOTE_for_Harry/

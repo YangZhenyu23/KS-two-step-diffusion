@@ -1,0 +1,62 @@
+\begin{frame}{What the measure is for}
+  The object we have to deliver is a particle cloud: a terminal law, or an invariant measure.
+  It is usable only when its mass, spread, and geometry agree with the reference.
+  The score is \(W_2\).
+  \vspace{0.15em}
+  \small
+  \begin{tabular}{@{}p{5.6cm}p{6.4cm}@{}}
+    \toprule
+    What the measure is used for & Example \\
+    \midrule
+    To represent the solution & The Keller--Segel terminal cloud \\
+    To carry the principal eigenvalue & The KPP speed
+    \(c^*(e)=\inf_{\lambda>0}\mu(\lambda)/\lambda\) \\
+    \bottomrule
+  \end{tabular}
+  \src{Group report, Introduction.}
+\end{frame}
+
+\begin{frame}{A new parameter should not repeat the solve}
+  The interacting-particle method builds one reference cloud for each parameter.
+  The trajectory is long, and the next parameter starts it again.
+  \vspace{0.1em}
+  \small
+  \begin{tabular}{@{}p{3.3cm}p{4.5cm}p{4.6cm}@{}}
+    \toprule
+     & Interacting particles & Conditioned DeepParticle \\
+    \midrule
+    Parameter changes & Recompute the trajectory & Same network, new \(\eta\) \\
+    Unseen \(\eta\) & No cloud is stored & Output must still be usable \\
+    Cost & A long integration & Train once, then two passes \\
+    \bottomrule
+  \end{tabular}
+  \src{Group report, Introduction.}
+\end{frame}
+
+\begin{frame}{MeanFlow first, so the coupling stays local}
+  The original DeepParticle loss is an optimal-transport coupling.
+  On \(10^5\) particles the full cost matrix does not fit in one training step.
+  MeanFlow moves the prior near the support, and the corrector only finishes a local move.
+  \vspace{0.05em}
+  \[
+    \epsilon
+    \longmapsto
+    x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta)
+    \longmapsto
+    \hat x=f_\phi(x_{\mathrm{MF}},\eta),
+    \qquad
+    f_\phi(x,\eta)=x+\alpha h_\phi(x,\eta).
+  \]
+  \vspace{-0.55em}
+  \footnotesize
+  \begin{tabular}{@{}llp{5.8cm}@{}}
+    \toprule
+    Stage & Transport & Role \\
+    \midrule
+    Reference cloud & None in the training step & Euler--Maruyama or genetic particles \\
+    MeanFlow & None & One evaluation, onto the support \\
+    DeepParticle & Mini-batch, local & Near-identity corrector, \(f=x+\alpha h\) \\
+    \bottomrule
+  \end{tabular}
+  \src{Group report, Introduction. The particle solver is not called at inference.}
+\end{frame}

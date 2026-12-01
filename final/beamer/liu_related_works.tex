@@ -1,0 +1,93 @@
+% LIU Jialin, 4:30. Input after the introduction and before Two-Step.
+% Report Sec. 2; Lipman et al. (2023), Geng et al. (2025, 2026),
+% and Wang, Xin & Zhang (2022, 2024).
+
+\providecommand{\liuKey}[1]{\textcolor{red!70!black}{#1}}
+
+\begin{frame}{Flow Matching: Learning an Instantaneous Velocity}
+  Flow Matching learns an \liuKey{instantaneous velocity field} that carries a prior distribution
+  to a data distribution along a prescribed probability path.
+  \medskip
+  \[
+     z_t=(1-t)x+t\epsilon,\qquad v_{\mathrm c}=\epsilon-x .
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \textbf{Training}\par\smallskip
+      Draw a data sample \(x\), a prior sample \(\epsilon\), and a time \(t\).
+      \par\medskip
+      Regress \(v_\theta(z_t,t)\) toward the \liuKey{path velocity \(v_{\mathrm c}\)}.
+    \column{.48\textwidth}
+      \textbf{Sampling}\par\smallskip
+      Start at \(z_1=\epsilon\) and solve
+      \(\dot z_t=v_\theta(z_t,t)\) back to \(t=0\).
+      \par\medskip
+      Numerical integration typically calls the network \liuKey{several times}.
+  \end{columns}
+  \par\bigskip
+  {\scriptsize Lipman et al.\ (2023). Group report, Sec.~2.1.}
+\end{frame}
+
+\begin{frame}{MeanFlow: Learning an Interval Displacement}
+  MeanFlow learns the \liuKey{average velocity} along a trajectory over \([r,t]\):
+  \[
+    u(z_t,r,t)=\frac{1}{t-r}\int_r^t v(z_s,s)\,\mathrm ds,
+    \qquad z_r=z_t-(t-r)u(z_t,r,t).
+  \]
+  \textbf{Core change:} predict the effect of a finite time interval.
+  Train using the identity that links average velocity \(u\) and instantaneous
+  velocity \(v\).
+  \par\bigskip
+  \textbf{Our sampler:} use the full interval \([0,1]\).
+  \[
+    x_{\rm MF}=\epsilon-u_\theta(\epsilon,0,1,\sigma).
+  \]
+  \liuKey{One network evaluation} gives the endpoint.
+  \par\medskip
+  {\scriptsize Geng et al.\ (2025). Group report, Sec.~2.2.}
+\end{frame}
+
+\begin{frame}{Improved MeanFlow: A More Stable Training Objective}
+  \textbf{Standard MF.} The average-velocity target depends on the
+  \liuKey{current network} through its Jacobian--vector product (JVP):
+  \[
+    u_{\mathrm{tgt}}
+      =v_{\mathrm c}-(t-r)\liuKey{\operatorname{JVP}(u_\theta;\,v_{\mathrm c},0,1)},
+    \qquad u_\theta\text{ fits }\operatorname{sg}(u_{\mathrm{tgt}}).
+  \]
+  The derivative can amplify variability in the sampled direction \(v_{\mathrm c}\).
+  \par\smallskip
+  \textbf{iMF.} Put the derivative on the \liuKey{prediction side}
+  and keep \(v_{\mathrm c}\) as the data target:
+  \[
+    V_\theta
+      = u_\theta+(t-r)\operatorname{sg}\!
+      \bigl[\operatorname{JVP}(u_\theta;\,\liuKey{v_\psi},0,1)\bigr],
+    \qquad V_\theta\text{ fits }v_{\mathrm c}.
+  \]
+  The \liuKey{auxiliary velocity head} learns \(v_\psi\) with a separate loss.
+  \(\operatorname{sg}\) stops gradients through its argument.
+  Sampling still uses only \(u_\theta\).
+  \par\smallskip
+  {\scriptsize Geng et al.\ (2026), Eqs.~(6)--(7), (12). Group report, Sec.~2.3.}
+\end{frame}
+
+\begin{frame}{DeepParticle: Learning a Map with Wasserstein Loss}
+  A one-step map can recover the outline but still put mass in the wrong place.
+  \textbf{\liuKey{\(W_2\) measures this mismatch}} without relying on particle labels.
+  \[
+    W_2^2=\min_{\gamma\in\Gamma}\sum_{i,j}\gamma_{ij}
+           \lVert \widehat x_i-y_j\rVert_2^2 ,
+    \qquad \gamma_{ij}:\ \text{mass moved from }\widehat x_i\text{ to }y_j .
+  \]
+  \textbf{\liuKey{DeepParticle learns the map.}} An OT solver finds the coupling on
+  the current outputs. DeepParticle uses its cost to update the network.
+  \par\medskip
+  \textbf{Why a second stage?} Direct OT has an \(N^2\)-entry cost matrix.
+  Mini-batches reduce its size, but can still require long moves.
+  We \liuKey{freeze MF} and learn \(f_\phi(x,\sigma)=x+\alpha h_\phi(x,\sigma)\)
+  on its outputs using mini-batch OT.
+  The map \liuKey{starts at identity}, and a \liuKey{displacement penalty} keeps corrections small.
+  \par\medskip
+  {\scriptsize Wang, Xin \& Zhang (2022, 2024); Shen et al.\ (2026). Group report, Secs.~2.4--2.5 and 3.3.}
+\end{frame}
