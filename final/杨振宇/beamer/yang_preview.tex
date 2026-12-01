@@ -336,12 +336,13 @@
 \section[Two Parameters]{Two Parameters}
 
 \begin{frame}{Two inputs, and the dependence they must satisfy}
-  \setlength{\abovedisplayskip}{3pt}%
-  \setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayskip}{2pt}%
+  \setlength{\belowdisplayskip}{2pt}%
   The sections above use one parameter.
   Here \((\sigma,\mu)\) go in together, and the terminal cloud comes out directly.
-  We train on a few cells, then ask for the cells between them.
-  That question has an answer only if nearby parameters give nearby clouds:
+  Training uses only scattered cells, then asks for parameters that were never simulated.
+  Those answers exist only when a small parameter change produces a small change in the cloud.
+  The inequality is that requirement: its right-hand side vanishes with the step, so \(W_2\) must vanish too.
   \[
     W_2(\nu_{\theta_1},\nu_{\theta_2})
     \le L\big(|\sigma_1-\sigma_2|+\sqrt{|\mu_1-\mu_2|}\big).
@@ -355,7 +356,7 @@
     \(\mu\) & Diffusion \(\sqrt{2\mu}\) & Weaker square root \\
     \bottomrule
   \end{tabular}
-  \take{The aim is to test whether two-step diffusion learns this \kw{continuous dependence}. A jump would leave neighbouring clouds apart.}
+  \take{We need this bound before any sample is useful. A \kw{jump} would leave neighbouring clouds apart, and the cells between the sample would have nothing to match.}
 \end{frame}
 
 \begin{frame}{Same algorithm, two inputs, a smaller sample}
@@ -379,16 +380,20 @@
 \end{frame}
 
 \begin{frame}{The ratio stays finite as the step shrinks}
-  \setlength{\abovedisplayskip}{2pt}%
-  \setlength{\belowdisplayskip}{2pt}%
-  From \((100,1)\), move one parameter at a time. The neighbour reuses the same particles, so the change comes from the parameter.
-  Noise floor \(0.0644\). Divide the noise-corrected distance by the step:
+  \setlength{\abovedisplayskip}{1pt}%
+  \setlength{\belowdisplayskip}{1pt}%
+  This is a local test, not a sweep of the grid.
+  Start at \((100,1)\) and move only \(\sigma\), or only \(\mu\).
+  The neighbour reuses the same particles, so \(W_2\) changes because the parameter changed.
+  Remove the noise floor \(0.0644\), then divide by the step.
+  A jump keeps a fixed gap, so the ratio blows up. A continuous cloud lets the gap fall with the step.
   \[
     \frac{\sqrt{W_2^2-0.0644^2}}{h},\qquad h=|\Delta\log_{10}\theta|.
   \]
-  \vspace{0.1em}
+  \vspace{0.05em}
   \scriptsize
   \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{0.88}%
   \begin{tabular}{@{}llccc@{}}
     \toprule
     Direction & Neighbour & \(h\) & \(W_2\) & Corrected\(/h\) \\
@@ -401,15 +406,17 @@
     \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
     \bottomrule
   \end{tabular}
-  \take{One interior point, both directions. As the step shrinks, \(W_2\) shrinks and the ratio stays \kw{finite}. There is \kw{no jump}.}
+  \take{Both directions pass. As the step shrinks, \(W_2\) shrinks and the ratio stays \kw{finite}. There is \kw{no jump} at \((100,1)\).}
 \end{frame}
 
 \begin{frame}{One valley, and no cliff}
   \centering
-  \includegraphics[width=0.55\textwidth]{w2_sigma_mu_surface.png}\\[0.1em]
-  {\footnotesize Each height is the distance to the cloud at \((100,1)\).
-  Continuity is a smooth fall into that cell, not a cliff.}
-  \take{\kw{One valley}, and \kw{no cliff}. The cloud depends continuously on \((\sigma,\mu)\), and two-step diffusion learns it.}
+  \includegraphics[width=0.46\textwidth]{w2_sigma_mu_surface.png}\\[0.15em]
+  {\footnotesize The height of each cell is its \(16\)-bin \(W_2\) to the cloud at \((100,1)\).
+  That is the distance we already use to tell two clouds apart.
+  Continuous dependence means the height falls toward the noise floor as the cell approaches \((100,1)\).
+  A cliff is a cell that stays high after the parameter has already come close.}
+  \take{\kw{One valley}, \kw{no cliff}. In this \(W_2\), the cloud depends continuously on \((\sigma,\mu)\). Two-step diffusion learns that dependence.}
 \end{frame}
 
 \end{document}
