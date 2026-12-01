@@ -367,7 +367,7 @@
   \footnotesize
   \begin{tabular}{@{}lccc@{}}
     \toprule
-     & Full grid & Designed sample & Random \(40\) \\
+     & Full grid & Latin hypercube & Random \(40\) \\
     \midrule
     Cells & \(200\) & train \(40\), hold out \(160\) & \(40\) \\
     Each \(\sigma\) layer & \(10\) values of \(\mu\) & exactly twice & \(5\) layers empty \\
@@ -375,7 +375,7 @@
     Minimum distance &  & \(0.1053\) & \(0.0526\) \\
     \bottomrule
   \end{tabular}
-  \take{The designed sample is small and still \kw{covers every layer}. A random sample of the same size leaves part of the grid unseen.}
+  \take{The \kw{Latin hypercube} is small and still covers every layer. A random sample of the same size leaves part of the grid unseen.}
 \end{frame}
 
 \begin{frame}{The ratio stays finite as the step shrinks}
