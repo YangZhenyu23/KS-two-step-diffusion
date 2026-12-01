@@ -143,34 +143,44 @@
   The score is \(W_2\).
   \vspace{0.15em}
   \small
-  \begin{tabular}{@{}p{6.6cm}p{5.6cm}@{}}
+  \begin{tabular}{@{}p{3.5cm}p{8.6cm}@{}}
     \toprule
-    What the measure is used for & Where \\
+    Where & What the measure is used for \\
     \midrule
-    To represent the solution & Keller--Segel \\
-    To carry the eigenvalue, then the front speed & KPP \\
-    The stationary law, and how fast it relaxes & Fokker--Planck \\
+    Keller--Segel & To represent the solution \\
+    KPP & To carry the eigenvalue, then the front speed \\
+    Fokker--Planck & The stationary law, and how fast it relaxes \\
     \bottomrule
   \end{tabular}
   \take{One cloud, three uses. Everything that follows is a way to compute this measure.}
 \end{frame}
 
-\begin{frame}{Particles repeat every parameter. DeepParticle learns the map}
+\begin{frame}{Three steps: particles, DeepParticle, two-step diffusion}
   \footnotesize
-  The task is to transport an initial distribution to the target invariant measure.
-  \vspace{0.2em}
-  \small
-  \begin{tabular}{@{}p{2.7cm}p{5.2cm}p{4.8cm}@{}}
-    \toprule
-     & Interacting particles & DeepParticle \\
-    \midrule
-    How & Simulate the dynamics & A neural network \\
-    New parameter & Generate the cloud again & Input \(\eta\), output the measure \\
-    Training & None & A small set of parameters \\
-    Cost & Time and effort & Optimal transport, over a long distance \\
-    \bottomrule
-  \end{tabular}
-  \take{The network removes the repeated generation. Its objective is still optimal transport, and the initial cloud is far from the target, so that cost stays large. On \(10^5\) particles the full cost matrix does not fit in one training step.}
+  The task stays the same: carry an initial distribution to the target invariant measure.
+  \vspace{0.7em}
+  \centering
+  \begin{tikzpicture}[
+    hist/.style={draw=HKUGreen, line width=0.7pt, rounded corners=1.5pt,
+      text width=3.45cm, align=center, inner sep=5pt, font=\footnotesize,
+      minimum height=2.55cm},
+    arr/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=HKUGreenDark}
+  ]
+    \node[hist] (a) {%
+      \textbf{1. Interacting particles}\\[0.45em]
+      A new parameter means the cloud is generated again.};
+    \node[hist, right=0.42cm of a] (b) {%
+      \textbf{2. DeepParticle}\\[0.45em]
+      Parameter in, measure out.\\[0.25em]
+      The cost is still long-range optimal transport.};
+    \node[hist, right=0.42cm of b] (c) {%
+      \textbf{3. Two-step diffusion}\\[0.45em]
+      MeanFlow brings the cloud close.\\[0.25em]
+      DeepParticle only fine-tunes.};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+  \end{tikzpicture}
+  \take{Step 2 removes the repeated solve. Step 3 removes the long-range transport. On \(10^5\) particles that full cost matrix does not fit in one training step.}
 \end{frame}
 
 \begin{frame}{Two-step diffusion fine-tunes a cloud that is already close}
