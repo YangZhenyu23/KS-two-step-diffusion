@@ -269,30 +269,11 @@
 
 \begin{frame}{The \(W_2\) loss, and how much it drops}
   \vfill
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.44\textwidth}
-      \centering
-      A uniform cloud stays between \(1.05\) and \(1.17\).
-      The dashed line is the end of training, \(-\log_2\sigma=3.75\).
-      \vspace{0.2em}
-      \footnotesize
-      \begin{tabular}{@{}lccc@{}}
-        \toprule
-        \(-\log_2\sigma\) & MF & +DP & Drop \\
-        \midrule
-        \(2.00\) & \(0.0962\) & \(0.0859\) & \(0.0103\) \\
-        \(3.75\) & \(0.1424\) & \(0.1274\) & \(0.0150\) \\
-        \(4.50\) & \(0.2629\) & \(0.2439\) & \(0.0190\) \\
-        \midrule
-        Mean & \(0.1434\) & \(0.1333\) & \(0.0101\) \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.54\textwidth}
-      \centering
-      \includegraphics[height=0.46\textheight]{kpp_w2_2d_latest.png}
-    \end{column}
-  \end{columns}
+  \centering
+  {\footnotesize A uniform cloud stays between \(1.05\) and \(1.17\).
+  The dashed line is the end of training, \(-\log_2\sigma=3.75\).}\par
+  \vspace{0.3em}
+  \includegraphics[width=0.84\textwidth]{kpp_w2_table_curve.png}
   \take{The DP corrector of two-step diffusion \kw{improves} MeanFlow at every level, and the gain still holds in the \kw{extrapolation} range. The algorithm stays \kw{effective}.}
   \vfill
 \end{frame}
