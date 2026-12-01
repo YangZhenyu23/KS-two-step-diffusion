@@ -9,7 +9,6 @@
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
-\usepackage[normalem]{ulem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 
@@ -19,7 +18,7 @@
 \definecolor{HKUGrey}{RGB}{70,78,76}
 \definecolor{HKURed}{RGB}{176,20,20}
 \definecolor{HKURedPale}{RGB}{255,236,236}
-\newcommand{\kw}[1]{\textcolor{HKURed}{\uline{#1}}}
+\newcommand{\kw}[1]{\textcolor{HKURed}{#1}}
 \newcommand{\take}[1]{%
   \par\vspace{0.22em}%
   \noindent
@@ -201,40 +200,37 @@
 \section[KPP]{KPP}
 
 \begin{frame}{The KPP equation, and what the cloud is for}
-  \setlength{\abovedisplayskip}{4pt}%
-  \setlength{\belowdisplayskip}{4pt}%
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.56\textwidth}
-      The concentration in a periodic flow satisfies
-      \[
-        \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
-      \]
-      The prediction is an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
-      The \kw{front speed} read from that cloud is
-      \[
-        c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
-      \]
-    \end{column}
-    \begin{column}{0.42\textwidth}
-      \renewcommand{\arraystretch}{1.28}%
-      \footnotesize
-      \begin{tabular}{@{}ll@{}}
-        \toprule
-        Symbol & Meaning \\
-        \midrule
-        \(u\) & Concentration \\
-        \(\kappa=\sigma\) & Diffusion, the condition \\
-        \(v\) & Periodic flow \\
-        \(ru(1-u)\) & KPP reaction \\
-        \(\mu(\lambda)\) & Eigenvalue in the cloud \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-  \end{columns}
-  \vspace{0.35em}
-  {\footnotesize \(\mu(\lambda)\) is the principal eigenvalue of
-  \(\mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t\).}
-  \take{A Feynman--Kac warm start returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\). Here \(\sigma=\kappa\) and \((\lambda,\theta)=(2,1)\).}
+  \setlength{\abovedisplayskip}{1pt}%
+  \setlength{\belowdisplayskip}{1pt}%
+  \setlength{\topsep}{0pt}%
+  \setlength{\partopsep}{0pt}%
+  \small
+  The concentration in a periodic flow satisfies
+  \[
+    \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
+  \]
+  The prediction is an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
+  The \kw{front speed} read from that cloud is
+  \[
+    c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
+  \]
+  \renewcommand{\arraystretch}{1.0}%
+  \setlength{\aboverulesep}{0.22ex}%
+  \setlength{\belowrulesep}{0.22ex}%
+  \footnotesize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    \(u\) & Reactant concentration \\
+    \(\kappa=\sigma\) & Diffusion, and the network condition \\
+    \(v\) & Periodic flow \\
+    \(ru(1-u)\) & KPP reaction \\
+    \(\mu(\lambda)\) & Eigenvalue stored by the cloud \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-0.7em}
+  \take{\(\mu(\lambda)\) is the principal eigenvalue of \(\mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t\). A Feynman--Kac warm start returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\). Here \(\sigma=\kappa\) and \((\lambda,\theta)=(2,1)\).}
 \end{frame}
 
 \begin{frame}{One sigma: Reference, MeanFlow, DeepParticle, MeanFlow+DP}
@@ -300,24 +296,24 @@
 \end{frame}
 
 \begin{frame}{Why the corrector moves \(W_2\) so little}
-  The plotted \(W_2\) compares two \kw{empirical clouds}.
-  Split one reference cloud in half and the same 72-bin distance is already \(0.063\) to \(0.068\).
-  Two copies of the same law do not score zero.
+  The score compares two \kw{empirical clouds}.
+  Split one KPP reference in half and the same 72-bin distance is already \(0.063\) to \(0.068\).
+  Two copies of the same law still sit above zero.
   That \kw{noise floor} is the lower bound of this estimator.
-  \vspace{0.25em}
+  \vspace{0.3em}
   \footnotesize
-  \begin{tabular}{@{}lccc@{}}
+  \begin{tabular}{@{}lcccc@{}}
     \toprule
-     & Floor & MeanFlow & MeanFlow+DP \\
+    \(-\log_2\sigma\) & Floor & MeanFlow & MeanFlow+DP & Still above the floor \\
     \midrule
-    KPP, \(-\log_2\sigma=2.00\) & \(0.068\) & \(0.0962\) & \(0.0859\) \\
-    Keller--Segel, reproduced & --- & \(0.3545\) & \(0.1902\) \\
+    \(2.00\) & \(0.0683\) & \(0.0962\) & \(0.0859\) & \(0.0176\) \\
+    \(2.50\) & \(0.0665\) & \(0.0965\) & \(0.0880\) & \(0.0215\) \\
     \bottomrule
   \end{tabular}
-  \vspace{0.15em}
-  At this KPP level the drop is \(0.010\), the room left above the floor.
-  On Keller--Segel, MeanFlow was still far from the reference, and the same second step drops \(W_2\) by \(0.164\).
-  \take{On KPP, MeanFlow+DP is already near the \kw{empirical lower bound}, so the corrector has little left to remove. On Keller--Segel, MeanFlow had not reached that bound, and the refinement was large.}
+  \vspace{0.25em}
+  At these two levels MeanFlow itself is only \(0.0279\) and \(0.0300\) above the floor.
+  The corrector removes \(0.0103\) and \(0.0085\).
+  \take{MeanFlow+DP is already next to the \kw{empirical lower bound}. The drop is the small remainder this estimator can still see.}
 \end{frame}
 
 \renewcommand{\sectime}{About five minutes}
