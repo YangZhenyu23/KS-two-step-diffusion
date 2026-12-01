@@ -199,38 +199,28 @@
 \renewcommand{\sectime}{About six minutes}
 \section[KPP]{KPP}
 
-\begin{frame}{The KPP equation, and what the cloud is for}
-  \setlength{\abovedisplayskip}{1pt}%
-  \setlength{\belowdisplayskip}{1pt}%
-  \setlength{\topsep}{0pt}%
-  \setlength{\partopsep}{0pt}%
-  \small
-  The concentration in a periodic flow satisfies
-  \[
-    \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
-  \]
-  The prediction is an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
-  The \kw{front speed} read from that cloud is
-  \[
-    c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
-  \]
-  \renewcommand{\arraystretch}{1.0}%
-  \setlength{\aboverulesep}{0.22ex}%
-  \setlength{\belowrulesep}{0.22ex}%
-  \footnotesize
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Symbol & Meaning \\
-    \midrule
-    \(u\) & Reactant concentration \\
-    \(\kappa=\sigma\) & Diffusion, and the network condition \\
-    \(v\) & Periodic flow \\
-    \(ru(1-u)\) & KPP reaction \\
-    \(\mu(\lambda)\) & Eigenvalue stored by the cloud \\
-    \bottomrule
-  \end{tabular}
-  \vspace{-0.7em}
-  \take{\(\mu(\lambda)\) is the principal eigenvalue of \(\mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t\). A Feynman--Kac warm start returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\). Here \(\sigma=\kappa\) and \((\lambda,\theta)=(2,1)\).}
+\begin{frame}{The KPP equation, and what the front speed is}
+  \setlength{\abovedisplayskip}{2pt}%
+  \setlength{\belowdisplayskip}{2pt}%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      \footnotesize
+      The concentration in a periodic flow satisfies
+      \[
+        \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
+      \]
+      The prediction is an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
+      The \kw{front speed} read from that cloud is
+      \[
+        c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
+      \]
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{kpp_front_speed.png}
+    \end{column}
+  \end{columns}
+  \take{Yellow has burned, purple has not. The edge moves at a \kw{steady speed}, \(c=1.23\) in this direct solution at \(\sigma=2^{-4.5}\). That motion is the front speed.}
 \end{frame}
 
 \begin{frame}{One sigma: Reference, MeanFlow, DeepParticle, MeanFlow+DP}
@@ -308,9 +298,11 @@
     W_2(\hat p,\hat q)
     =\Bigl(\min_{\pi}\sum_{b,c}\pi_{bc}\,d_{\mathbb{T}}^2(x_b,x_c)\Bigr)^{1/2}.
   \]
-  Each \(X_i\) is one \kw{Monte Carlo} draw.
-  The floor is a \kw{bootstrap}: three times, draw two clouds of size \(N\) with replacement from the same reference and average this \(W_2\).
-  Two copies of one law still score \(0.063\) to \(0.068\).
+  \kw{Monte Carlo} is a random algorithm: each \(X_i\) is one random draw.
+  Two draws from the same law do not land on the same histogram.
+  That sampling error is a \kw{noise floor}, measured here by a bootstrap
+  (three pairs of clouds of size \(N\), drawn with replacement from one reference).
+  The floor is \(0.063\) to \(0.068\), and it is the \kw{lower bound} of this \(W_2\).
   \scriptsize
   \setlength{\tabcolsep}{3.5pt}%
   \renewcommand{\arraystretch}{0.95}%
@@ -323,7 +315,7 @@
     \bottomrule
   \end{tabular}
   \vspace{-0.25em}
-  \take{This bootstrap keeps a \kw{lower bound} on \(W_2\). MeanFlow is only \(0.0279\) and \(0.0300\) above it, and the corrector removes \(0.0103\) and \(0.0085\).}
+  \take{The Monte Carlo error is the noise floor, and that floor is the \kw{lower bound}. MeanFlow is only \(0.0279\) and \(0.0300\) above it; the corrector removes \(0.0103\) and \(0.0085\).}
 \end{frame}
 
 \renewcommand{\sectime}{About five minutes}
