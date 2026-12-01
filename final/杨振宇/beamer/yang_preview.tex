@@ -335,88 +335,58 @@
 \renewcommand{\sectime}{About five minutes}
 \section[Two Parameters]{Two Parameters}
 
-\begin{frame}{Two inputs, and the dependence they must satisfy}
+\begin{frame}{Does the solution depend continuously on both parameters?}
+  \vfill
+  Earlier models take \kw{one parameter}.
+  We extend two-step diffusion so that \((\sigma,\mu)\) go in together and the terminal cloud comes out directly.
+  The two parameters can affect each other.
+  The question is whether the solution still depends continuously on the pair, and whether the algorithm still learns it.
+  \take{That \kw{continuous dependence} is the question. Theory, numerics, and the experiment each have to answer it.}
+  \vfill
+\end{frame}
+
+\begin{frame}{Less training data does not weaken the result}
+  \footnotesize
+  The skeleton is still \kw{two-step diffusion}.
+  The change is the input: two parameters, not one.
+  The grid grows too fast to train on every cell, so we keep a subset.
+  \vspace{0.3em}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+     & Subset we train & Random subset \\
+    \midrule
+    Size & Small & Same small size \\
+    Coverage & Every layer of both parameters & Some layers missing \\
+    \bottomrule
+  \end{tabular}
+  \take{The subset still \kw{stands for the whole grid}. Training on less data \kw{keeps} the result.}
+\end{frame}
+
+\begin{frame}{Theory and numerics: there is no jump}
   \setlength{\abovedisplayskip}{2pt}%
   \setlength{\belowdisplayskip}{2pt}%
-  The sections above use one parameter.
-  Here \((\sigma,\mu)\) go in together, and the terminal cloud comes out directly.
-  Training uses only scattered cells, then asks for parameters that were never simulated.
-  Those answers exist only when a small parameter change produces a small change in the cloud.
-  The inequality is that requirement: its right-hand side vanishes with the step, so \(W_2\) must vanish too.
+  \footnotesize
+  Theory uses one cloud and one noise, copied twice.
+  The distance between the copies is controlled by the parameter step.
   \[
     W_2(\nu_{\theta_1},\nu_{\theta_2})
     \le L\big(|\sigma_1-\sigma_2|+\sqrt{|\mu_1-\mu_2|}\big).
   \]
-  \footnotesize
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    Parameter & How it enters & Modulus \\
-    \midrule
-    \(\sigma\) & Shear, linearly & Lipschitz \\
-    \(\mu\) & Diffusion \(\sqrt{2\mu}\) & Weaker square root \\
-    \bottomrule
-  \end{tabular}
-  \take{We need this bound before any sample is useful. A \kw{jump} would leave neighbouring clouds apart, and the cells between the sample would have nothing to match.}
-\end{frame}
-
-\begin{frame}{Same algorithm, two inputs, a smaller sample}
-  The algorithm is still \kw{two-step diffusion}.
-  Only the input changes, from one scalar to \((\sigma,\mu)\).
-  Each added input multiplies the grid, so training on all \(200\) cells is no longer practical.
-  The sample must stay \kw{small}, and still stand for the whole grid.
-  \vspace{0.25em}
-  \footnotesize
-  \begin{tabular}{@{}lccc@{}}
-    \toprule
-     & Full grid & Latin hypercube & Random \(40\) \\
-    \midrule
-    Cells & \(200\) & train \(40\), hold out \(160\) & \(40\) \\
-    Each \(\sigma\) layer & \(10\) values of \(\mu\) & exactly twice & \(5\) layers empty \\
-    Each \(\mu\) layer & \(20\) values of \(\sigma\) & exactly four times & \(1\) to \(8\) \\
-    Minimum distance &  & \(0.1053\) & \(0.0526\) \\
-    \bottomrule
-  \end{tabular}
-  \take{The \kw{Latin hypercube} is small and still covers every layer. A random sample of the same size leaves part of the grid unseen.}
-\end{frame}
-
-\begin{frame}{The ratio stays finite as the step shrinks}
-  \setlength{\abovedisplayskip}{1pt}%
-  \setlength{\belowdisplayskip}{1pt}%
-  This is a local test, not a sweep of the grid.
-  Start at \((100,1)\) and move only \(\sigma\), or only \(\mu\).
-  The neighbour reuses the same particles, so \(W_2\) changes because the parameter changed.
-  Remove the noise floor \(0.0644\), then divide by the step.
-  A jump keeps a fixed gap, so the ratio blows up. A continuous cloud lets the gap fall with the step.
-  \[
-    \frac{\sqrt{W_2^2-0.0644^2}}{h},\qquad h=|\Delta\log_{10}\theta|.
-  \]
-  \vspace{0.05em}
-  \scriptsize
-  \setlength{\tabcolsep}{4pt}%
-  \renewcommand{\arraystretch}{0.88}%
-  \begin{tabular}{@{}llccc@{}}
-    \toprule
-    Direction & Neighbour & \(h\) & \(W_2\) & Corrected\(/h\) \\
-    \midrule
-    \(\sigma\) & \(110\) & \(0.0414\) & \(0.1874\) & \(4.25\) \\
-    \(\sigma\) & \(105\) & \(0.0212\) & \(0.1309\) & \(5.38\) \\
-    \(\sigma\) & \(102.5\) & \(0.0107\) & \(0.0922\) & \(6.16\) \\
-    \(\mu\) & \(2\) & \(0.3010\) & \(0.1466\) & \(0.437\) \\
-    \(\mu\) & \(1.5\) & \(0.1761\) & \(0.1019\) & \(0.449\) \\
-    \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
-    \bottomrule
-  \end{tabular}
-  \take{Both directions pass. As the step shrinks, \(W_2\) shrinks and the ratio stays \kw{finite}. There is \kw{no jump} at \((100,1)\).}
+  \(\sigma\) is the steeper direction. \(\mu\) is the weaker one.
+  A jump cannot satisfy this bound.
+  \vspace{0.2em}
+  Numerics shrink the step at one cell.
+  The distance shrinks with it, and the ratio of the two stays finite.
+  A jump would make that ratio unbounded.
+  \take{Theory forbids a jump. The local test does not find one. The dependence is \kw{continuous}.}
 \end{frame}
 
 \begin{frame}{One valley, and no cliff}
+  \vfill
   \centering
-  \includegraphics[width=0.46\textwidth]{w2_sigma_mu_surface.png}\\[0.15em]
-  {\footnotesize The height of each cell is its \(16\)-bin \(W_2\) to the cloud at \((100,1)\).
-  That is the distance we already use to tell two clouds apart.
-  Continuous dependence means the height falls toward the noise floor as the cell approaches \((100,1)\).
-  A cliff is a cell that stays high after the parameter has already come close.}
-  \take{\kw{One valley}, \kw{no cliff}. In this \(W_2\), the cloud depends continuously on \((\sigma,\mu)\). Two-step diffusion learns that dependence.}
+  \includegraphics[width=0.52\textwidth]{w2_sigma_mu_surface.png}
+  \take{\kw{One valley}. \kw{No cliff}. The experiment agrees: two-step diffusion learns the continuous dependence.}
+  \vfill
 \end{frame}
 
 \end{document}
