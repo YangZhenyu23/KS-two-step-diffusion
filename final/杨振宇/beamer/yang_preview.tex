@@ -335,47 +335,81 @@
 \renewcommand{\sectime}{About five minutes}
 \section[Two Parameters]{Two Parameters}
 
-\begin{frame}{Two inputs, one direct output}
-  \vfill
-  The sections above use \kw{one parameter}.
-  Here the inputs are the pair \((\sigma,\mu)\), and the network returns the terminal cloud directly.
-  The two parameters can affect each other, so treating them one at a time can miss the joint dependence.
-  \take{The aim is to test whether two-step diffusion learns the \kw{continuous dependence} of the solution on these parameters.}
-  \vfill
-\end{frame}
-
-\begin{frame}{The same algorithm, with two inputs}
-  \vfill
-  The algorithm is still \kw{two-step diffusion}.
-  Only the network input changes, from one scalar to the pair \((\sigma,\mu)\).
-  Each added input multiplies the number of conditions, so the full grid grows \kw{exponentially}.
-  Training on every cell is no longer practical.
-  The sample therefore has two jobs: stay small, so training is fast, and stay representative, so the gap to full-grid training stays small.
-  \take{A \kw{small} sample that still \kw{stands for the whole grid}. Those are the two requirements.}
-  \vfill
-\end{frame}
-
-\begin{frame}{A small sample that still covers every layer}
-  \vfill
-  \begin{tabular}{@{}lccc@{}}
+\begin{frame}{Two inputs, and the dependence they must satisfy}
+  \setlength{\abovedisplayskip}{3pt}%
+  \setlength{\belowdisplayskip}{3pt}%
+  The sections above use one parameter.
+  Here \((\sigma,\mu)\) go in together, and the terminal cloud comes out directly.
+  The two parameters can affect each other.
+  Neighbouring parameters are usable only if
+  \[
+    W_2(\nu_{\theta_1},\nu_{\theta_2})
+    \le L\big(|\sigma_1-\sigma_2|+\sqrt{|\mu_1-\mu_2|}\big).
+  \]
+  \footnotesize
+  \begin{tabular}{@{}lll@{}}
     \toprule
-     & Full grid & Designed sample & Random sample \\
+    Parameter & How it enters & Modulus \\
     \midrule
-    What is used & Every cell & A small subset & The same small size \\
-    Both parameters & Fully seen & Every layer appears & Some layers missing \\
-    Training & Too large to use & Fast, and representative & Not representative \\
+    \(\sigma\) & Shear, linearly & Lipschitz \\
+    \(\mu\) & Diffusion \(\sqrt{2\mu}\) & Weaker square root \\
     \bottomrule
   \end{tabular}
-  \take{The designed sample meets both requirements. A random sample of the same size leaves part of the grid \kw{unseen}.}
-  \vfill
+  \take{The aim is to test whether two-step diffusion learns this \kw{continuous dependence}. A jump would leave neighbouring clouds apart.}
 \end{frame}
 
-\begin{frame}{The dependence is continuous}
-  \vfill
+\begin{frame}{Same algorithm, two inputs, a smaller sample}
+  The algorithm is still \kw{two-step diffusion}.
+  Only the input changes, from one scalar to \((\sigma,\mu)\).
+  Each added input multiplies the grid, so training on all \(200\) cells is no longer practical.
+  The sample must stay \kw{small}, and still stand for the whole grid.
+  \vspace{0.25em}
+  \footnotesize
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+     & Full grid & Designed sample & Random \(40\) \\
+    \midrule
+    Cells & \(200\) & train \(40\), hold out \(160\) & \(40\) \\
+    Each \(\sigma\) layer & \(10\) values of \(\mu\) & exactly twice & \(5\) layers empty \\
+    Each \(\mu\) layer & \(20\) values of \(\sigma\) & exactly four times & \(1\) to \(8\) \\
+    Minimum distance &  & \(0.1053\) & \(0.0526\) \\
+    \bottomrule
+  \end{tabular}
+  \take{The designed sample is small and still \kw{covers every layer}. A random sample of the same size leaves part of the grid unseen.}
+\end{frame}
+
+\begin{frame}{The ratio stays finite as the step shrinks}
+  \setlength{\abovedisplayskip}{2pt}%
+  \setlength{\belowdisplayskip}{2pt}%
+  Fix one cloud at \((100,1)\). The neighbour uses the same particles, so the change comes from the parameter.
+  Noise floor \(0.0644\). The corrected ratio is
+  \[
+    \frac{\sqrt{W_2^2-0.0644^2}}{h},\qquad h=|\Delta\log_{10}\theta|.
+  \]
+  \vspace{0.1em}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}%
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Direction & Neighbour & \(h\) & \(W_2\) & Corrected\(/h\) \\
+    \midrule
+    \(\sigma\) & \(110\) & \(0.0414\) & \(0.1874\) & \(4.25\) \\
+    \(\sigma\) & \(105\) & \(0.0212\) & \(0.1309\) & \(5.38\) \\
+    \(\sigma\) & \(102.5\) & \(0.0107\) & \(0.0922\) & \(6.16\) \\
+    \(\mu\) & \(2\) & \(0.3010\) & \(0.1466\) & \(0.437\) \\
+    \(\mu\) & \(1.5\) & \(0.1761\) & \(0.1019\) & \(0.449\) \\
+    \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
+    \bottomrule
+  \end{tabular}
+  \take{As \(h\) falls, \(W_2\) falls, and the ratio stays \kw{finite}. A jump would send it to infinity. The dependence is continuous.}
+\end{frame}
+
+\begin{frame}{One valley, and no cliff}
   \centering
-  \includegraphics[width=0.56\textwidth]{w2_sigma_mu_surface.png}\\[0.15em]
-  \take{\kw{One valley}, and no cliff. As the parameter step shrinks, neighbouring clouds move closer and the ratio stays finite. Two-step diffusion \kw{learns} this continuous dependence.}
-  \vfill
+  \includegraphics[width=0.55\textwidth]{w2_sigma_mu_surface.png}\\[0.1em]
+  {\footnotesize Height is the \(16\)-bin \(W_2\) from \((100,1)\).
+  Leaving in \(\sigma\) climbs faster than leaving in \(\log_{10}\mu\).}
+  \take{\kw{One valley}, and \kw{no cliff}. Two-step diffusion learns this continuous dependence of the cloud on \((\sigma,\mu)\).}
 \end{frame}
 
 \end{document}
