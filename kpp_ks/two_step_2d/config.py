@@ -83,6 +83,14 @@ class Stage2Config:
     alpha: float = 0.2
     depth: int = 6
     wrap_output: bool = False
+    # Levels that already match MeanFlow. Their residual penalty is multiplied
+    # by easy_residual_scale so the shared corrector does not walk off them.
+    easy_levels: List[float] = field(default_factory=list)
+    easy_residual_scale: float = 1.0
+    # A probe may become the saved corrector only when every training level
+    # stays within guard_margin of that level's untrained MeanFlow score.
+    guard_no_harm: bool = False
+    guard_margin: float = 0.0
     # Hard bound on |f(x)-x|. None keeps the historical unbounded head.
     displacement_cap: Optional[float] = None
     ckpt_every: int = 2000

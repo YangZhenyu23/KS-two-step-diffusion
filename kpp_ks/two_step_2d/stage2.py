@@ -161,6 +161,17 @@ def train_stage2(
     probe_every = int(getattr(s2, "probe_every", 0) or 0)
     probe_n = int(getattr(s2, "probe_samples", 4000))
     probe_levels = list(level_list)
+    easy_levels = [float(x) for x in (getattr(s2, "easy_levels", None) or [])]
+    easy_scale = float(getattr(s2, "easy_residual_scale", 1.0))
+    guard = bool(getattr(s2, "guard_no_harm", False))
+    guard_margin = float(getattr(s2, "guard_margin", 0.0))
+    identity_levels: Optional[List[float]] = None
+
+    def residual_scale(level: float) -> float:
+        for easy in easy_levels:
+            if abs(float(level) - easy) < 1e-6:
+                return easy_scale
+        return 1.0
 
     from tqdm import tqdm
 
@@ -171,14 +182,36 @@ def train_stage2(
         mean_w2, scores = _probe_w2(
             cfg, stage1_model, dp_model, device, probe_levels, probe_n
         )
-        row = {"step": step_num, "mean_w2": mean_w2, "levels": probe_levels, "w2": scores}
+        harmed = []
+        if guard and identity_levels is not None:
+            for lv, score, base in zip(probe_levels, scores, identity_levels):
+                if score > base + guard_margin:
+                    harmed.append((float(lv), float(score), float(base)))
+        eligible = not harmed
+        row = {
+            "step": step_num,
+            "mean_w2": mean_w2,
+            "levels": probe_levels,
+            "w2": scores,
+            "eligible": eligible,
+            "harmed": harmed,
+        }
         probe_log.append(row)
+        probe_dir = run_dir / "probes"
+        probe_dir.mkdir(exist_ok=True)
+        torch.save(dp_model.state_dict(), probe_dir / f"step_{step_num:05d}.pt")
+        harm_txt = (
+            " ok"
+            if eligible
+            else " blocked " + " ".join(f"{lv:.2f}:{score:.4f}>{base:.4f}" for lv, score, base in harmed)
+        )
         print(
             f"stage2 probe step {step_num} mean_w2={mean_w2:.4f} "
-            + " ".join(f"{lv:.2f}:{s:.4f}" for lv, s in zip(probe_levels, scores)),
+            + " ".join(f"{lv:.2f}:{s:.4f}" for lv, s in zip(probe_levels, scores))
+            + harm_txt,
             flush=True,
         )
-        if mean_w2 < best_score:
+        if eligible and mean_w2 < best_score:
             best_score = mean_w2
             best_state = {k: v.detach().cpu().clone() for k, v in dp_model.state_dict().items()}
             torch.save(best_state, run_dir / "stage2_best.pt")
@@ -194,16 +227,17 @@ def train_stage2(
     # all-zero head and moved particles by exactly 0.000 rad).
     identity_score = None
     if probe_every > 0:
-        mean_w2, _ = _probe_w2(
+        mean_w2, identity_scores = _probe_w2(
             cfg, stage1_model, dp_model, device, probe_levels, probe_n
         )
         identity_score = mean_w2
+        identity_levels = list(identity_scores)
         probe_log.append(
             {
                 "step": 0,
                 "mean_w2": mean_w2,
                 "levels": probe_levels,
-                "w2": _,
+                "w2": identity_scores,
                 "note": "untrained identity baseline; not eligible for selection",
             }
         )
@@ -263,10 +297,11 @@ def train_stage2(
         )
         ot_weight = float(getattr(s2, "ot_weight", 1.0))
         hist_weight = float(getattr(s2, "hist_weight", 0.0))
+        res_weight = float(s2.residual_weight) * residual_scale(float(current_level))
         loss = (
             ot_weight * ot_loss
             + hist_weight * hist_loss
-            + s2.residual_weight * residual_term
+            + res_weight * residual_term
             + mmd_weight * mmd_loss
         )
 
@@ -296,15 +331,23 @@ def train_stage2(
             maybe_probe(step + 1)
 
     if best_score == float("inf"):
-        # Nothing ever beat the identity baseline. Keeping `best_state` (which
-        # is still the zero-initialized snapshot) would silently ship a no-op
-        # corrector, so say so loudly and fall back to the last weights.
-        print(
-            "stage2 WARNING: no checkpoint beat the identity baseline "
-            f"({identity_score}); saving last weights instead. DP did not improve.",
-            flush=True,
-        )
-        best_state = {k: v.detach().cpu().clone() for k, v in dp_model.state_dict().items()}
+        # Nothing eligible beat the identity baseline. best_state is still the
+        # zero-initialized snapshot. A no-harm run keeps that snapshot: shipping
+        # the last step would be the checkpoint the guard just refused.
+        # Otherwise say so and fall back to the last weights.
+        if guard:
+            print(
+                "stage2 WARNING: no checkpoint passed the no-harm guard "
+                f"(identity mean {identity_score}); keeping the identity corrector.",
+                flush=True,
+            )
+        else:
+            print(
+                "stage2 WARNING: no checkpoint beat the identity baseline "
+                f"({identity_score}); saving last weights instead. DP did not improve.",
+                flush=True,
+            )
+            best_state = {k: v.detach().cpu().clone() for k, v in dp_model.state_dict().items()}
     else:
         dp_model.load_state_dict(best_state)
     torch.save(dp_model.state_dict(), run_dir / "stage2_final.pt")

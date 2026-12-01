@@ -86,6 +86,20 @@ def run(exp: str, mode: str, args: argparse.Namespace) -> Path:
         cfg.stage2.displacement_cap = float(args.displacement_cap)
     if getattr(args, "gamma_refresh", None) is not None:
         cfg.stage2.gamma_refresh = int(args.gamma_refresh)
+    if getattr(args, "hist_bins", None) is not None:
+        cfg.stage2.hist_bins = int(args.hist_bins)
+    if getattr(args, "hist_blur", None) is not None:
+        cfg.stage2.hist_blur = float(args.hist_blur)
+    if getattr(args, "probe_samples", None) is not None:
+        cfg.stage2.probe_samples = int(args.probe_samples)
+    if getattr(args, "easy_levels", None):
+        cfg.stage2.easy_levels = [float(x) for x in str(args.easy_levels).split(",") if x.strip()]
+    if getattr(args, "easy_residual_scale", None) is not None:
+        cfg.stage2.easy_residual_scale = float(args.easy_residual_scale)
+    if getattr(args, "guard_no_harm", False):
+        cfg.stage2.guard_no_harm = True
+    if getattr(args, "guard_margin", None) is not None:
+        cfg.stage2.guard_margin = float(args.guard_margin)
     if getattr(args, "batch_refresh", None) is not None:
         cfg.stage2.batch_refresh = int(args.batch_refresh)
     if getattr(args, "adaptive_power", None) is not None:
@@ -192,6 +206,29 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--hist-weight", default=None, help="Stage II histogram term weight")
     parser.add_argument("--residual-weight", default=None, help="Stage II residual penalty")
     parser.add_argument("--ot-weight", default=None, help="Stage II mini-batch EMD weight")
+    parser.add_argument("--hist-bins", default=None, help="Stage II histogram bins")
+    parser.add_argument("--hist-blur", default=None, help="Stage II soft-histogram blur")
+    parser.add_argument("--probe-samples", default=None, help="particles per probe level")
+    parser.add_argument(
+        "--easy-levels",
+        default=None,
+        help="comma-separated log2 sigma whose residual penalty is scaled up",
+    )
+    parser.add_argument(
+        "--easy-residual-scale",
+        default=None,
+        help="residual multiplier on --easy-levels",
+    )
+    parser.add_argument(
+        "--guard-no-harm",
+        action="store_true",
+        help="keep a probe only if no training level exceeds its MeanFlow W2",
+    )
+    parser.add_argument(
+        "--guard-margin",
+        default=None,
+        help="allowed W2 increase over MeanFlow when --guard-no-harm is set",
+    )
     parser.add_argument(
         "--displacement-cap",
         default=None,
