@@ -199,142 +199,135 @@
 \renewcommand{\sectime}{About six minutes}
 \section[KPP]{KPP}
 
-\begin{frame}{What the KPP formula is computing}
-  \setlength{\abovedisplayskip}{3pt}%
-  \setlength{\belowdisplayskip}{3pt}%
-  \setlength{\abovedisplayshortskip}{2pt}%
-  \setlength{\belowdisplayshortskip}{2pt}%
+\begin{frame}{The KPP equation, and what the cloud is for}
+  \setlength{\abovedisplayskip}{1pt}%
+  \setlength{\belowdisplayskip}{1pt}%
+  \setlength{\abovedisplayshortskip}{0pt}%
+  \setlength{\belowdisplayshortskip}{0pt}%
+  \setlength{\topsep}{1pt}%
+  \setlength{\partopsep}{0pt}%
+  \setlength{\aboverulesep}{0.35ex}%
+  \setlength{\belowrulesep}{0.35ex}%
+  \renewcommand{\arraystretch}{0.9}%
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.56\textwidth}
+    \begin{column}{0.57\textwidth}
+      \footnotesize
       The concentration in a periodic flow satisfies
       \[
         \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
       \]
-      The number this equation is used for is the \kw{front speed}
+      The prediction is an \kw{\(N\)-particle cloud}, \(N=2\times 10^4\).
+      The \kw{front speed} read from that cloud is
       \[
         c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
       \]
-      \(\mu(\lambda)\) is the \kw{principal eigenvalue} of the twisted diffusion
-      \[
-        \mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t.
-      \]
     \end{column}
     \begin{column}{0.41\textwidth}
-      \footnotesize
-      \begin{tabular}{@{}lp{3.35cm}@{}}
+      \scriptsize
+      \setlength{\tabcolsep}{3pt}%
+      \begin{tabular}{@{}ll@{}}
         \toprule
         Symbol & Meaning \\
         \midrule
-        \(u\) & Reactant concentration \\
+        \(u\) & Concentration \\
         \(\kappa=\sigma\) & Diffusion, the condition \\
         \(v\) & Periodic flow \\
         \(ru(1-u)\) & KPP reaction \\
-        \(\mu(\lambda)\) & Eigenvalue stored by the measure \\
+        \(\mu(\lambda)\) & Eigenvalue in the cloud \\
         \bottomrule
       \end{tabular}
     \end{column}
   \end{columns}
-  \take{The network does not draw the front. It learns the \kw{invariant measure} that carries \(\mu(\lambda)\). A Feynman--Kac \kw{warm start} from that cloud returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\) is the speed. Here \(\sigma=\kappa\) and \((\lambda,\theta)=(2,1)\).}
+  \vspace{0.05em}
+  {\scriptsize \(\mu(\lambda)\) is the principal eigenvalue of
+  \(\mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t\).
+  KPP uses a \kw{different map} from Keller--Segel.\par}
+  \vspace{0.02em}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+     & Keller--Segel & KPP \\
+    \midrule
+    Domain & Euclidean \(\mathbb{R}^3\) & Torus \(\mathbb{T}^2,\mathbb{T}^3\) \\
+    Coordinates & Raw \(x\) & \((x,\sin x,\cos x)\) \\
+    Coupling & Straight line & Periodic geodesic \\
+    Corrector & 4 residual blocks & 6 residual blocks \\
+    The cloud is & A terminal law & A warm start for \(\mu(\lambda)\) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-0.15em}
+  \take{A Feynman--Kac warm start returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\). Here \(\sigma=\kappa\) and \((\lambda,\theta)=(2,1)\).}
 \end{frame}
 
-\begin{frame}{Same equation, a different map from Keller--Segel}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.62\textwidth}
-      \footnotesize
-      \setlength{\tabcolsep}{3pt}%
-      \begin{tabular}{@{}p{2.15cm}p{2.25cm}p{2.55cm}@{}}
-        \toprule
-         & Keller--Segel & KPP \\
-        \midrule
-        Domain & Euclidean \(\mathbb{R}^3\) & Torus \(\mathbb{T}^2,\mathbb{T}^3\) \\
-        Coordinates & Raw \(x\) & \((x,\sin x,\cos x)\) \\
-        Coupling & Straight line & Periodic geodesic \\
-        Corrector & 4 residual blocks & 6 residual blocks \\
-        The cloud is & A terminal law & A warm start \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.34\textwidth}
-      \footnotesize
-      \begin{tabular}{@{}ll@{}}
-        \toprule
-        Protocol & Value \\
-        \midrule
-        \((\lambda,\theta)\) & \((2,1)\) \\
-        Particles \(M\) & \(2\times 10^4\) \\
-        Generations \(T\) & \(4096\) \\
-        Train \(\log_2\sigma\) & \(-2.00\) to \(-3.75\) \\
-        Evaluate to & \(-4.50\) \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-  \end{columns}
-  \vspace{0.35em}
-  Keller--Segel stops when the terminal cloud is in hand.
-  KPP keeps that cloud only as the \kw{warm start} that reads the eigenvalue.
-  \take{The lift \((x,\sin x,\cos x)\) is on the 2D map and the corrector, so the two ends of the period are one point. The 3D score is an \(x\)--\(z\) \kw{projection}, not the full-space distance. The last three \(\sigma\) values are \kw{extrapolation}.}
+\begin{frame}{One sigma: Reference, MeanFlow, DeepParticle, MeanFlow+DP}
+  \centering
+  \includegraphics[width=\textwidth]{kpp_heat_train.png}\\[-0.2em]
+  {\scriptsize \(\sigma=2^{-3.75}\), end of training, one color scale.
+  DeepParticle is the stage-II map on the prior; it was trained to correct MeanFlow.}
+  \take{The \kw{ridge} is the structure of the cloud. MeanFlow already places it, and MeanFlow+DP stays on it. Starting the corrector from the prior leaves no ridge. \kw{Two-step diffusion} learned that structure.}
 \end{frame}
 
-\begin{frame}{The \(W_2\) loss, inside and past the training range}
+\begin{frame}{The eigenvalue rate stays the same}
+  At \(\sigma=2^{-4.5}\), the long-run speed is \(0.7842\).
+  A cold start near \(0.51\) still needs about \(10^2\) generations.
+  \vspace{0.15em}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.42\textwidth}
-      \raggedright
-      A uniform cloud stays between \(1.05\) and \(1.17\).
-      The dashed line is the end of training, \(-\log_2\sigma=3.75\).
-      \vspace{0.2em}
+    \begin{column}{0.40\textwidth}
       \footnotesize
       \begin{tabular}{@{}lcc@{}}
         \toprule
-        \(-\log_2\sigma\) & MF & DP \\
+        \(T\) & MeanFlow & MeanFlow+DP \\
         \midrule
-        \(2.00\) & \(0.0962\) & \(0.0859\) \\
-        \(3.75\) & \(0.1424\) & \(0.1274\) \\
-        \(4.50\) & \(0.2629\) & \(0.2439\) \\
+        \(1\) & \(0.8180\) & \(0.8205\) \\
+        \(128\) & \(0.7841\) & \(0.7838\) \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.7em}
+      At \(T=128\) the two speeds differ by \(0.0003\).
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[height=0.46\textheight]{kpp_eigen_latest.png}
+    \end{column}
+  \end{columns}
+  \take{Both warm starts sit on \(0.7842\) by \(T=128\). The convergence \kw{rate stays the same}. The corrector moves histogram \(W_2\), which stays \kw{\(O(10^{-1})\)}. The 3D curve was not rerun.}
+\end{frame}
+
+\begin{frame}{The \(W_2\) loss, and how much it drops}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.44\textwidth}
+      \raggedright
+      A uniform cloud stays between \(1.05\) and \(1.17\).
+      The dashed line is the end of training, \(-\log_2\sigma=3.75\).
+      \vspace{0.15em}
+      \footnotesize
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \(-\log_2\sigma\) & MF & +DP & Drop \\
         \midrule
-        Mean & \(0.1434\) & \(0.1333\) \\
+        \(2.00\) & \(0.0962\) & \(0.0859\) & \(0.0103\) \\
+        \(3.75\) & \(0.1424\) & \(0.1274\) & \(0.0150\) \\
+        \(4.50\) & \(0.2629\) & \(0.2439\) & \(0.0190\) \\
+        \midrule
+        Mean & \(0.1434\) & \(0.1333\) & \(0.0101\) \\
         \bottomrule
       \end{tabular}
     \end{column}
-    \begin{column}{0.56\textwidth}
+    \begin{column}{0.54\textwidth}
       \centering
-      \includegraphics[height=0.44\textheight]{kpp_w2_2d_latest.png}
+      \includegraphics[height=0.48\textheight]{kpp_w2_2d_latest.png}
     \end{column}
   \end{columns}
   \take{This corrector is lower on \kw{all 11} values, including the first three \(\sigma\) and every extrapolation. Source MeanFlow mean \(0.0769\); at \(4.50\) the source is \(0.0456\).}
 \end{frame}
 
-\begin{frame}{One sigma: Reference, MeanFlow, MeanFlow+DP}
+\begin{frame}{Extrapolation: the largest \(W_2\) drop}
   \centering
-  \includegraphics[width=\textwidth]{kpp_invariant_one_sigma.png}\\[0.15em]
-  {\small \(\sigma=2^{-3.75}\), the end of training. One color scale.
-  The \kw{ridge} is already in MeanFlow. MeanFlow+DP stays on it.}
-\end{frame}
-
-\begin{frame}{The speed matches before the geometry does}
-  At \(\sigma=2^{-4.5}\) a uniform cloud still needs about \(10^2\) generations.
-  Both \kw{warm starts} are already beside the long-run speed.
-  \vspace{0.02em}
-  \footnotesize
-  \begin{tabular}{@{}lcccc@{}}
-    \toprule
-     & Long run & Cold start & MeanFlow & Corrector \\
-    \midrule
-    \(\mathbb{T}^2\) & \(0.7842\) & about \(0.51\) & \(0.7841\) at \(T=128\) & \(0.7848\) at \(T=128\) \\
-    \(\mathbb{T}^3\) & \(0.6147\) & about \(0.36\) & \(0.6148\) at \(T=1\) & \(0.6142\) at \(T=128\) \\
-    \bottomrule
-  \end{tabular}
-  \vspace{-0.35em}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.49\textwidth}
-      \centering
-      \includegraphics[height=0.30\textheight]{kpp_eigen_2d_plot.png}
-    \end{column}
-    \begin{column}{0.49\textwidth}
-      \centering
-      \includegraphics[height=0.30\textheight]{kpp_eigen_3d_plot.png}
-    \end{column}
-  \end{columns}
-  \take{The scalar \kw{front speed} can already match, while histogram \(W_2\) on these clouds is still \kw{\(O(10^{-1})\)}. Usable as a warm start. Not yet the thin reference ridge.}
+  \includegraphics[width=\textwidth]{kpp_heat_extrap.png}\\[-0.15em]
+  {\scriptsize \(\sigma=2^{-4.50}\). Held-out drops:
+  \(4.00\) is \(0.0083\), \(4.25\) is \(0.0124\), \(4.50\) is \(0.0190\).}
+  \take{This sigma is the largest drop, \(0.2629\to 0.2439\), not the smallest error. The \kw{ridge} is still in MeanFlow and MeanFlow+DP.}
 \end{frame}
 
 \renewcommand{\sectime}{About five minutes}
