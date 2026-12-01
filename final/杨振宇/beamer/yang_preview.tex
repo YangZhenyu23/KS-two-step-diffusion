@@ -340,8 +340,8 @@
   \setlength{\belowdisplayskip}{3pt}%
   The sections above use one parameter.
   Here \((\sigma,\mu)\) go in together, and the terminal cloud comes out directly.
-  The two parameters can affect each other.
-  Neighbouring parameters are usable only if
+  We train on a few cells, then ask for the cells between them.
+  That question has an answer only if nearby parameters give nearby clouds:
   \[
     W_2(\nu_{\theta_1},\nu_{\theta_2})
     \le L\big(|\sigma_1-\sigma_2|+\sqrt{|\mu_1-\mu_2|}\big).
@@ -381,8 +381,8 @@
 \begin{frame}{The ratio stays finite as the step shrinks}
   \setlength{\abovedisplayskip}{2pt}%
   \setlength{\belowdisplayskip}{2pt}%
-  Fix one cloud at \((100,1)\). The neighbour uses the same particles, so the change comes from the parameter.
-  Noise floor \(0.0644\). The corrected ratio is
+  From \((100,1)\), move one parameter at a time. The neighbour reuses the same particles, so the change comes from the parameter.
+  Noise floor \(0.0644\). Divide the noise-corrected distance by the step:
   \[
     \frac{\sqrt{W_2^2-0.0644^2}}{h},\qquad h=|\Delta\log_{10}\theta|.
   \]
@@ -401,15 +401,15 @@
     \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
     \bottomrule
   \end{tabular}
-  \take{As \(h\) falls, \(W_2\) falls, and the ratio stays \kw{finite}. A jump would send it to infinity. The dependence is continuous.}
+  \take{One interior point, both directions. As the step shrinks, \(W_2\) shrinks and the ratio stays \kw{finite}. There is \kw{no jump}.}
 \end{frame}
 
 \begin{frame}{One valley, and no cliff}
   \centering
   \includegraphics[width=0.55\textwidth]{w2_sigma_mu_surface.png}\\[0.1em]
-  {\footnotesize Height is the \(16\)-bin \(W_2\) from \((100,1)\).
-  Leaving in \(\sigma\) climbs faster than leaving in \(\log_{10}\mu\).}
-  \take{\kw{One valley}, and \kw{no cliff}. Two-step diffusion learns this continuous dependence of the cloud on \((\sigma,\mu)\).}
+  {\footnotesize Each height is the distance to the cloud at \((100,1)\).
+  Continuity is a smooth fall into that cell, not a cliff.}
+  \take{\kw{One valley}, and \kw{no cliff}. The cloud depends continuously on \((\sigma,\mu)\), and two-step diffusion learns it.}
 \end{frame}
 
 \end{document}
