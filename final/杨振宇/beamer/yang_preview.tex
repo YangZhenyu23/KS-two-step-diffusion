@@ -296,24 +296,34 @@
 \end{frame}
 
 \begin{frame}{Why the corrector moves \(W_2\) so little}
-  The score compares two \kw{empirical clouds}.
-  Split one KPP reference in half and the same 72-bin distance is already \(0.063\) to \(0.068\).
-  Two copies of the same law still sit above zero.
-  That \kw{noise floor} is the lower bound of this estimator.
-  \vspace{0.3em}
+  \setlength{\abovedisplayskip}{1pt}%
+  \setlength{\belowdisplayskip}{1pt}%
+  \setlength{\topsep}{0pt}%
+  \setlength{\partopsep}{0pt}%
   \footnotesize
+  A cloud of \(N=2\times 10^4\) particles is the \kw{empirical measure}
+  \(\displaystyle\hat\nu_N=\frac1N\sum_{i=1}^{N}\delta_{X_i}\).
+  The loss bins both clouds on a \(72\times 72\) torus and takes the exact EMD
+  \[
+    W_2(\hat p,\hat q)
+    =\Bigl(\min_{\pi}\sum_{b,c}\pi_{bc}\,d_{\mathbb{T}}^2(x_b,x_c)\Bigr)^{1/2}.
+  \]
+  Each \(X_i\) is one \kw{Monte Carlo} draw.
+  The floor is a \kw{bootstrap}: three times, draw two clouds of size \(N\) with replacement from the same reference and average this \(W_2\).
+  Two copies of one law still score \(0.063\) to \(0.068\).
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}%
+  \renewcommand{\arraystretch}{0.95}%
   \begin{tabular}{@{}lcccc@{}}
     \toprule
-    \(-\log_2\sigma\) & Floor & MeanFlow & MeanFlow+DP & Still above the floor \\
+    \(-\log_2\sigma\) & Floor & MeanFlow & MeanFlow+DP & Still above \\
     \midrule
     \(2.00\) & \(0.0683\) & \(0.0962\) & \(0.0859\) & \(0.0176\) \\
     \(2.50\) & \(0.0665\) & \(0.0965\) & \(0.0880\) & \(0.0215\) \\
     \bottomrule
   \end{tabular}
-  \vspace{0.25em}
-  At these two levels MeanFlow itself is only \(0.0279\) and \(0.0300\) above the floor.
-  The corrector removes \(0.0103\) and \(0.0085\).
-  \take{MeanFlow+DP is already next to the \kw{empirical lower bound}. The drop is the small remainder this estimator can still see.}
+  \vspace{-0.25em}
+  \take{This bootstrap keeps a \kw{lower bound} on \(W_2\). MeanFlow is only \(0.0279\) and \(0.0300\) above it, and the corrector removes \(0.0103\) and \(0.0085\).}
 \end{frame}
 
 \renewcommand{\sectime}{About five minutes}
