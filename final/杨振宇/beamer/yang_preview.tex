@@ -1,0 +1,361 @@
+% YANG Zhenyu's three sections, laid out like the Related Works preview:
+% one claim per frame, with prose, a formula, a table, or a figure.
+% Theme matches final/beamer/final_report.tex.
+% Compile from this directory:
+%   latexmk -pdf -interaction=nonstopmode -halt-on-error yang_preview.tex
+\documentclass[aspectratio=169,11pt,t]{beamer}
+
+\usefonttheme{professionalfonts}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{HKUGreen}{RGB}{0,104,87}
+\definecolor{HKUGreenDark}{RGB}{0,62,54}
+\definecolor{HKULight}{RGB}{232,243,240}
+\definecolor{HKUGrey}{RGB}{70,78,76}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=HKUGreen}
+\setbeamercolor{frametitle}{fg=HKUGreenDark,bg=white}
+\setbeamercolor{title}{fg=HKUGreenDark}
+\setbeamercolor{itemize item}{fg=HKUGreen}
+\setbeamercolor{section in head/foot}{fg=white,bg=HKUGreenDark}
+\setbeamercolor{section in head/foot shaded}{fg=HKULight!70,bg=HKUGreenDark}
+\setbeamercolor{author in head/foot}{fg=white,bg=HKUGreenDark}
+\setbeamercolor{title in head/foot}{fg=white,bg=HKUGreen}
+\setbeamercolor{date in head/foot}{fg=white,bg=HKUGreenDark}
+
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{section in head/foot}{size=\scriptsize,series=\bfseries}
+\setbeamerfont{author in head/foot}{size=\scriptsize}
+\setbeamerfont{title in head/foot}{size=\scriptsize}
+\setbeamerfont{date in head/foot}{size=\scriptsize}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\hypersetup{hidelinks}
+
+\graphicspath{{fig/}{../../figures/}}
+\BeforeBeginEnvironment{tabular}{\par\begin{center}}
+\AfterEndEnvironment{tabular}{\end{center}}
+
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.7ex,dp=1.05ex]{section in head/foot}%
+    \insertsectionnavigationhorizontal{\paperwidth}{\hskip0.55em}{\hskip0.55em}%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.12em}%
+  \insertframetitle\par
+  \vspace{0.08em}%
+  {\color{HKUGreen}\rule{\textwidth}{0.7pt}}\par
+  \vspace{0.2em}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.28\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1em]{author in head/foot}%
+      \usebeamerfont{author in head/foot}YANG Zhenyu%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.50\paperwidth,ht=2.6ex,dp=1.1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}ARIN7600 \quad \insertsectionhead%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.6ex,dp=1.1ex,rightskip=1em]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\hfill\insertframenumber\,/\,\inserttotalframenumber%
+    \end{beamercolorbox}%
+  }%
+}
+
+\newcommand{\sectime}{}
+\AtBeginSection[]{%
+  \begin{frame}[plain]
+    \vfill
+    {\color{HKUGreen}\rule{2.4cm}{2.2pt}}\par\vspace{0.7em}
+    {\color{HKUGreen}\Large\bfseries \insertsectionnumber}\par\vspace{0.2em}
+    {\Huge\bfseries \insertsection}\par\vspace{0.55em}
+    {\color{HKUGrey}\large \sectime}\par
+    \vfill
+  \end{frame}%
+}
+
+\newcommand{\src}[1]{%
+  \par\vspace{0.35em}%
+  {\scriptsize\color{HKUGrey}#1}\par
+}
+
+\title{Two-Step Diffusion}
+\subtitle{Introduction, KPP, and two parameters}
+\author{YANG Zhenyu}
+\institute{The University of Hong Kong\\ MSc in Artificial Intelligence}
+\date{27 November 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[HKUGreen] (current page.north west) rectangle ([yshift=-1.9cm]current page.north east);
+    \fill[HKUGreenDark] (current page.south west) rectangle ([yshift=1.45cm]current page.south east);
+    \node[anchor=north west,text=white,font=\small] at ([xshift=0.85cm,yshift=-0.42cm]current page.north west)
+      {The University of Hong Kong};
+    \node[anchor=north west,text=HKULight,font=\scriptsize] at ([xshift=0.85cm,yshift=-1.05cm]current page.north west)
+      {Master of Science in Artificial Intelligence \quad ARIN7600};
+    \node[anchor=south,text=white,font=\scriptsize,align=center] at ([yshift=0.38cm]current page.south)
+      {YANG Zhenyu \quad Group 12.2\\[0.15em]
+       Supervisor: Prof.\ Zhiwen Zhang \quad 27 November 2026};
+  \end{tikzpicture}
+  \vspace{2.2cm}
+  \begin{center}
+    {\LARGE\bfseries Two-Step Diffusion}\\[0.45em]
+    {\large Introduction, KPP, and two parameters}\\[0.7em]
+    {\color{HKUGrey} Layout preview of these three sections}
+  \end{center}
+\end{frame}
+
+\renewcommand{\sectime}{About four minutes}
+\section[Introduction]{Introduction}
+
+\begin{frame}{What the measure is for}
+  The object we have to deliver is a particle cloud: a terminal law, or an invariant measure.
+  It is usable only when its mass, spread, and geometry agree with the reference.
+  The score is \(W_2\).
+  \vspace{0.15em}
+  \small
+  \begin{tabular}{@{}p{5.6cm}p{6.4cm}@{}}
+    \toprule
+    What the measure is used for & Example \\
+    \midrule
+    To represent the solution & The Keller--Segel terminal cloud \\
+    To carry the principal eigenvalue & The KPP speed
+    \(c^*(e)=\inf_{\lambda>0}\mu(\lambda)/\lambda\) \\
+    \bottomrule
+  \end{tabular}
+  \src{Group report, Introduction.}
+\end{frame}
+
+\begin{frame}{A new parameter should not repeat the solve}
+  The interacting-particle method builds one reference cloud for each parameter.
+  The trajectory is long, and the next parameter starts it again.
+  \vspace{0.1em}
+  \small
+  \begin{tabular}{@{}p{3.3cm}p{4.5cm}p{4.6cm}@{}}
+    \toprule
+     & Interacting particles & Conditioned DeepParticle \\
+    \midrule
+    Parameter changes & Recompute the trajectory & Same network, new \(\eta\) \\
+    Unseen \(\eta\) & No cloud is stored & Output must still be usable \\
+    Cost & A long integration & Train once, then two passes \\
+    \bottomrule
+  \end{tabular}
+  \src{Group report, Introduction.}
+\end{frame}
+
+\begin{frame}{MeanFlow first, so the coupling stays local}
+  The original DeepParticle loss is an optimal-transport coupling.
+  On \(10^5\) particles the full cost matrix does not fit in one training step.
+  MeanFlow moves the prior near the support, and the corrector only finishes a local move.
+  \vspace{0.05em}
+  \[
+    \epsilon
+    \longmapsto
+    x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta)
+    \longmapsto
+    \hat x=f_\phi(x_{\mathrm{MF}},\eta),
+    \qquad
+    f_\phi(x,\eta)=x+\alpha h_\phi(x,\eta).
+  \]
+  \vspace{-0.55em}
+  \footnotesize
+  \begin{tabular}{@{}llp{5.8cm}@{}}
+    \toprule
+    Stage & Transport & Role \\
+    \midrule
+    Reference cloud & None in the training step & Euler--Maruyama or genetic particles \\
+    MeanFlow & None & One evaluation, onto the support \\
+    DeepParticle & Mini-batch, local & Near-identity corrector, \(f=x+\alpha h\) \\
+    \bottomrule
+  \end{tabular}
+  \src{Group report, Introduction. The particle solver is not called at inference.}
+\end{frame}
+
+\renewcommand{\sectime}{About six minutes}
+\section[KPP]{KPP}
+
+\begin{frame}{The front speed is stored in a measure}
+  In a periodic flow the concentration satisfies
+  \[
+    \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u),
+    \qquad
+    c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
+  \]
+  \(\mu(\lambda)\) is the principal eigenvalue of the twisted diffusion
+  \[
+    \mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t
+  \]
+  on the torus.
+  The network learns the invariant measure, not the front.
+  A Feynman--Kac system started from that cloud returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\).
+  \src{Group report, Secs.\ 4.2--4.3. Here \(\sigma=\kappa\), and \((\lambda,\theta)=(2,1)\).}
+\end{frame}
+
+\begin{frame}{This map is not the Keller--Segel map}
+  Keller--Segel reads Euclidean coordinates.
+  KPP has to see that the torus is periodic.
+  \vspace{0.05em}
+  \small
+  \begin{tabular}{@{}p{3.2cm}p{4.6cm}p{5.0cm}@{}}
+    \toprule
+     & Keller--Segel & KPP \\
+    \midrule
+    Domain & Euclidean \(\mathbb{R}^3\) & Torus \(\mathbb{T}^2\) or \(\mathbb{T}^3\) \\
+    Coordinates & Raw \(x\) & \((x,\sin x,\cos x)\) \\
+    Coupling & Euclidean line & Periodic geodesic \\
+    Corrector & 4 residual blocks & 6 residual blocks \\
+    Use of the cloud & Terminal law & Warm start for the eigenvalue \\
+    \bottomrule
+  \end{tabular}
+  \src{Train \(\log_2\sigma\) from \(-2.00\) to \(-3.75\); evaluate through \(-4.50\).
+  \(M=2\times 10^4\), \(T=4096\).
+  The lift is on the 2D map and the corrector.
+  The 3D error is an \(x\)--\(z\) projection.}
+\end{frame}
+
+\begin{frame}{Inside the training range, \(W_2\) stays near \(0.14\)}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \raggedright
+      A uniform cloud stays between \(1.05\) and \(1.17\).
+      The corrector is lower on 8 of 11 values, including every extrapolation.
+      \vspace{0.25em}
+      \footnotesize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \(-\log_2\sigma\) & MF & DP \\
+        \midrule
+        \(2.00\) & \(0.0962\) & \(0.1061\) \\
+        \(3.75\) & \(0.1424\) & \(0.1368\) \\
+        \(4.50\) & \(0.2629\) & \(0.2326\) \\
+        \midrule
+        Mean & \(0.1434\) & \(0.1345\) \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[height=0.50\textheight]{kpp_w2_2d_plot.png}\\[0.15em]
+      {\scriptsize Dashed line: end of training, \(-\log_2\sigma=3.75\).}
+    \end{column}
+  \end{columns}
+  \src{Source MeanFlow mean \(0.0769\); at \(4.50\) the source reports \(0.0456\).
+  In 3D the projected means are \(0.1293\) and \(0.1065\) (source \(0.1312\) and \(0.0294\)).}
+\end{frame}
+
+\begin{frame}{The learned cloud is a ridge, not a uniform blob}
+  \centering
+  \includegraphics[height=0.60\textheight]{kpp_invariant_2d.png}\\[0.15em]
+  {\scriptsize Top: training, \(\sigma=2^{-3.75}\).
+  Bottom: extrapolation, \(\sigma=2^{-4}\).
+  Columns: MeanFlow, corrector, Feynman--Kac reference.}
+  \src{Group report, Sec.\ 4.3. The ridge tightens as \(\sigma\) falls. It does not return to the uniform cloud.}
+\end{frame}
+
+\begin{frame}{The speed matches before the geometry does}
+  At \(\sigma=2^{-4.5}\), a uniform cloud still needs about \(10^2\) generations.
+  Both warm starts are already beside the long-run speed.
+  \vspace{0.05em}
+  \footnotesize
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+     & Long run & Cold start & Quoted warm start \\
+    \midrule
+    \(\mathbb{T}^2\) & \(0.7842\) & about \(0.51\) & MeanFlow \(0.7841\) at \(T=128\) \\
+    \(\mathbb{T}^3\) & \(0.6147\) & about \(0.36\) & MeanFlow \(0.6148\) at \(T=1\) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-0.2em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[height=0.36\textheight]{kpp_eigen_2d_plot.png}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[height=0.36\textheight]{kpp_eigen_3d_plot.png}
+    \end{column}
+  \end{columns}
+  \src{Histogram \(W_2\) on these clouds is still \(O(10^{-1})\).
+  The measure is a usable warm start for the speed, and it is not yet the thin reference ridge.}
+\end{frame}
+
+\renewcommand{\sectime}{About five minutes}
+\section[Two Parameters]{Two Parameters}
+
+\begin{frame}{Continuity has to hold before the sample does}
+  The condition is now \(\eta=(\sigma,\mu)\), not a single amplitude.
+  Training on 40 cells and asking for the cells between them is meaningful only if the terminal cloud itself moves continuously in the same 16-bin \(W_2\).
+  \vspace{0.1em}
+  \[
+    W_2(\nu_{\theta_1},\nu_{\theta_2})
+    \le L\big(|\sigma_1-\sigma_2|+\sqrt{|\mu_1-\mu_2|}\big).
+  \]
+  \vspace{-0.35em}
+  The shear enters linearly in \(\sigma\).
+  The diffusion coefficient is \(\sqrt{2\mu}\), so that direction is a weaker square-root modulus.
+  \src{Group report, Sec.\ 5. This is the modulus implied by the particle system, not a fit to the surface.}
+\end{frame}
+
+\begin{frame}{Forty cells stand in for two hundred}
+  The full grid is \(20\) values of \(\sigma\), from \(10\) to \(200\), times \(10\) geometric values of \(\mu\), from \(0.1\) to \(10\).
+  Each cell is \(10^5\) particles from the same initial sample.
+  \vspace{0.1em}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+     & Full grid & Latin hypercube & Random 40 \\
+    \midrule
+    Cells & \(200\) & train \(40\), hold out \(160\) & \(40\) \\
+    Each \(\sigma\) layer & \(10\) values of \(\mu\) & exactly twice & \(5\) layers empty \\
+    Each \(\mu\) layer & \(20\) values of \(\sigma\) & exactly four times & from \(1\) to \(8\) \\
+    Minimum distance &  & \(0.1053\) & \(0.0526\) \\
+    \bottomrule
+  \end{tabular}
+  \src{An empty \(\sigma\) layer is a strip of the grid the network never sees.}
+\end{frame}
+
+\begin{frame}{The ratio stays finite as the step shrinks}
+  One cloud is fixed at \((\sigma,\mu)=(100,1)\).
+  The neighbour is resimulated from the same \(10^5\) particles.
+  The noise floor is \(0.0644\).
+  The last column divides the noise-corrected distance by \(h=|\Delta\log_{10}\theta|\).
+  \vspace{0.05em}
+  \footnotesize
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Direction & Neighbour & \(h\) & \(W_2\) & Corrected\(/h\) \\
+    \midrule
+    \(\sigma\) & \(110\) & \(0.0414\) & \(0.1874\) & \(4.25\) \\
+    \(\sigma\) & \(105\) & \(0.0212\) & \(0.1309\) & \(5.38\) \\
+    \(\sigma\) & \(102.5\) & \(0.0107\) & \(0.0922\) & \(6.16\) \\
+    \(\mu\) & \(2\) & \(0.3010\) & \(0.1466\) & \(0.437\) \\
+    \(\mu\) & \(1.5\) & \(0.1761\) & \(0.1019\) & \(0.449\) \\
+    \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
+    \bottomrule
+  \end{tabular}
+  \src{As \(h\) falls, \(W_2\) falls. A jump would send the ratio to infinity.
+  The last \(\mu\) step is only \(0.008\) above the noise floor.}
+\end{frame}
+
+\begin{frame}{One valley, and no cliff}
+  \centering
+  \includegraphics[height=0.56\textheight]{w2_sigma_mu_surface.png}\\[0.12em]
+  {\scriptsize Height: 16-bin \(W_2\) from the cloud at \((100,1)\) to every other cell.
+  The valley sits at that cell.
+  Moving in \(\sigma\) climbs faster than moving in \(\log_{10}\mu\).}
+  \src{Group report, Sec.\ 5.
+  Both steps of two-step diffusion are continuous in \((\log_{10}\sigma,\log_{10}\mu)\), so this dependence is inside the model class.}
+\end{frame}
+
+\end{document}
