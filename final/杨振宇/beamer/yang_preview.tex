@@ -229,7 +229,7 @@
   \includegraphics[width=\textwidth]{kpp_heat_train.png}\\[-0.2em]
   {\scriptsize \(\sigma=2^{-3.75}\), end of training, one color scale.
   DeepParticle is the stage-II map on the prior; it was trained to correct MeanFlow.}
-  \take{The \kw{ridge} is the structure of the cloud. MeanFlow already places it, and MeanFlow+DP stays on it. Starting the corrector from the prior leaves no ridge. \kw{Two-step diffusion} learned that structure.}
+  \take{The \kw{ridge} is the structure of the cloud. MeanFlow has already reproduced it. With DP the particles gather more densely, and the structure becomes clearer. DeepParticle alone cannot learn it. \kw{Two-step diffusion} learned the structure.}
 \end{frame}
 
 \begin{frame}{The eigenvalue rate stays the same}
