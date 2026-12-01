@@ -287,29 +287,27 @@
         \toprule
         \(-\log_2\sigma\) & MF & DP \\
         \midrule
-        \(2.00\) & \(0.0962\) & \(0.1061\) \\
-        \(3.75\) & \(0.1424\) & \(0.1368\) \\
-        \(4.50\) & \(0.2629\) & \(0.2326\) \\
+        \(2.00\) & \(0.0962\) & \(0.0859\) \\
+        \(3.75\) & \(0.1424\) & \(0.1274\) \\
+        \(4.50\) & \(0.2629\) & \(0.2439\) \\
         \midrule
-        Mean & \(0.1434\) & \(0.1345\) \\
+        Mean & \(0.1434\) & \(0.1333\) \\
         \bottomrule
       \end{tabular}
     \end{column}
     \begin{column}{0.56\textwidth}
       \centering
-      \includegraphics[height=0.44\textheight]{kpp_w2_2d_plot.png}
+      \includegraphics[height=0.44\textheight]{kpp_w2_2d_latest.png}
     \end{column}
   \end{columns}
-  \take{Corrector lower on \kw{8 of 11}, including every extrapolation. Source MeanFlow mean \(0.0769\); at \(4.50\) the source is \(0.0456\). 3D projected means \(0.1293\) and \(0.1065\) (source \(0.1312\), \(0.0294\)).}
+  \take{This corrector is lower on \kw{all 11} values, including the first three \(\sigma\) and every extrapolation. Source MeanFlow mean \(0.0769\); at \(4.50\) the source is \(0.0456\).}
 \end{frame}
 
-\begin{frame}{The learned cloud is a ridge, not a uniform blob}
+\begin{frame}{One sigma: Reference, MeanFlow, MeanFlow+DP}
   \centering
-  \includegraphics[height=0.66\textheight]{kpp_invariant_2d.png}\\[0.12em]
-  {\small Top \(\sigma=2^{-3.75}\), training.
-  Bottom \(\sigma=2^{-4}\), \kw{extrapolation}.
-  Columns: MeanFlow, corrector, Feynman--Kac reference.
-  The \kw{ridge} tightens as \(\sigma\) falls. It does not fall back to a uniform cloud.}
+  \includegraphics[width=\textwidth]{kpp_invariant_one_sigma.png}\\[0.15em]
+  {\small \(\sigma=2^{-3.75}\), the end of training. One color scale.
+  The \kw{ridge} is already in MeanFlow. MeanFlow+DP stays on it.}
 \end{frame}
 
 \begin{frame}{The speed matches before the geometry does}

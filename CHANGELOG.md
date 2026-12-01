@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`**：KPP 的 \(W_2\)–\(\sigma\) 曲线改用 `full_2d_v2_dp_guard` 的十一档。热力图只留 \(\sigma=2^{-3.75}\)，三列为 Reference、MeanFlow、MeanFlow+DP。十一档平均修正器 \(0.1333\)，前三档 \(0.0859\)、\(0.0936\)、\(0.0880\)
 - **`kpp_ks/two_step_2d/`**：KPP 二维修正器可按档加重位移惩罚，并把探针限制为不超过该档 MeanFlow 的 72 箱 \(W_2\)。新跑 `full_2d_v2_dp_guard`：传输权重 1.0、直方图 72 箱、模糊 0.35，\(-\log_2\sigma\in\{2,2.25,2.5\}\) 的残差乘 8。原 `full_2d_v2_dpfix2` 先复制为 `full_2d_v2_dpfix2_backup`，第一步权重不重训
 - **`final/杨振宇/beamer/yang_preview.pdf`**：引言页未改。KPP 补上方程各项的意义、前沿速度在求什么、热力图、\(W_2\) 曲线和数据表；双参数补上连续依赖的模和抽样表。关键词用红字加红下划线，结论条贴在页底，去掉压进页脚的空档
 - **`final/杨振宇/`**：按 Related Works 预览的一页一个结论，重写中英文幻灯和对应演讲稿。引言、KPP、双参数的数字仍取自组内终稿。用现有 HKU Beamer 主题编出 `final/杨振宇/beamer/yang_preview.pdf`（16 页）。未改另外两份个人稿
