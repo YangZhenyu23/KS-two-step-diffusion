@@ -16,6 +16,21 @@
 \definecolor{HKUGreenDark}{RGB}{0,62,54}
 \definecolor{HKULight}{RGB}{232,243,240}
 \definecolor{HKUGrey}{RGB}{70,78,76}
+\definecolor{HKURed}{RGB}{176,20,20}
+\definecolor{HKURedPale}{RGB}{255,236,236}
+\newcommand{\kw}[1]{\textcolor{HKURed}{\underline{#1}}}
+\newcommand{\take}[1]{%
+  \par\vspace{0.22em}%
+  \noindent
+  \begingroup
+  \setlength{\fboxsep}{3.5pt}%
+  \colorbox{HKURedPale}{%
+    \begin{minipage}{\dimexpr\textwidth-16pt\relax}
+      \raggedright #1
+    \end{minipage}}%
+  \endgroup
+  \par
+}
 
 \setbeamercolor{normal text}{fg=black,bg=white}
 \setbeamercolor{structure}{fg=HKUGreen}
@@ -184,52 +199,89 @@
 \renewcommand{\sectime}{About six minutes}
 \section[KPP]{KPP}
 
-\begin{frame}{The front speed is stored in a measure}
-  In a periodic flow the concentration satisfies
-  \[
-    \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u),
-    \qquad
-    c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
-  \]
-  \(\mu(\lambda)\) is the principal eigenvalue of the twisted diffusion
-  \[
-    \mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t
-  \]
-  on the torus.
-  The network learns the invariant measure, not the front.
-  A Feynman--Kac system started from that cloud returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\).
-  \src{Group report, Secs.\ 4.2--4.3. Here \(\sigma=\kappa\), and \((\lambda,\theta)=(2,1)\).}
+\begin{frame}{What the KPP formula is computing}
+  \setlength{\abovedisplayskip}{3pt}%
+  \setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}%
+  \setlength{\belowdisplayshortskip}{2pt}%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      The concentration in a periodic flow satisfies
+      \[
+        \partial_t u+v\cdot\nabla u=\kappa\Delta u+r u(1-u).
+      \]
+      The number this equation is used for is the \kw{front speed}
+      \[
+        c^*(e)=\inf_{\lambda>0}\frac{\mu(\lambda)}{\lambda}.
+      \]
+      \(\mu(\lambda)\) is the \kw{principal eigenvalue} of the twisted diffusion
+      \[
+        \mathrm{d}X_t=(2\kappa\lambda e_1+v)\,\mathrm{d}t+\sqrt{2\kappa}\,\mathrm{d}W_t.
+      \]
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lp{3.35cm}@{}}
+        \toprule
+        Symbol & Meaning \\
+        \midrule
+        \(u\) & Reactant concentration \\
+        \(\kappa=\sigma\) & Diffusion, the condition \\
+        \(v\) & Periodic flow \\
+        \(ru(1-u)\) & KPP reaction \\
+        \(\mu(\lambda)\) & Eigenvalue stored by the measure \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \take{The network does not draw the front. It learns the \kw{invariant measure} that carries \(\mu(\lambda)\). A Feynman--Kac \kw{warm start} from that cloud returns \(\hat\mu_T\), and \(\hat c_T=\hat\mu_T/\lambda\) is the speed. Here \(\sigma=\kappa\) and \((\lambda,\theta)=(2,1)\).}
 \end{frame}
 
-\begin{frame}{This map is not the Keller--Segel map}
-  Keller--Segel reads Euclidean coordinates.
-  KPP has to see that the torus is periodic.
-  \vspace{0.05em}
-  \small
-  \begin{tabular}{@{}p{3.2cm}p{4.6cm}p{5.0cm}@{}}
-    \toprule
-     & Keller--Segel & KPP \\
-    \midrule
-    Domain & Euclidean \(\mathbb{R}^3\) & Torus \(\mathbb{T}^2\) or \(\mathbb{T}^3\) \\
-    Coordinates & Raw \(x\) & \((x,\sin x,\cos x)\) \\
-    Coupling & Euclidean line & Periodic geodesic \\
-    Corrector & 4 residual blocks & 6 residual blocks \\
-    Use of the cloud & Terminal law & Warm start for the eigenvalue \\
-    \bottomrule
-  \end{tabular}
-  \src{Train \(\log_2\sigma\) from \(-2.00\) to \(-3.75\); evaluate through \(-4.50\).
-  \(M=2\times 10^4\), \(T=4096\).
-  The lift is on the 2D map and the corrector.
-  The 3D error is an \(x\)--\(z\) projection.}
+\begin{frame}{Same equation, a different map from Keller--Segel}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \footnotesize
+      \setlength{\tabcolsep}{3pt}%
+      \begin{tabular}{@{}p{2.15cm}p{2.25cm}p{2.55cm}@{}}
+        \toprule
+         & Keller--Segel & KPP \\
+        \midrule
+        Domain & Euclidean \(\mathbb{R}^3\) & Torus \(\mathbb{T}^2,\mathbb{T}^3\) \\
+        Coordinates & Raw \(x\) & \((x,\sin x,\cos x)\) \\
+        Coupling & Straight line & Periodic geodesic \\
+        Corrector & 4 residual blocks & 6 residual blocks \\
+        The cloud is & A terminal law & A warm start \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        Protocol & Value \\
+        \midrule
+        \((\lambda,\theta)\) & \((2,1)\) \\
+        Particles \(M\) & \(2\times 10^4\) \\
+        Generations \(T\) & \(4096\) \\
+        Train \(\log_2\sigma\) & \(-2.00\) to \(-3.75\) \\
+        Evaluate to & \(-4.50\) \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.35em}
+  Keller--Segel stops when the terminal cloud is in hand.
+  KPP keeps that cloud only as the \kw{warm start} that reads the eigenvalue.
+  \take{The lift \((x,\sin x,\cos x)\) is on the 2D map and the corrector, so the two ends of the period are one point. The 3D score is an \(x\)--\(z\) \kw{projection}, not the full-space distance. The last three \(\sigma\) values are \kw{extrapolation}.}
 \end{frame}
 
-\begin{frame}{Inside the training range, \(W_2\) stays near \(0.14\)}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.46\textwidth}
+\begin{frame}{The \(W_2\) loss, inside and past the training range}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.42\textwidth}
       \raggedright
       A uniform cloud stays between \(1.05\) and \(1.17\).
-      The corrector is lower on 8 of 11 values, including every extrapolation.
-      \vspace{0.25em}
+      The dashed line is the end of training, \(-\log_2\sigma=3.75\).
+      \vspace{0.2em}
       \footnotesize
       \begin{tabular}{@{}lcc@{}}
         \toprule
@@ -243,74 +295,91 @@
         \bottomrule
       \end{tabular}
     \end{column}
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.56\textwidth}
       \centering
-      \includegraphics[height=0.50\textheight]{kpp_w2_2d_plot.png}\\[0.15em]
-      {\scriptsize Dashed line: end of training, \(-\log_2\sigma=3.75\).}
+      \includegraphics[height=0.44\textheight]{kpp_w2_2d_plot.png}
     \end{column}
   \end{columns}
-  \src{Source MeanFlow mean \(0.0769\); at \(4.50\) the source reports \(0.0456\).
-  In 3D the projected means are \(0.1293\) and \(0.1065\) (source \(0.1312\) and \(0.0294\)).}
+  \take{Corrector lower on \kw{8 of 11}, including every extrapolation. Source MeanFlow mean \(0.0769\); at \(4.50\) the source is \(0.0456\). 3D projected means \(0.1293\) and \(0.1065\) (source \(0.1312\), \(0.0294\)).}
 \end{frame}
 
 \begin{frame}{The learned cloud is a ridge, not a uniform blob}
   \centering
-  \includegraphics[height=0.60\textheight]{kpp_invariant_2d.png}\\[0.15em]
-  {\scriptsize Top: training, \(\sigma=2^{-3.75}\).
-  Bottom: extrapolation, \(\sigma=2^{-4}\).
-  Columns: MeanFlow, corrector, Feynman--Kac reference.}
-  \src{Group report, Sec.\ 4.3. The ridge tightens as \(\sigma\) falls. It does not return to the uniform cloud.}
+  \includegraphics[height=0.66\textheight]{kpp_invariant_2d.png}\\[0.12em]
+  {\small Top \(\sigma=2^{-3.75}\), training.
+  Bottom \(\sigma=2^{-4}\), \kw{extrapolation}.
+  Columns: MeanFlow, corrector, Feynman--Kac reference.
+  The \kw{ridge} tightens as \(\sigma\) falls. It does not fall back to a uniform cloud.}
 \end{frame}
 
 \begin{frame}{The speed matches before the geometry does}
-  At \(\sigma=2^{-4.5}\), a uniform cloud still needs about \(10^2\) generations.
-  Both warm starts are already beside the long-run speed.
-  \vspace{0.05em}
+  At \(\sigma=2^{-4.5}\) a uniform cloud still needs about \(10^2\) generations.
+  Both \kw{warm starts} are already beside the long-run speed.
+  \vspace{0.02em}
   \footnotesize
-  \begin{tabular}{@{}lccc@{}}
+  \begin{tabular}{@{}lcccc@{}}
     \toprule
-     & Long run & Cold start & Quoted warm start \\
+     & Long run & Cold start & MeanFlow & Corrector \\
     \midrule
-    \(\mathbb{T}^2\) & \(0.7842\) & about \(0.51\) & MeanFlow \(0.7841\) at \(T=128\) \\
-    \(\mathbb{T}^3\) & \(0.6147\) & about \(0.36\) & MeanFlow \(0.6148\) at \(T=1\) \\
+    \(\mathbb{T}^2\) & \(0.7842\) & about \(0.51\) & \(0.7841\) at \(T=128\) & \(0.7848\) at \(T=128\) \\
+    \(\mathbb{T}^3\) & \(0.6147\) & about \(0.36\) & \(0.6148\) at \(T=1\) & \(0.6142\) at \(T=128\) \\
     \bottomrule
   \end{tabular}
-  \vspace{-0.2em}
+  \vspace{-0.35em}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.49\textwidth}
       \centering
-      \includegraphics[height=0.36\textheight]{kpp_eigen_2d_plot.png}
+      \includegraphics[height=0.30\textheight]{kpp_eigen_2d_plot.png}
     \end{column}
     \begin{column}{0.49\textwidth}
       \centering
-      \includegraphics[height=0.36\textheight]{kpp_eigen_3d_plot.png}
+      \includegraphics[height=0.30\textheight]{kpp_eigen_3d_plot.png}
     \end{column}
   \end{columns}
-  \src{Histogram \(W_2\) on these clouds is still \(O(10^{-1})\).
-  The measure is a usable warm start for the speed, and it is not yet the thin reference ridge.}
+  \take{The scalar \kw{front speed} can already match, while histogram \(W_2\) on these clouds is still \kw{\(O(10^{-1})\)}. Usable as a warm start. Not yet the thin reference ridge.}
 \end{frame}
 
 \renewcommand{\sectime}{About five minutes}
 \section[Two Parameters]{Two Parameters}
 
-\begin{frame}{Continuity has to hold before the sample does}
-  The condition is now \(\eta=(\sigma,\mu)\), not a single amplitude.
-  Training on 40 cells and asking for the cells between them is meaningful only if the terminal cloud itself moves continuously in the same 16-bin \(W_2\).
-  \vspace{0.1em}
+\begin{frame}{The formula that continuity has to satisfy}
+  The condition is now \(\eta=(\sigma,\mu)\).
+  The cells between the training sample are meaningful only if the terminal cloud moves continuously in the same 16-bin \(W_2\).
   \[
     W_2(\nu_{\theta_1},\nu_{\theta_2})
     \le L\big(|\sigma_1-\sigma_2|+\sqrt{|\mu_1-\mu_2|}\big).
   \]
-  \vspace{-0.35em}
-  The shear enters linearly in \(\sigma\).
-  The diffusion coefficient is \(\sqrt{2\mu}\), so that direction is a weaker square-root modulus.
-  \src{Group report, Sec.\ 5. This is the modulus implied by the particle system, not a fit to the surface.}
+  \vspace{-0.6em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      Couple two copies on the same initial cloud and the same Brownian motion.
+      This bound is read off that coupling. It is not fitted to the surface.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}p{1.35cm}p{2.3cm}p{1.85cm}@{}}
+        \toprule
+        Direction & How it enters & Modulus \\
+        \midrule
+        \(\sigma\) & Shear, linearly & Lipschitz \\
+        \(\mu\) & Diffusion \(\sqrt{2\mu}\) & Weaker root \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \take{A \kw{jump} would leave neighbouring clouds a finite distance apart, and no choice of the 40 cells could control the cells between them. \(\sigma\) is the steep direction. \(\mu\) is the weaker one.}
 \end{frame}
 
 \begin{frame}{Forty cells stand in for two hundred}
-  The full grid is \(20\) values of \(\sigma\), from \(10\) to \(200\), times \(10\) geometric values of \(\mu\), from \(0.1\) to \(10\).
+  \[
+    \sigma\in\{10,20,\ldots,200\}
+    \quad(20),\qquad
+    \mu\in\{0.1,\ldots,10\}
+    \quad(10),\qquad
+    20\times 10=200.
+  \]
   Each cell is \(10^5\) particles from the same initial sample.
-  \vspace{0.1em}
+  \vspace{0.05em}
   \small
   \begin{tabular}{@{}lccc@{}}
     \toprule
@@ -322,15 +391,14 @@
     Minimum distance &  & \(0.1053\) & \(0.0526\) \\
     \bottomrule
   \end{tabular}
-  \src{An empty \(\sigma\) layer is a strip of the grid the network never sees.}
+  \take{Each \(\sigma\) layer appears exactly \kw{twice}, each \(\mu\) layer exactly \kw{four times}. A random 40 leaves \kw{5 \(\sigma\) layers empty}. An empty layer is a strip of the grid the network never sees.}
 \end{frame}
 
 \begin{frame}{The ratio stays finite as the step shrinks}
-  One cloud is fixed at \((\sigma,\mu)=(100,1)\).
-  The neighbour is resimulated from the same \(10^5\) particles.
-  The noise floor is \(0.0644\).
-  The last column divides the noise-corrected distance by \(h=|\Delta\log_{10}\theta|\).
-  \vspace{0.05em}
+  One cloud stays at \((100,1)\). The neighbour uses the same \(10^5\) particles.
+  Noise floor \kw{\(0.0644\)}.
+  The last column is \(\sqrt{W_2^2-0.0644^2}\,/\,h\), with \(h=|\Delta\log_{10}\theta|\).
+  \vspace{0.02em}
   \footnotesize
   \begin{tabular}{@{}llccc@{}}
     \toprule
@@ -344,18 +412,13 @@
     \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
     \bottomrule
   \end{tabular}
-  \src{As \(h\) falls, \(W_2\) falls. A jump would send the ratio to infinity.
-  The last \(\mu\) step is only \(0.008\) above the noise floor.}
+  \take{As \(h\) falls, \(W_2\) falls. The \(\sigma\) ratios stay within a factor \(1.45\), the \(\mu\) ratios within \(1.33\). A jump would send the ratio to infinity. The last \(\mu\) step is only \(0.008\) above the \kw{noise floor}.}
 \end{frame}
 
 \begin{frame}{One valley, and no cliff}
   \centering
-  \includegraphics[height=0.56\textheight]{w2_sigma_mu_surface.png}\\[0.12em]
-  {\scriptsize Height: 16-bin \(W_2\) from the cloud at \((100,1)\) to every other cell.
-  The valley sits at that cell.
-  Moving in \(\sigma\) climbs faster than moving in \(\log_{10}\mu\).}
-  \src{Group report, Sec.\ 5.
-  Both steps of two-step diffusion are continuous in \((\log_{10}\sigma,\log_{10}\mu)\), so this dependence is inside the model class.}
+  \includegraphics[width=0.58\textwidth]{w2_sigma_mu_surface.png}\\[0.04em]
+  \take{Height is the 16-bin \(W_2\) from \((100,1)\) to every other cell. \kw{One valley}, at that cell. Moving in \(\sigma\) climbs faster than moving in \(\log_{10}\mu\). \kw{No cliff}. Both steps are continuous in \((\log_{10}\sigma,\log_{10}\mu)\), so this dependence sits inside the model class.}
 \end{frame}
 
 \end{document}
