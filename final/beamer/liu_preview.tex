@@ -1,0 +1,38 @@
+% Standalone preview of LIU Jialin's section. Does not alter final_report.tex.
+% From final/beamer: latexmk -pdf -interaction=nonstopmode -halt-on-error liu_preview.tex
+\documentclass[aspectratio=169,11pt,t]{beamer}
+\usefonttheme{professionalfonts}
+\usepackage{lmodern}
+\usepackage{booktabs,amsmath,amssymb,tikz}
+\definecolor{HKUGreen}{RGB}{0,104,87}
+\definecolor{HKUGreenDark}{RGB}{0,62,54}
+\definecolor{HKULight}{RGB}{232,243,240}
+\setbeamercolor{structure}{fg=HKUGreen}
+\setbeamercolor{frametitle}{fg=HKUGreenDark,bg=white}
+\setbeamercolor{block title}{fg=white,bg=HKUGreen}
+\setbeamercolor{block body}{fg=black,bg=HKULight}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.15em}\insertframetitle\par\vspace{0.12em}%
+  {\color{HKUGreen}\rule{\textwidth}{0.7pt}}\par\vspace{0.15em}}
+\setbeamercolor{liu footer}{fg=white,bg=HKUGreenDark}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1em,rightskip=1em]{liu footer}
+    \scriptsize LIU Jialin \quad ARIN7600 \hfill
+    \insertsectionhead \hfill \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}
+\graphicspath{{fig/}{final/beamer/fig/}}
+\IfFileExists{liu_related_works.tex}{\newcommand{\liuRoot}{}}{\newcommand{\liuRoot}{final/beamer/}}
+\BeforeBeginEnvironment{tabular}{\par\begin{center}}
+\AfterEndEnvironment{tabular}{\end{center}}
+
+\begin{document}
+\section{Related Works}
+\input{\liuRoot liu_related_works.tex}
+\section{Keller--Segel}
+\input{\liuRoot liu_keller_segel.tex}
+\section{Backup}
+\input{\liuRoot liu_backup.tex}
+\end{document}

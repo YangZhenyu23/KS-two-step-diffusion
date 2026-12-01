@@ -1,0 +1,75 @@
+% Optional Q&A frames. No time allocated in the eight-slide main talk.
+\providecommand{\liuKey}[1]{\textcolor{red!70!black}{#1}}
+
+\begin{frame}{iMF Ablation: A Cumulative Configuration Search}
+  \small
+  Each stage \liuKey{inherits the previous settings}.
+  Baseline: EMA 0.9999, \(p=1\), LR \(10^{-4}\), 20k updates.
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}lllrr@{}}
+    \toprule
+    ID & Change & Why test it? & iMF & iMF + DP \\
+    \midrule
+    00 & Baseline & Starting point & 0.31454 & 0.09688 \\
+    01 & EMA 0.9999 to 0.999 & Track recent weights faster & 0.17406 & 0.09654 \\
+    02 & Set adaptive \(p=0\) & Test plain MSE & 0.11550 & 0.09520 \\
+    03 & LR \(3{\times}10^{-4}\), 50k steps & Test faster, longer training & \liuKey{0.09788} & \liuKey{0.09176} \\
+    04 & 15\% at \((r,t)=(0,1)\) & Train on the inference interval & 0.15528 & 0.09778 \\
+    05 & Ramp \(p\) from 0 to 0.5 & Restore weighting gradually & 0.18232 & 0.09514 \\
+    06 & Select by endpoint \(W_2\) & Choose by validation cloud error & 0.16116 & 0.09698 \\
+    \bottomrule
+  \end{tabular}
+  \liuKey{Stage 03} scored best in this sweep. Its learning rate and training
+  length changed together, so their effects cannot be separated here.
+  \par\smallskip
+  {\scriptsize Laminar training-grid histogram \(W_2\). Group report, Sec.~4.1.4, Table~4.}
+\end{frame}
+
+\begin{frame}{DP Ablation: Particle Batches and OT Couplings}
+  \small
+  All variants start from the same frozen iMF. The baseline uses 1,500 particles,
+  with both refresh intervals at 50 updates.
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabular}{@{}lllrrr@{}}
+    \toprule
+    ID & One change & Why test it? & Train & Full test & Extrap. \\
+    \midrule
+    00 & Baseline & Shared reference & 0.09688 & 0.21136 & 0.46489 \\
+    01 & Batch refresh: 250 & Reuse the batch longer & 0.11226 & 0.20969 & 0.41318 \\
+    02 & Batch refresh: 1000 & Test longer batch reuse & 0.11755 & 0.20743 & \liuKey{0.39704} \\
+    03 & OT refresh: 25 & Update the matching more often & 0.09594 & 0.19731 & 0.42711 \\
+    04 & OT refresh: 100 & Test sparser scheduled OT & 0.09688 & 0.21136 & 0.46489 \\
+    10 & Particle batch: 3000 & Match more particles per solve & \liuKey{0.08960} & 0.19998 & 0.42824 \\
+    \bottomrule
+  \end{tabular}
+  \liuKey{Batch refresh 1000} gave the lowest extrapolation error, but raised training error.
+  In 04, each new batch still forces a fresh OT solve every 50 updates.
+  \par\smallskip
+  {\scriptsize Histogram \(W_2\), lower is better. Group report, Table~5; archived settings and refresh logic.}
+\end{frame}
+
+\begin{frame}{DP Ablation: Optimization and Residual Penalty}
+  \small
+  Each row changes one setting. The baseline uses LR \(10^{-3}\), 20k updates,
+  and residual weight \(\lambda_{\rm res}=10^{-3}\).
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabular}{@{}lllrrr@{}}
+    \toprule
+    ID & One change & Why test it? & Train & Full test & Extrap. \\
+    \midrule
+    00 & Baseline & Shared reference & 0.09688 & 0.21136 & 0.46489 \\
+    05 & LR \(10^{-4}\) & Test smaller refinement steps & 0.09333 & \liuKey{0.19190} & 0.41362 \\
+    06 & LR \(3{\times}10^{-4}\) & Test an intermediate step size & 0.09422 & 0.20965 & 0.46774 \\
+    07 & 50k DP updates & Test whether 20k is too short & 0.09728 & 0.21706 & 0.47066 \\
+    08 & \(\lambda_{\rm res}=0\) & Test removing the penalty & 0.09816 & 0.21806 & 0.48124 \\
+    09 & \(\lambda_{\rm res}=10^{-4}\) & Test a weaker penalty & 0.09821 & 0.21475 & 0.46720 \\
+    \bottomrule
+  \end{tabular}
+  We selected \liuKey{LR \(10^{-4}\)} for lowest full-test error, while keeping 1,500
+  particles and OT refresh at 50. More updates did not improve this baseline.
+  \par\smallskip
+  {\scriptsize Histogram \(W_2\), lower is better. Group report, Table~5; archived baseline settings.}
+\end{frame}

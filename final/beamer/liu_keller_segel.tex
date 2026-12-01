@@ -1,0 +1,132 @@
+% LIU Jialin, 6:00. Input under Three Equations before the KPP frames.
+% Requires booktabs, amsmath, graphicx, tikz and the group's HKU colors.
+% Figures in fig/liu/ are crops from the group final report, Figs. 2 and 5.
+
+\providecommand{\liuKey}[1]{\textcolor{red!70!black}{#1}}
+
+\begin{frame}{Keller--Segel: What Are We Predicting?}
+  \[
+    \partial_t\rho+v_\sigma\cdot\nabla\rho
+    =\mu\Delta\rho+\chi\nabla\cdot\bigl[\rho\nabla(K*\rho)\bigr],
+    \qquad K(x)=\frac{1}{4\pi\lVert x\rVert}.
+  \]
+  \(\rho\): particle density \quad \(\mu\): diffusion \quad \(\chi\): chemotactic interaction
+  \par\medskip
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Flow & Velocity \(v_\sigma(x,y,z)\) \\
+    \midrule
+    Laminar & \(\sigma(e^{-y^2-z^2},0,0)^\top\) \\
+    Kolmogorov & \(\sigma(\sin(2\pi z),\sin(2\pi x),\sin(2\pi y))^\top\) \\
+    \bottomrule
+  \end{tabular}
+  \smallskip
+  \textbf{Prediction target:} the \liuKey{finite-time terminal particle cloud}.
+  We vary the \liuKey{flow amplitude \(\sigma\)} and generate one reference law per condition
+  by interacting-particle simulation.
+  \par\smallskip
+  {\scriptsize Group report, Secs.~3.1 and 4.1, Eqs.~(16)--(18).}
+\end{frame}
+
+\begin{frame}{Laminar Flow: Recovering the Sheared Cloud}
+  \begingroup\small
+    \(x\)--\(z\) projected density at \(\sigma=140\), seed 88. Shared axes and color scale.
+    \par
+  \endgroup\medskip
+  \begin{columns}[T,onlytextwidth]
+    \column{.247\textwidth}
+    \centering\small\textbf{Reference}\par\smallskip
+    \includegraphics[width=\linewidth]{liu/laminar_ref.png}
+    \column{.247\textwidth}
+    \centering\small\textbf{MeanFlow}\par\smallskip
+    \includegraphics[width=\linewidth]{liu/laminar_mf.png}
+    \column{.247\textwidth}
+    \centering\small\textbf{DeepParticle}\par\smallskip
+    \includegraphics[width=\linewidth]{liu/laminar_dp.png}
+    \column{.247\textwidth}
+    \centering\small\textbf{MeanFlow + DP}\par\smallskip
+    \includegraphics[width=\linewidth]{liu/laminar_twostep.png}
+  \end{columns}
+  \medskip
+  MeanFlow recovers the \liuKey{triangular outline}. Direct DP remains \liuKey{rounded} in this case.
+  The two-stage result \liuKey{keeps the shear} and better matches the density.
+  \par\smallskip
+  {\scriptsize Source: group report, Fig.~2, middle column.}
+\end{frame}
+
+\begin{frame}{Laminar Flow: Accuracy Across the Parameter Sweep}
+  \begin{columns}[T,onlytextwidth]
+    \column{.62\textwidth}
+      \centering
+      % Three-seed means from Table 2, with no duplicate benchmark overlay.
+      \begin{tikzpicture}[x=.038cm,y=2.75cm,font=\scriptsize]
+        \foreach \y in {0,.2,.4,.6,.8,1,1.2} {
+          \draw[gray!25] (10,\y) -- (200,\y);
+          \node[anchor=east,inner sep=2pt] at (10,\y) {\pgfmathprintnumber[fixed,precision=1]{\y}};
+        }
+        \foreach \x in {10,40,80,120,160,200} {
+          \draw (\x,0) -- ++(0,-.023);
+          \node[anchor=north] at (\x,-.023) {\x};
+        }
+        \draw (10,1.2) -- (10,0) -- (200,0);
+        \node[rotate=90] at (-8,.60) {Histogram \(W_2\)};
+        \node at (105,-.25) {Flow amplitude \(\sigma\)};
+        \draw[blue!75!black,thick] plot coordinates {
+          (10,.3411) (20,.1547) (30,.1779) (40,.2174) (50,.2382)
+          (60,.2477) (70,.2372) (80,.2253) (90,.2176) (100,.2134)
+          (110,.2215) (120,.2380) (130,.2817) (140,.3384) (150,.4069)
+          (160,.4822) (170,.5712) (180,.6661) (190,.7615) (200,.8517)};
+        \draw[orange!90!black,thick] plot coordinates {
+          (10,.1809) (20,.2042) (30,.2569) (40,.2693) (50,.2642)
+          (60,.2488) (70,.2281) (80,.2137) (90,.2154) (100,.2389)
+          (110,.2858) (120,.3484) (130,.4304) (140,.5182) (150,.6102)
+          (160,.7059) (170,.8133) (180,.9239) (190,1.0334) (200,1.1372)};
+        \draw[HKUGreen,very thick] plot coordinates {
+          (10,.1509) (20,.1394) (30,.1331) (40,.1315) (50,.1321)
+          (60,.1401) (70,.1390) (80,.1411) (90,.1527) (100,.1571)
+          (110,.1598) (120,.1550) (130,.1586) (140,.1699) (150,.1913)
+          (160,.2223) (170,.2591) (180,.3047) (190,.3575) (200,.4090)};
+        \draw[blue!75!black,thick] (20,1.1) -- (30,1.1);
+        \node[anchor=west] at (31,1.1) {MeanFlow};
+        \draw[orange!90!black,thick] (20,.98) -- (30,.98);
+        \node[anchor=west] at (31,.98) {DeepParticle};
+        \draw[HKUGreen,very thick] (20,.86) -- (30,.86);
+        \node[anchor=west] at (31,.86) {MeanFlow + DP};
+      \end{tikzpicture}
+    \column{.34\textwidth}
+      \small
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Method & Mean \(W_2\) \\
+        \midrule
+        MeanFlow & 0.3545 \\
+        DeepParticle & 0.4564 \\
+        MeanFlow + DP & \textbf{\liuKey{0.1902}} \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+      \textbf{\liuKey{46.35\% lower}} than MeanFlow on average. Lowest error at all 20 amplitudes.
+  \end{columns}
+  \medskip
+  {\scriptsize Group report, Tables~1--2. Seeds 88/89/90; \(10^5\) particles per amplitude;
+   exact OT on a \(16^3\) histogram.}
+\end{frame}
+
+\begin{frame}{Kolmogorov Flow: Testing Beyond the Training Range}
+  \centering
+  {\small \(y\)--\(z\) projection at \liuKey{held-out \(\sigma=110\)}. Training amplitudes:
+    \(10,20,\ldots,100\).}
+  \par\smallskip
+  \makebox[.89\textwidth]{%
+    \makebox[.295\textwidth]{\small\textbf{Reference}}\hfill
+    \makebox[.295\textwidth]{\small\textbf{iMF}}\hfill
+    \makebox[.295\textwidth]{\small\textbf{iMF + DP}}}
+  \par
+  \includegraphics[width=.89\textwidth]{liu/kolmogorov_yz.png}
+  \par\smallskip
+  \(W_{2,\mathrm{hist}}:\quad 0.26659\;\longrightarrow\;\liuKey{\mathbf{0.19772}}
+     \qquad \text{(\liuKey{25.83\% lower})}\)
+  \par\smallskip
+  {\scriptsize Group report, Fig.~5 and Table~3. One selected iMF 50k + DP 10k run.
+    \(24^3\) histogram; not directly comparable with the laminar score.}
+\end{frame}
