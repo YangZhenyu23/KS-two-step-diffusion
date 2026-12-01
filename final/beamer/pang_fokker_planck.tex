@@ -1,0 +1,132 @@
+\begin{frame}{The 2D Fokker--Planck system}
+  \small
+  Write \((s,u)^\top=R_{\pi/4}^{\top}x\) in axes rotated by \(45^\circ\).
+  Potential strength \(a>0\) varies and diffusivity \(D=0.2\) is fixed.
+  \[
+    V_a(x)=a\!\left[\frac{(s^2-1)^2}{4}+\left(u-\frac{s}{2}\right)^2\right],
+    \qquad dX_t=-\nabla V_a(X_t)\,dt+\sqrt{2D}\,dB_t .
+  \]
+  The drift pulls particles toward the two minima at \((s,u)=\pm(1,1/2)\).
+  Brownian motion lets particles cross the barrier. Their density evolves by
+  \[
+    \partial_t p=L_a^*p=D\Delta p+\nabla\!\cdot(p\nabla V_a)
+      =\nabla\!\cdot(D\nabla p+p\nabla V_a).
+  \]
+  \take{\textbf{Equilibrium.} For this reversible diffusion the flux vanishes.
+  Solving \(D\nabla\pi_a+\pi_a\nabla V_a=0\) gives the stationary Gibbs density
+  \(\pi_a(x)=Z_a^{-1}e^{-V_a(x)/D}\).}
+\end{frame}
+
+\begin{frame}{How a perturbation of equilibrium decays}
+  \small
+  Write \(p(t,x)=\pi_a(x)[1+h(t,x)]\). Conservation of mass gives
+  \(\int h\,\pi_a\,dx=0\). Substitution and the zero-flux identity give
+  \[
+    \partial_t h=\frac{D}{\pi_a}\nabla\!\cdot(\pi_a\nabla h)
+      =\underbrace{D\Delta h-\nabla V_a\!\cdot\!\nabla h}_{L_a h}.
+  \]
+  For one mode, set \(h(t,x)=T(t)\phi(x)\). Separating time and space gives
+  \[
+    \frac{T'}{T}=\frac{L_a\phi}{\phi}=-\lambda
+    \quad\Longrightarrow\quad
+    T(t)=T(0)e^{-\lambda t},\qquad -L_a\phi=\lambda\phi .
+  \]
+  The constant mode \(\phi_0=1\) has zero coefficient by mass conservation.
+  Summing the remaining modes gives \(h(t,x)=\sum_{n\ge1}c_ne^{-\lambda_nt}\phi_n(x)\).
+  \take{The \textbf{spectral gap} \(g_a=\lambda_1\) is the slowest possible
+  decay rate of a mass-preserving perturbation.}
+\end{frame}
+
+\begin{frame}{Which functions reveal the spectral gap?}
+  \small
+  Reversibility expresses the spectral gap as a minimum energy per unit variance,
+  \[
+    g_a=\inf_{\operatorname{Var}_{\pi_a}(f)>0}
+       \frac{D\,\langle |\nabla f|^2\rangle_{\pi_a}}
+            {\operatorname{Var}_{\pi_a}(f)},\qquad
+    \langle q\rangle_{\pi_a}=\int q(x)\pi_a(x)\,dx .
+  \]
+  A function can distinguish the two wells while staying almost constant inside
+  each one. If it changes mainly near the low-density saddle, its gradient
+  contributes little to the numerator.
+  \vspace{.5em}
+  \par\textbf{From a law to a cloud.}
+  For equilibrium particles \(X_1,\ldots,X_N\), estimate each expectation by
+  \(\langle q\rangle_N=N^{-1}\sum_i q(X_i)\). Search over linear combinations
+  of monomials of degrees one through three and Gaussian radial basis functions.
+\end{frame}
+
+\begin{frame}{Estimating the gap from a particle cloud}
+  \small
+  Center each basis function, \(\widetilde\varphi_j=\varphi_j-\langle\varphi_j\rangle_N\),
+  and write \(f_v=\sum_j v_j\widetilde\varphi_j\). Compute two matrices on the cloud,
+  \[
+    K_{jk}=D\langle\nabla\varphi_j\!\cdot\!\nabla\varphi_k\rangle_N,
+    \qquad
+    M_{jk}=\langle\widetilde\varphi_j\widetilde\varphi_k\rangle_N .
+  \]
+  The numerator becomes \(v^\top K v\) and the variance becomes \(v^\top M v\).
+  After discarding numerically dependent directions of \(M\), the estimate is
+  \[
+    g_a\ \approx\ \widehat g_a
+    =\min_{v^\top M v>0}\frac{v^\top K v}{v^\top M v}
+    =\min_{v^\top M v=1}v^\top K v .
+  \]
+  \take{Solve \(K v=\lambda M v\) on the retained subspace.
+  Its smallest eigenvalue is the cloud estimate \(\widehat g_a\).}
+\end{frame}
+
+\begin{frame}[c]{Equilibrium densities at test potential strengths}
+  \begin{columns}[c,onlytextwidth]
+    \column{.735\textwidth}\centering
+    \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{fp_particle.png}
+    \column{.24\textwidth}\small
+    Each column holds \(a\) fixed. Read down from the reference cloud to MeanFlow
+    and then Two-step.\par\medskip
+    As \(a\) rises from \(0.2\) to \(5\), the broad lobes narrow around the two
+    potential minima.
+  \end{columns}
+\end{frame}
+
+\begin{frame}[c]{Histogram \(W_2\) at training and test potential strengths}
+  \centering
+  \includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{fp_w2.png}\par
+  \medskip\raggedright\small
+  On a common grid, \(W_2\) is the square root of the minimum squared-distance cost
+  of transporting bin mass to the reference.
+  Refinement lowers the mean error at every plotted strength. The gray curve compares
+  two independently sampled reference clouds.
+\end{frame}
+
+\begin{frame}[c]{Spectral gap estimates from generated clouds}
+  \begin{columns}[c,onlytextwidth]
+    \column{.62\textwidth}\centering
+    \includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{eigenvalues.png}
+    \column{.35\textwidth}\small
+    Apply the same eigenvalue estimator to each cloud. The black curve gives an
+    independent finite-volume benchmark.\par\medskip
+    At \(a=5\), refinement lowers the estimate to about \(0.03\).
+    The benchmark is about \(0.0035\), so the generated cloud still predicts
+    relaxation that is too fast.
+  \end{columns}
+\end{frame}
+
+\begin{frame}[c]{Fokker--Planck with spatial killing}
+  \begin{columns}[c,onlytextwidth]
+    \column{.58\textwidth}\centering
+    \includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{fp_particle_kill.png}\par
+    \smallskip{\footnotesize Quasi-stationary densities under spatial killing.}
+    \column{.39\textwidth}\small
+    The unnormalized surviving density satisfies
+    \[
+      \begin{aligned}
+        \partial_t p &= L_a^*p-\kappa_a p \\
+          &= D\Delta p+\nabla\!\cdot(p\nabla V_a)-\kappa_a p ,
+      \end{aligned}
+    \]
+    where \(\kappa_a(x)=A(a)[1+\tanh(s/2)]\).
+    The killing rate is higher in the positive-\(s\) well.\par\medskip
+    Conditioning on survival gives the plotted long-time law.
+    More mass occupies the negative-\(s\) well.
+  \end{columns}
+\end{frame}
