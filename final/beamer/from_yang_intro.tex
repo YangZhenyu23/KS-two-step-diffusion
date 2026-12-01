@@ -1,12 +1,12 @@
-\begin{frame}{The object is the invariant measure of a PDE}
+\begin{frame}{This method computes the invariant measure of a PDE}
   \footnotesize
-  The method is for a family of PDEs.
-  A \kw{physical parameter} goes in.
-  The \kw{invariant measure} comes out, as a particle cloud.
-  For Keller--Segel the cloud is the finite-time terminal law.
+  \kw{This method computes the invariant measure of a PDE.}
+  A physical parameter goes in.
+  The invariant measure comes out, as a particle cloud.
+  For Keller--Segel that cloud is the finite-time terminal law.
   It is usable when its mass, spread, and geometry agree with the reference.
   The score is \(W_2\).
-  \vspace{0.2em}
+  \vspace{0.15em}
   \small
   \begin{tabular}{@{}p{6.6cm}p{5.6cm}@{}}
     \toprule
@@ -17,40 +17,42 @@
     The stationary law, and how fast it relaxes & Fokker--Planck \\
     \bottomrule
   \end{tabular}
-  \take{One cloud, three uses. The method has to return a measure that can be used.}
+  \take{One cloud, three uses. Everything that follows is a way to compute this measure.}
 \end{frame}
 
-\begin{frame}{DeepParticle: the parameter in, the measure out}
+\begin{frame}{Particles repeat every parameter. DeepParticle learns the map}
   \footnotesize
-  DeepParticle is the network we start from.
-  The physical parameter \(\eta\) is the \kw{input}.
-  The particle cloud is the \kw{output}.
-  One trained network answers a new \(\eta\).
-  The particle solver only builds the reference clouds used in training.
-  \vspace{0.35em}
-  The training objective is an \kw{optimal-transport} coupling
-  between the generated cloud and the reference.
-  On \(10^5\) particles the full cost matrix does not fit in one training step.
-  The cost is this coupling. It grows with the number of particles.
-  \take{The idea stays: parameters in, the measure out. What has to change is the training cost.}
+  The task is to transport an initial distribution to the target invariant measure.
+  \vspace{0.2em}
+  \small
+  \begin{tabular}{@{}p{2.7cm}p{5.2cm}p{4.8cm}@{}}
+    \toprule
+     & Interacting particles & DeepParticle \\
+    \midrule
+    How & Simulate the dynamics & A neural network \\
+    New parameter & Generate the cloud again & Input \(\eta\), output the measure \\
+    Training & None & A small set of parameters \\
+    Cost & Time and effort & Optimal transport, over a long distance \\
+    \bottomrule
+  \end{tabular}
+  \take{The network removes the repeated generation. Its objective is still optimal transport, and the initial cloud is far from the target, so that cost stays large. On \(10^5\) particles the full cost matrix does not fit in one training step.}
 \end{frame}
 
-\begin{frame}{Flow matching first, so the correction stays cheap}
+\begin{frame}{Two-step diffusion fine-tunes a cloud that is already close}
   \footnotesize
-  Flow matching maps the prior to an \kw{approximate cloud}.
-  That cloud is already close to the true measure.
-  Here the map is MeanFlow: one evaluation, and no optimal transport,
+  A generative model goes first.
+  Flow matching transports the initial distribution to an \kw{approximate} distribution, already close to the target.
+  Here that map is MeanFlow, in one evaluation,
   \[
     x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta).
   \]
-  DeepParticle then corrects only a short distance,
+  DeepParticle then only fine-tunes,
   \[
     \hat x=f_\phi(x_{\mathrm{MF}},\eta),
     \qquad
     f_\phi(x,\eta)=x+\alpha h_\phi(x,\eta).
   \]
-  The two clouds are already close, so the optimal-transport cost of this second step drops.
-  \take{This split is two-step diffusion. DeepParticle remains, and it trains on a nearby cloud.}
+  \take{The training cost falls, and the fine-tune improves the accuracy. DeepParticle now starts near the target.}
 \end{frame}
 
 \begin{frame}{Four checks follow from this method}
