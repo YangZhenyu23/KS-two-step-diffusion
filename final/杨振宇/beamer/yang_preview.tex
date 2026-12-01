@@ -272,8 +272,27 @@
   \centering
   {\footnotesize A uniform cloud stays between \(1.05\) and \(1.17\).
   The dashed line is the end of training, \(-\log_2\sigma=3.75\).}\par
-  \vspace{0.3em}
-  \includegraphics[width=0.84\textwidth]{kpp_w2_table_curve.png}
+  \vspace{0.35em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \(-\log_2\sigma\) & MF & +DP & Drop \\
+        \midrule
+        \(2.00\) & \(0.0962\) & \(0.0859\) & \(0.0103\) \\
+        \(3.75\) & \(0.1424\) & \(0.1274\) & \(0.0150\) \\
+        \(4.50\) & \(0.2629\) & \(0.2439\) & \(0.0190\) \\
+        \midrule
+        Mean & \(0.1434\) & \(0.1333\) & \(0.0101\) \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{kpp_w2_2d_latest.png}
+    \end{column}
+  \end{columns}
   \take{The DP corrector of two-step diffusion \kw{improves} MeanFlow at every level, and the gain still holds in the \kw{extrapolation} range. The algorithm stays \kw{effective}.}
   \vfill
 \end{frame}
@@ -316,83 +335,47 @@
 \renewcommand{\sectime}{About five minutes}
 \section[Two Parameters]{Two Parameters}
 
-\begin{frame}{The formula that continuity has to satisfy}
-  The condition is now \(\eta=(\sigma,\mu)\).
-  The cells between the training sample are meaningful only if the terminal cloud moves continuously in the same 16-bin \(W_2\).
-  \[
-    W_2(\nu_{\theta_1},\nu_{\theta_2})
-    \le L\big(|\sigma_1-\sigma_2|+\sqrt{|\mu_1-\mu_2|}\big).
-  \]
-  \vspace{-0.6em}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      Couple two copies on the same initial cloud and the same Brownian motion.
-      This bound is read off that coupling. It is not fitted to the surface.
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \footnotesize
-      \begin{tabular}{@{}p{1.35cm}p{2.3cm}p{1.85cm}@{}}
-        \toprule
-        Direction & How it enters & Modulus \\
-        \midrule
-        \(\sigma\) & Shear, linearly & Lipschitz \\
-        \(\mu\) & Diffusion \(\sqrt{2\mu}\) & Weaker root \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-  \end{columns}
-  \take{A \kw{jump} would leave neighbouring clouds a finite distance apart, and no choice of the 40 cells could control the cells between them. \(\sigma\) is the steep direction. \(\mu\) is the weaker one.}
+\begin{frame}{Two inputs, one direct output}
+  \vfill
+  The sections above use \kw{one parameter}.
+  Here the inputs are the pair \((\sigma,\mu)\), and the network returns the terminal cloud directly.
+  The two parameters can affect each other, so treating them one at a time can miss the joint dependence.
+  \take{The aim is to test whether two-step diffusion learns the \kw{continuous dependence} of the solution on these parameters.}
+  \vfill
 \end{frame}
 
-\begin{frame}{Forty cells stand in for two hundred}
-  \[
-    \sigma\in\{10,20,\ldots,200\}
-    \quad(20),\qquad
-    \mu\in\{0.1,\ldots,10\}
-    \quad(10),\qquad
-    20\times 10=200.
-  \]
-  Each cell is \(10^5\) particles from the same initial sample.
-  \vspace{0.05em}
-  \small
+\begin{frame}{The same algorithm, with two inputs}
+  \vfill
+  The algorithm is still \kw{two-step diffusion}.
+  Only the network input changes, from one scalar to the pair \((\sigma,\mu)\).
+  Each added input multiplies the number of conditions, so the full grid grows \kw{exponentially}.
+  Training on every cell is no longer practical.
+  The sample therefore has two jobs: stay small, so training is fast, and stay representative, so the gap to full-grid training stays small.
+  \take{A \kw{small} sample that still \kw{stands for the whole grid}. Those are the two requirements.}
+  \vfill
+\end{frame}
+
+\begin{frame}{A small sample that still covers every layer}
+  \vfill
   \begin{tabular}{@{}lccc@{}}
     \toprule
-     & Full grid & Latin hypercube & Random 40 \\
+     & Full grid & Designed sample & Random sample \\
     \midrule
-    Cells & \(200\) & train \(40\), hold out \(160\) & \(40\) \\
-    Each \(\sigma\) layer & \(10\) values of \(\mu\) & exactly twice & \(5\) layers empty \\
-    Each \(\mu\) layer & \(20\) values of \(\sigma\) & exactly four times & from \(1\) to \(8\) \\
-    Minimum distance &  & \(0.1053\) & \(0.0526\) \\
+    What is used & Every cell & A small subset & The same small size \\
+    Both parameters & Fully seen & Every layer appears & Some layers missing \\
+    Training & Too large to use & Fast, and representative & Not representative \\
     \bottomrule
   \end{tabular}
-  \take{Each \(\sigma\) layer appears exactly \kw{twice}, each \(\mu\) layer exactly \kw{four times}. A random 40 leaves \kw{5 \(\sigma\) layers empty}. An empty layer is a strip of the grid the network never sees.}
+  \take{The designed sample meets both requirements. A random sample of the same size leaves part of the grid \kw{unseen}.}
+  \vfill
 \end{frame}
 
-\begin{frame}{The ratio stays finite as the step shrinks}
-  One cloud stays at \((100,1)\). The neighbour uses the same \(10^5\) particles.
-  Noise floor \kw{\(0.0644\)}.
-  The last column is \(\sqrt{W_2^2-0.0644^2}\,/\,h\), with \(h=|\Delta\log_{10}\theta|\).
-  \vspace{0.02em}
-  \footnotesize
-  \begin{tabular}{@{}llccc@{}}
-    \toprule
-    Direction & Neighbour & \(h\) & \(W_2\) & Corrected\(/h\) \\
-    \midrule
-    \(\sigma\) & \(110\) & \(0.0414\) & \(0.1874\) & \(4.25\) \\
-    \(\sigma\) & \(105\) & \(0.0212\) & \(0.1309\) & \(5.38\) \\
-    \(\sigma\) & \(102.5\) & \(0.0107\) & \(0.0922\) & \(6.16\) \\
-    \(\mu\) & \(2\) & \(0.3010\) & \(0.1466\) & \(0.437\) \\
-    \(\mu\) & \(1.5\) & \(0.1761\) & \(0.1019\) & \(0.449\) \\
-    \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
-    \bottomrule
-  \end{tabular}
-  \take{As \(h\) falls, \(W_2\) falls. The \(\sigma\) ratios stay within a factor \(1.45\), the \(\mu\) ratios within \(1.33\). A jump would send the ratio to infinity. The last \(\mu\) step is only \(0.008\) above the \kw{noise floor}.}
-\end{frame}
-
-\begin{frame}{One valley, and no cliff}
+\begin{frame}{The dependence is continuous}
+  \vfill
   \centering
-  \includegraphics[width=0.58\textwidth]{w2_sigma_mu_surface.png}\\[0.04em]
-  \take{Height is the 16-bin \(W_2\) from \((100,1)\) to every other cell. \kw{One valley}, at that cell. Moving in \(\sigma\) climbs faster than moving in \(\log_{10}\mu\). \kw{No cliff}. Both steps are continuous in \((\log_{10}\sigma,\log_{10}\mu)\), so this dependence sits inside the model class.}
+  \includegraphics[width=0.56\textwidth]{w2_sigma_mu_surface.png}\\[0.15em]
+  \take{\kw{One valley}, and no cliff. As the parameter step shrinks, neighbouring clouds move closer and the ratio stays finite. Two-step diffusion \kw{learns} this continuous dependence.}
+  \vfill
 \end{frame}
 
 \end{document}
