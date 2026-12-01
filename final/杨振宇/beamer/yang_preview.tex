@@ -268,12 +268,13 @@
 \end{frame}
 
 \begin{frame}{The \(W_2\) loss, and how much it drops}
-  \begin{columns}[T,onlytextwidth]
+  \vfill
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.44\textwidth}
-      \raggedright
+      \centering
       A uniform cloud stays between \(1.05\) and \(1.17\).
       The dashed line is the end of training, \(-\log_2\sigma=3.75\).
-      \vspace{0.15em}
+      \vspace{0.2em}
       \footnotesize
       \begin{tabular}{@{}lccc@{}}
         \toprule
@@ -289,10 +290,11 @@
     \end{column}
     \begin{column}{0.54\textwidth}
       \centering
-      \includegraphics[height=0.48\textheight]{kpp_w2_2d_latest.png}
+      \includegraphics[height=0.46\textheight]{kpp_w2_2d_latest.png}
     \end{column}
   \end{columns}
-  \take{This corrector is lower on \kw{all 11} values, including the first three \(\sigma\) and every extrapolation. Source MeanFlow mean \(0.0769\); at \(4.50\) the source is \(0.0456\).}
+  \take{The DP corrector of two-step diffusion \kw{improves} MeanFlow at every level, and the gain still holds in the \kw{extrapolation} range. The algorithm stays \kw{effective}.}
+  \vfill
 \end{frame}
 
 \begin{frame}{Why the corrector moves \(W_2\) so little}
