@@ -121,6 +121,25 @@
    Seeds 88/89/90; \(10^5\) particles per amplitude; exact OT on a \(16^3\) histogram.}
 \end{frame}
 
+\begin{frame}{Laminar KS: iMF Reduces Late Training-Loss Spikes}
+  \centering
+  {\small Separate laminar comparison: seed 88, \(50{,}000\) Stage I updates per model.}
+  \par\smallskip
+  \makebox[.77\textwidth]{%
+    \makebox[.385\textwidth]{\small\textbf{Standard MF}}%
+    \makebox[.385\textwidth]{\small\textbf{Improved MeanFlow}}}
+  \par
+  \includegraphics[width=.77\textwidth,trim=0 0 0 315bp,clip]{liu/mf_imf_loss_stability.png}
+  \par\smallskip
+  \raggedright\small
+  \textbf{\liuKey{Fewer late spikes with iMF,}} especially for \(r<t\) (separate log scales).\par
+  \textbf{Stage I mean test histogram \(W_2\):} \(0.23382\) (MF) vs.\ \(0.23386\) (iMF).\par
+  \smallskip
+  {\scriptsize The JVP uses a learned velocity from the auxiliary head. The learning rates
+  (\(10^{-3}\) vs.\ \(3\times10^{-4}\)), warm-up and EMA also differ, so this comparison
+  does not isolate the effect of the iMF objective.\par}
+\end{frame}
+
 \begin{frame}{Kolmogorov Flow: Testing Beyond the Training Range}
   \centering
   {\small \(y\)--\(z\) projection at \liuKey{held-out \(\sigma=110\)}. Training amplitudes:
