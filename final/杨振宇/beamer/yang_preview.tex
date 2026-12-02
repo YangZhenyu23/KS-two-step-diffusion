@@ -156,9 +156,9 @@
 \begin{frame}{Three steps: particles, DeepParticle, two-step diffusion}
   \footnotesize
   The task stays the same: carry an initial distribution to the target invariant measure.
-  \vspace{0.45em}
+  \vspace{0.2em}
   \setlength{\tabcolsep}{6pt}%
-  \renewcommand{\arraystretch}{1.12}%
+  \renewcommand{\arraystretch}{1.02}%
   \begin{tabular}{@{}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}@{}}
     \toprule
     \textbf{1. Interacting particles}
@@ -181,44 +181,36 @@
     & \kw{Problem}\newline
     Transport stays long-range.\newline
     The \(10^5\) matrix does not fit.
-    & \kw{Problem}\newline
+    &     \kw{Problem}\newline
     MeanFlow alone\newline
     stays approximate. \\
-    \bottomrule
-  \end{tabular}
-  \take{The problem in one column is what the next column changes.}
-\end{frame}
-
-\begin{frame}{Two-step diffusion fine-tunes a cloud that is already close}
-  \footnotesize
-  A generative model goes first.
-  Flow matching transports the initial distribution to an \kw{approximate} distribution, already close to the target.
-  Here that map is MeanFlow, in one evaluation,
-  \[
-    x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta).
-  \]
-  DeepParticle then only fine-tunes,
-  \[
-    \hat x=f_\phi(x_{\mathrm{MF}},\eta),
-    \qquad
-    f_\phi(x,\eta)=x+\alpha h_\phi(x,\eta).
-  \]
-  \take{The training cost falls, and the fine-tune improves the accuracy. DeepParticle now starts near the target.}
-\end{frame}
-
-\begin{frame}{Four checks follow from this method}
-  \small
-  \begin{tabular}{@{}p{3.4cm}p{9.2cm}@{}}
-    \toprule
-    Work & What is checked \\
     \midrule
-    Three equations & One skeleton on Keller--Segel, KPP, and Fokker--Planck \\
-    The KPP cloud & Whether it gives the eigenvalue and the front speed \\
-    Two parameters & Whether the cloud still depends continuously on \((\sigma,\mu)\) \\
-    Beyond the PDE & The same sampler on handwritten digits \\
+    \kw{Solving}\newline
+    The run gives the\newline
+    invariant measure.
+    & \kw{Solving}\newline
+    One fit replaces\newline
+    the repeated run.
+    & \kw{Solving}\newline
+    Fine-tune from\newline
+    a nearby cloud. \\
     \bottomrule
   \end{tabular}
-  \take{The method is the two-step split. The rest of the talk is these four checks.}
+  \take{Solving is the answer in that column. The problem is what it still leaves.}
+\end{frame}
+
+\begin{frame}{The main work}
+  \small
+  \begin{tabular}{@{}p{4.3cm}p{8.3cm}@{}}
+    \toprule
+    Work & What it is \\
+    \midrule
+    Three equations & Two-step diffusion on\newline Keller--Segel, KPP, and Fokker--Planck \\
+    Two parameters & Two-step diffusion with \((\sigma,\mu)\) together \\
+    Beyond the PDE & The same algorithm outside the particle equations \\
+    \bottomrule
+  \end{tabular}
+  \take{These three are the main work. The rest of the talk follows them.}
 \end{frame}
 
 \renewcommand{\sectime}{About six minutes}
