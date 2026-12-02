@@ -19,10 +19,8 @@
 
 \begin{frame}{Three steps: particles, DeepParticle, two-step diffusion}
   \footnotesize
-  The task stays the same: carry an initial distribution to the target invariant measure.
-  \vspace{0.2em}
   \setlength{\tabcolsep}{6pt}%
-  \renewcommand{\arraystretch}{1.02}%
+  \renewcommand{\arraystretch}{0.92}%
   \begin{tabular}{@{}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}@{}}
     \toprule
     \textbf{1. Interacting particles}
@@ -43,24 +41,23 @@
     A new parameter\newline
     needs a new run.
     & \kw{Problem}\newline
-    Transport stays long-range.\newline
-    The \(10^5\) matrix does not fit.
-    &     \kw{Problem}\newline
-    MeanFlow alone\newline
-    stays approximate. \\
+    The computation\newline
+    cost is high.
+    & \kw{Problem}\newline
+    None yet. \\
     \midrule
     \kw{Solving}\newline
     The run gives the\newline
     invariant measure.
     & \kw{Solving}\newline
-    One fit replaces\newline
-    the repeated run.
+    It can be reused.
     & \kw{Solving}\newline
-    Fine-tune from\newline
-    a nearby cloud. \\
+    MeanFlow brings the distribution\newline
+    near the target,\newline
+    so DP costs less to train. \\
     \bottomrule
   \end{tabular}
-  \take{Solving is the answer in that column. The problem is what it still leaves.}
+  \take{DeepParticle can be reused, but the cost is high. MeanFlow brings the distribution near the target, so that training cost falls.}
 \end{frame}
 
 \begin{frame}{The main work}

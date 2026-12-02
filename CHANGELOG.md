@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`、`final/beamer/`**：DeepParticle 的问题改为计算开销大，解决改为可以反复使用。两步扩散的问题暂无，解决改为 MeanFlow 把分布拉近目标，从而减少 DeepParticle 的训练开销
 - **`final/杨振宇/`、`final/beamer/`**：引言方法页补上 Solving。删去两步扩散公式页。主要工作改为三项：三个方程上的两步扩散、双参数两步扩散、方程之外
 - **`final/杨振宇/`、`final/beamer/`**：引言三步表删去 Problem solved。第二行改为各方法仍存在的问题：粒子法要重算，DeepParticle 的传输仍是远距离的，MeanFlow 单独一步仍是近似
 - **`final/杨振宇/`、`final/beamer/`**：引言第二页的三列改成对齐的表。每列分结构与所解决的问题。DeepParticle 改为用神经网络拟合从参数到测度的映射
