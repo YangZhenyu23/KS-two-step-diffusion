@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`、`final/beamer/`**：引言第一页改成随机微分方程的不变测度。表头改为 Equation 与 Property：Keller–Segel 是方程的解，KPP 是前沿速度，Fokker–Planck 是谱间隙
 - **`final/杨振宇/`、`final/beamer/`**：引言第一页的表改成先写用在哪里，再写测度用来做什么。第二页改成三步流程图：粒子交互法、DeepParticle、两步扩散
 - **`final/杨振宇/`、`final/beamer/group_oral.pdf`**：引言按三段重写。背景写明这个方法用来求偏微分方程的不变测度。发展写成粒子交互法、DeepParticle、两步扩散：粒子法每个参数重算；DeepParticle 用小批量参数训练，目标仍是最优传输，初始云离目标远所以开销大；两步扩散先用 flow matching 运到附近，再微调，开销下降并且精度提高。最后一页仍是四项检查
 - **`final/杨振宇/`、`final/beamer/group_oral.pdf`**：引言改成四页。先讲偏微分方程的不变测度，再讲 DeepParticle 以物理参数为输入、测度为输出；最优传输在粒子数大时训练开销很大；flow matching 先给出靠近真实测度的近似云，DeepParticle 的开销才降下来。最后一页列出四项检查：三个方程、KPP 的特征值与前沿速度、双参数连续依赖、手写数字

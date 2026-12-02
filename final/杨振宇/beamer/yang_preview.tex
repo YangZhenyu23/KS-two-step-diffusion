@@ -135,24 +135,21 @@
 
 \begin{frame}{This method computes the invariant measure of a PDE}
   \footnotesize
-  \kw{This method computes the invariant measure of a PDE.}
-  A physical parameter goes in.
-  The invariant measure comes out, as a particle cloud.
-  For Keller--Segel that cloud is the finite-time terminal law.
-  It is usable when its mass, spread, and geometry agree with the reference.
-  The score is \(W_2\).
-  \vspace{0.15em}
+  Some PDEs can be rewritten as stochastic differential equations.
+  The invariant measure of that stochastic equation carries properties of the original equation, and can even recover its solution.
+  We therefore want an \kw{efficient algorithm} for this measure.
+  \vspace{0.35em}
   \small
-  \begin{tabular}{@{}p{3.5cm}p{8.6cm}@{}}
+  \begin{tabular}{@{}p{4.2cm}p{7.8cm}@{}}
     \toprule
-    Where & What the measure is used for \\
+    Equation & Property \\
     \midrule
-    Keller--Segel & To represent the solution \\
-    KPP & To carry the eigenvalue, then the front speed \\
-    Fokker--Planck & The stationary law, and how fast it relaxes \\
+    Keller--Segel & Solution of the equation \\
+    KPP & Front speed \\
+    Fokker--Planck & Spectral gap \\
     \bottomrule
   \end{tabular}
-  \take{One cloud, three uses. Everything that follows is a way to compute this measure.}
+  \take{One measure, three properties. The rest of the talk is an algorithm that computes it.}
 \end{frame}
 
 \begin{frame}{Three steps: particles, DeepParticle, two-step diffusion}
