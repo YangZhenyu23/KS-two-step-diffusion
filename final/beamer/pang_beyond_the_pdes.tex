@@ -1,0 +1,39 @@
+\begin{frame}[c]{Generating handwritten digits from particles}
+  \begin{columns}[c,onlytextwidth]
+    \column{.62\textwidth}\centering
+    \includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{digits.png}
+    \column{.35\textwidth}\small
+    Each column uses one fixed MNIST exemplar. Sampling pixels in proportion to
+    their brightness turns its strokes into a target particle cloud.\par\medskip
+    A shared MeanFlow network takes a Gaussian particle and a digit label.
+    Rendering the generated cloud as a density image makes the learned strokes visible.
+  \end{columns}
+\end{frame}
+
+\begin{frame}[c]{How the digit label changes the learned velocity field}
+  \centering
+  \includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{digit_velocity.png}\par
+  \bigskip\raggedright\small
+  Each panel evaluates the same network on the same spatial grid at \(t=0.25\).
+  The arrows point in the generation direction, from noise toward the labeled digit.
+  The gray strokes show the fixed reference for each class.
+\end{frame}
+
+\begin{frame}{Conclusion}
+  \small
+  
+  This capstone project investgates Two-Step Diffusion as a fast, 
+  physics-conditioned particle ensemble generator, and reproduces 
+  qualitative results on \textbf{KS and KPP systems}. Furthermore, we extend 
+  the framework to \textbf{novel PDE settings}, \textbf{multi-parameter conditioning}, 
+  and \textbf{non-physical targets}, showing the great potential of this 
+  method in a wider range of applications.
+
+  \medskip
+  \textbf{Limitations \& Future Works}
+  \begin{itemize}
+    \item Quantitative gap to benchmark loss levels.
+    \item Further exploration on multi-parameter conditioning.
+    \item Possible ablations in methodology.
+  \end{itemize}
+\end{frame}

@@ -1,7 +1,7 @@
 % Group oral assembled from the three personal sources.
 % YANG Zhenyu: from_yang_*.tex, copied from 杨振宇/beamer/yang_preview.tex
 % LIU Jialin: liu_related_works.tex, liu_keller_segel.tex, from her branch
-% PANG Boyang: the methodology, Fokker--Planck, and closing frames below,
+% PANG Boyang: pang_two_step_diffusion.tex, pang_fokker_planck.tex, and pang_beyond_the_pdes.tex,
 % taken from 庞博阳.md. His personal file is not edited.
 % Compile from this directory:
 %   latexmk -pdf -interaction=nonstopmode -halt-on-error group_oral.tex
@@ -128,62 +128,7 @@
 \renewcommand{\sectime}{PANG Boyang}
 \section{Two-Step Diffusion}
 
-\begin{frame}{Stage I: an interval, not an instantaneous velocity}
-  \footnotesize
-  For a target \(x_0\sim\pi_0\) and a prior \(\epsilon\sim\pi_1\),
-  \[
-    z_t=(1-t)x_0+t\epsilon,\qquad v=\epsilon-x_0.
-  \]
-  MeanFlow learns the average velocity on \([r,t]\),
-  \[
-    u(z_t,r,t)=\frac{1}{t-r}\int_r^t v(z_\tau,\tau)\,d\tau,
-    \qquad 0\le r<t\le 1.
-  \]
-  \take{Stage I predicts the displacement over an interval. The path itself stays straight.}
-\end{frame}
-
-\begin{frame}{Stage I: one evaluation, and no optimal transport}
-  \footnotesize
-  Training uses the identity
-  \[
-    u(z_t,r,t)=v(z_t,t)-(t-r)\frac{d}{dt}u(z_t,r,t).
-  \]
-  The Jacobian--vector target is
-  \[
-    u_{\mathrm{tar}}=v-(t-r)\,\mathrm{JVP}\bigl[u_\theta,(z_t,r,t),(v_c,0,1)\bigr].
-  \]
-  Sampling uses the full interval:
-  \[
-    X_\theta(\epsilon)=\epsilon-u_\theta(\epsilon,0,1).
-  \]
-  \take{One network evaluation returns the cloud. Training does not solve an optimal-transport problem.}
-\end{frame}
-
-\begin{frame}{Stage II: a near-identity corrector}
-  \footnotesize
-  Freeze Stage I. The corrector stays near the identity,
-  \[
-    f_\phi(x,\eta)=x+\alpha h_\phi(x,\eta).
-  \]
-  Its loss pairs the corrected cloud with the reference and penalises a large step,
-  \[
-    \mathcal L_{\mathrm{DP}}
-    =\langle C,\gamma\rangle
-    +\frac{\lambda_{\mathrm{res}}}{B}\sum_{i=1}^{B}
-    \bigl\|f_\phi(x_{\mathrm{MF},i},\eta)-x_{\mathrm{MF},i}\bigr\|_2^2.
-  \]
-  \take{Stage II only repairs a cloud that is already close. The residual term keeps the step local.}
-\end{frame}
-
-\begin{frame}{Inference is two forwards}
-  \footnotesize
-  \[
-    \epsilon
-    \longmapsto x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta)
-    \longmapsto \widehat x=f_\phi(x_{\mathrm{MF}},\eta).
-  \]
-  \take{The particle solver is not called at test time.}
-\end{frame}
+\input{pang_two_step_diffusion.tex}
 
 \renewcommand{\sectime}{LIU Jialin, then YANG Zhenyu, then PANG Boyang}
 \section{Three Equations}
@@ -191,55 +136,7 @@
 \input{liu_keller_segel.tex}
 \input{from_yang_kpp.tex}
 
-\begin{frame}{Fokker--Planck: the stationary cloud}
-  \footnotesize
-  Rotated coordinates \((s,u)^\top=R_{\pi/4}^\top x\). Fix \(D=0.2\) and vary \(a>0\).
-  \[
-    V_a(x)=a\Bigl[\frac{(s^2-1)^2}{4}+\Bigl(u-\frac{s}{2}\Bigr)^2\Bigr],
-    \qquad
-    \mathrm{d}X_t=-\nabla V_a(X_t)\,\mathrm{d}t+\sqrt{2D}\,\mathrm{d}B_t.
-  \]
-  The stationary density is the Gibbs law \(\pi_a\propto\exp(-V_a/D)\).
-  \take{The prediction target is this stationary cloud.}
-\end{frame}
-
-\begin{frame}{The same cloud estimates the spectral gap}
-  \footnotesize
-  A perturbation of the stationary density decays as \(e^{-\lambda t}\).
-  The spectral gap is the first positive eigenvalue \(g_a=\lambda_1\),
-  \[
-    g_a=\inf_{f}
-    \frac{D\,\langle|\nabla f|^2\rangle_{\pi_a}}{\mathrm{Var}_{\pi_a}(f)}.
-  \]
-  The expectation under \(\pi_a\) is replaced by the sample mean on the generated cloud,
-  and \(f\) is restricted to low-order monomials and Gaussian radial bases.
-  \take{The cloud is the stationary law, and it is also the measure used to estimate the gap.}
-\end{frame}
-
-\begin{frame}{Equilibrium densities at test strengths}
-  \centering
-  \includegraphics[height=0.62\textheight]{fp_particle.png}
-  \par\smallskip
-  {\scriptsize Rows: reference, MeanFlow, two-step. Columns run from extrapolation at \(a=0.2\) to extrapolation at \(a=5\).}
-\end{frame}
-
-\begin{frame}{Histogram \(W_2\), and the gap from the cloud}
-  \centering
-  \includegraphics[height=0.40\textheight]{fp_w2.png}\hfill
-  \includegraphics[height=0.40\textheight]{eigenvalues.png}
-  \take{Two-step stays below MeanFlow in histogram \(W_2\) on the seen and held-out strengths. Its gap follows the reference through moderate \(a\), and stays above the reference once the barrier is high.}
-\end{frame}
-
-\begin{frame}{Spatial killing makes the cloud one-sided}
-  \footnotesize
-  With \(\kappa_a(x)=A(a)\bigl[1+\tanh(s/2)\bigr]\),
-  \[
-    \partial_t p=D\Delta p+\nabla\cdot(p\nabla V_a)-\kappa_a p.
-  \]
-  \centering
-  \includegraphics[height=0.46\textheight]{fp_particle_kill.png}
-  \take{Quasi-stationary densities under spatial killing.}
-\end{frame}
+\input{pang_fokker_planck.tex}
 
 \renewcommand{\sectime}{YANG Zhenyu}
 \section{Two Parameters}
@@ -248,31 +145,6 @@
 \renewcommand{\sectime}{PANG Boyang}
 \section{Beyond the PDEs}
 
-\begin{frame}{A non-physical target: handwritten digits}
-  \centering
-  \includegraphics[height=0.54\textheight]{digits.png}
-  \take{Classes 3, 5, 7, 8 and 9. The same two-step sampler is applied outside the particle PDEs.}
-\end{frame}
-
-\begin{frame}{The velocity field on the same digits}
-  \centering
-  \includegraphics[width=0.92\textwidth]{digit_velocity.png}
-  \take{Each class also has a velocity field. The target is no longer a physical particle law.}
-\end{frame}
-
-\begin{frame}{What the project shows, and what is still open}
-  \footnotesize
-  Two-step diffusion is a fast, physics-conditioned particle generator.
-  The same skeleton reproduces qualitative results on Keller--Segel and KPP,
-  and extends to further PDE settings, to two-parameter conditioning, and to a non-physical target.
-  \vspace{0.35em}
-  Three limits remain.
-  \begin{enumerate}
-    \item Quantitative gap to the benchmark loss levels.
-    \item Further exploration of multi-parameter conditioning.
-    \item Possible ablations in the methodology.
-  \end{enumerate}
-  \take{The method reaches beyond the original equations. The benchmark gap and the ablations are still open.}
-\end{frame}
+\input{pang_beyond_the_pdes.tex}
 
 \end{document}

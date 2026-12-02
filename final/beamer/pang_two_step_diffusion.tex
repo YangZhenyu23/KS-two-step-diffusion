@@ -1,0 +1,60 @@
+\begin{frame}{Stage I. MeanFlow}
+  \small
+  For a fixed condition \(\eta\), pair a target \(x_0\sim\pi_0(\cdot\mid\eta)\)
+  with a prior sample \(\epsilon\sim\pi_1\). Their training interpolation has known velocity
+  \[
+    z_t=(1-t)x_0+t\epsilon,\qquad v=\dot z_t=\epsilon-x_0 .
+  \]
+  MeanFlow models average velocity on time interval [r,t] instead of instantaneous velocity:
+  \[
+    u(z_t,r,t)=\frac{1}{t-r}\int_r^t v(z_\tau,\tau)\,d\tau
+    =v(z_t,t)-(t-r)\frac{d}{dt}u(z_t,r,t),\qquad 0\le r<t\le 1.
+  \]
+  \textbf{Training.} Jacobian--vector product supplies the
+  derivative in the stop-gradient target
+  \[
+    u_{\mathrm{tar}}=v-(t-r)\,
+    \operatorname{JVP}\!\left[u_\theta,
+      (z_t,r,t),(v,0,1)\right].
+  \]
+  \take{\textbf{Sampling.} From \(t=1\) to \(r=0\), one evaluation gives
+  \(x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta)\).}
+\end{frame}
+
+\begin{frame}[c]{Algorithm 1: MeanFlow}
+  \centering
+  \includegraphics[width=\linewidth,height=.77\textheight,keepaspectratio]{alg1.png}\par
+\end{frame}
+
+\begin{frame}{Stage II. DeepParticle}
+  \small
+  For a fixed condition \(\eta\), write \(x_i\) for a MeanFlow particle and
+  \(y_j\) for a reference particle. The residual map starts at the identity,
+  \[
+    f_\phi(x,\eta)=x+\alpha h_\phi(x,\eta),\qquad
+    C_{ij}=\bigl\|f_\phi(x_i,\eta)-y_j\bigr\|_2^2 .
+  \]
+  On batches of \(B\) particles, a coupling \(\gamma\)
+  matches the two clouds with optimal transport. The complete objective combines
+  optimal transport with near-identity refinement under periodic refreshes:
+  \[
+    \mathcal L_{\mathrm{DP}}
+    =\underbrace{\langle C,\gamma\rangle}_{\text{cost of coupling}}
+     + \frac{\lambda_{\mathrm{res}}}{B}
+      \underbrace{\sum_{i=1}^{B}\bigl\|f_\phi(x_i,\eta)-x_i\bigr\|_2^2}
+                 _{\text{near-identity regularization}} .
+  \]
+  \take{\textbf{Two-step sampling.}\quad
+    \(\epsilon \longmapsto x_{\mathrm{MF}}=\epsilon-u_\theta(\epsilon,0,1,\eta)
+      \longmapsto \widehat x=f_\phi(x_{\mathrm{MF}},\eta)\).}
+\end{frame}
+
+\begin{frame}[c]{Algorithm 2: DeepParticle}
+  \centering
+  \includegraphics[width=\linewidth,height=.77\textheight,keepaspectratio]{alg2_1.png}\par
+\end{frame}
+
+\begin{frame}[c]{Algorithm 2: DeepParticle}
+  \centering
+  \includegraphics[width=\linewidth,height=.77\textheight,keepaspectratio]{alg2_2.png}\par
+\end{frame}
