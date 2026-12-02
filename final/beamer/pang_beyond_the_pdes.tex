@@ -19,23 +19,21 @@
   The gray strokes show the fixed reference for each class.
 \end{frame}
 
-\begin{frame}{Conclusion and future work}
+\begin{frame}{Conclusion}
   \small
-  \textbf{What the experiments show}\par\smallskip
-  The physics-conditioned two-step sampler reproduces the qualitative
-  Keller--Segel and KPP results. The Fokker--Planck extension tests whether a
-  generated equilibrium cloud also recovers a relaxation rate. The
-  multi-parameter experiments and handwritten digits show how the same
-  transport approach can use different conditions and targets.
+  
+  This capstone project investgates Two-Step Diffusion as a fast, 
+  physics-conditioned particle ensemble generator, and reproduces 
+  qualitative results on \textbf{KS and KPP systems}. Furthermore, we extend 
+  the framework to \textbf{novel PDE settings}, \textbf{multi-parameter conditioning}, 
+  and \textbf{non-physical targets}, showing the great potential of this 
+  method in a wider range of applications.
 
   \medskip
-  \textbf{Limitations and next experiments}
+  \textbf{Limitations & Future Works}
   \begin{itemize}
-    \item Some losses remain above the published benchmarks. Compare the runs
-      under matched evaluation settings to locate the gap.
-    \item Test interpolation and extrapolation when several physical parameters
-      vary together.
-    \item Isolate the contribution of refinement by comparing MeanFlow,
-      DeepParticle and their composition under the same training budget.
+    \item Quantitative gap to benchmark loss levels.
+    \item Further exploration on multi-parameter conditioning.
+    \item Possible ablations in methodology.
   \end{itemize}
 \end{frame}
