@@ -40,35 +40,6 @@
   \take{The subset still \kw{stands for the whole grid}. Training on less data \kw{keeps} the result.}
 \end{frame}
 
-\begin{frame}{The ratio stays finite, so there is no jump}
-  \setlength{\abovedisplayskip}{1pt}%
-  \setlength{\belowdisplayskip}{1pt}%
-  \footnotesize
-  Numerics: start at \((100,1)\) and move only one parameter.
-  The neighbour reuses the same particles.
-  Remove the noise floor, then divide by the step.
-  A jump keeps a fixed gap, so the ratio blows up.
-  \[
-    \frac{\sqrt{W_2^2-0.0644^2}}{h},\qquad h=|\Delta\log_{10}\theta|.
-  \]
-  \scriptsize
-  \setlength{\tabcolsep}{4pt}%
-  \renewcommand{\arraystretch}{0.88}%
-  \begin{tabular}{@{}llccc@{}}
-    \toprule
-    Direction & Neighbour & \(h\) & \(W_2\) & Corrected\(/h\) \\
-    \midrule
-    \(\sigma\) & \(110\) & \(0.0414\) & \(0.1874\) & \(4.25\) \\
-    \(\sigma\) & \(105\) & \(0.0212\) & \(0.1309\) & \(5.38\) \\
-    \(\sigma\) & \(102.5\) & \(0.0107\) & \(0.0922\) & \(6.16\) \\
-    \(\mu\) & \(2\) & \(0.3010\) & \(0.1466\) & \(0.437\) \\
-    \(\mu\) & \(1.5\) & \(0.1761\) & \(0.1019\) & \(0.449\) \\
-    \(\mu\) & \(1.25\) & \(0.0969\) & \(0.0723\) & \(0.338\) \\
-    \bottomrule
-  \end{tabular}
-  \take{As the step shrinks, \(W_2\) shrinks and the ratio stays \kw{finite}. The numerical answer is \kw{no jump}.}
-\end{frame}
-
 \begin{frame}{No discontinuous point, and no singularity}
   \footnotesize
   The height is \(W_2\) against the two parameters \((\sigma,\mu)\).
