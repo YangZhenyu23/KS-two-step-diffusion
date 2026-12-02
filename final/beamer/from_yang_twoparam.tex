@@ -79,16 +79,17 @@
 
 \begin{frame}{Two parameters are more accurate than one}
   \footnotesize
-  \begin{columns}[c,onlytextwidth]
-    \column{0.44\textwidth}
-    Both clouds are the one-step MeanFlow output, at \(32{,}000\) updates per cell.
-    The single-parameter model sees only \(\sigma\), and is trained on the \(\mu=1\) row.
-    The two-parameter model sees \((\sigma,\mu)\).
-    \vspace{0.45em}
-    On \(143\) held-out cells and three seeds, the mean histogram \(W_2\) is \(0.1993\) against \(0.1215\).
-    \column{0.54\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{w2_one_vs_two.png}
-  \end{columns}
-  \take{The two-parameter error is \kw{39\% lower}. The curves meet near \(\mu=1\). Away from \(1\), only the single-parameter error rises.}
+  The one-parameter data are only the \(\mu=1\) row: \(20\) cells, and the input is \(\sigma\) alone.
+  The two-parameter model is trained on \(40\) Latin-hypercube cells and reads \((\sigma,\mu)\).
+  The comparison is not those \(20\) cells.
+  Both models are scored on the same \(143\) held-out cells, and every one of them has \(\mu\neq 1\).
+  \vspace{0.12em}
+  \(\mu\) enters the cloud as diffusion \(\sqrt{2\mu}\).
+  A map that cannot read \(\mu\) cannot follow that change, so its error grows once \(\mu\) leaves \(1\).
+  \vfill
+  \centering
+  \includegraphics[height=0.42\textheight]{w2_one_vs_two.png}
+  \par{\scriptsize Held-out cells only. The dashed line is the \(20\)-cell training row, and it is not in the comparison.}
+  \take{\kw{Two parameters are more accurate than one.}}
+  \vfill
 \end{frame}
