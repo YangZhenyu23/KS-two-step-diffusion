@@ -75,10 +75,9 @@
     \column{.735\textwidth}\centering
     \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{fp_particle.png}
     \column{.24\textwidth}\small
-    Each column holds \(a\) fixed. Read down from the reference cloud to MeanFlow
-    and then Two-step.\par\medskip
-    As \(a\) rises from \(0.2\) to \(5\), the broad lobes narrow around the two
-    potential minima.
+    The rows are Reference, MeanFlow, and Two-step. 
+    Each column holds a fixed \(a\), increasing from left to right.\par\medskip
+    As \(a\) increases, the broad lobes narrow around the potential minima.
   \end{columns}
 \end{frame}
 
@@ -86,10 +85,8 @@
   \centering
   \includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{fp_w2.png}\par
   \medskip\raggedright\small
-  On a common grid, \(W_2\) is the square root of the minimum squared-distance cost
-  of transporting bin mass to the reference.
-  Refinement lowers the mean error at every plotted strength. The gray curve compares
-  two independently sampled reference clouds.
+  In comparison to single-stage MeanFlow, DeepParticle refinement brings consistent imporvement
+   in histogram \(W_2\). The gray curve measures the reference self-distance.
 \end{frame}
 
 \begin{frame}[c]{Spectral gap estimates from generated clouds}
@@ -97,11 +94,8 @@
     \column{.62\textwidth}\centering
     \includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{eigenvalues.png}
     \column{.35\textwidth}\small
-    Apply the same eigenvalue estimator to each cloud. The black curve gives an
-    independent finite-volume benchmark.\par\medskip
-    At \(a=5\), refinement lowers the estimate to about \(0.03\).
-    The benchmark is about \(0.0035\), so the generated cloud still predicts
-    relaxation that is too fast.
+    Two-step Diffusion improves spectral estimation, 
+    but both MeanFlow and Two-step overestimate spectral gap at large \(a\).
   \end{columns}
 \end{frame}
 
@@ -111,16 +105,14 @@
     \includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{fp_particle_kill.png}\par
     \smallskip{\footnotesize Quasi-stationary densities under spatial killing.}
     \column{.39\textwidth}\small
-    The unnormalized surviving density satisfies
+    With an asymmetrical killing field \(\kappa_a(x)\), the survival density satisfies
     \[
       \begin{aligned}
         \partial_t p &= L_a^*p-\kappa_a p \\
           &= D\Delta p+\nabla\!\cdot(p\nabla V_a)-\kappa_a p ,
       \end{aligned}
     \]
-    where \(\kappa_a(x)=A(a)[1+\tanh(s/2)]\).
-    The killing rate is higher in the positive-\(s\) well.\par\medskip
-    Conditioning on survival gives the plotted long-time law.
-    More mass occupies the negative-\(s\) well.
+    where \(\kappa_a(x)=A(a)[1+\tanh(s/2)]\).\par\medskip
+    Both single-stage MeanFlow and Two-step Diffusion capture the asymmetrical distribution.
   \end{columns}
 \end{frame}
