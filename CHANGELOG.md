@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`、`final/beamer/`**：双参数 \(W_2\) 曲面的结论改为没有断点，也没有奇点
 - **`final/杨振宇/`、`final/beamer/`**：删去第 36 页的拉丁超立方采样位置图
 - **`final/杨振宇/`、`final/beamer/`、`final/figures/w2_one_vs_two.png`**：双参数对比图改成与前面曲线同一画法，并居中。单参数只有 \(\mu=1\) 的 20 格，比较在 143 个留出格上；结论写成双参数比单参数更准
 - **`final/杨振宇/`、`final/beamer/`**：DeepParticle 的问题改为计算开销大，解决改为可以反复使用。两步扩散的问题暂无，解决改为 MeanFlow 把分布拉近目标，从而减少 DeepParticle 的训练开销
