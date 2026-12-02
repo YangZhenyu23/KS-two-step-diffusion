@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/beamer/group_oral.tex`、`final/杨振宇/`**：标题只留 Two-Step Diffusion，日期改为 3 December 2026。方程名用全称，KPP 写成 Kolmogorov–Petrovsky–Piskunov
 - **`final/beamer/group_oral.tex`**：各章标题页去掉负责人姓名。第 38 页删去相邻对斜率表，保留 \(W_2\) 曲面
 - **`final/beamer/group_oral.pdf`**：重编全组幻灯，纳入 Keller–Segel 页的更新
 - **`final/杨振宇/`、`final/beamer/`**：第 38 页补上全网格相邻对的 \(W_2/h\)。\(\sigma\) 方向 190 对，最大 11.37；\(\mu\) 方向 180 对，最大 1.20

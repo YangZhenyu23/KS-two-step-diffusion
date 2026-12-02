@@ -104,10 +104,9 @@
 }
 
 \title{Two-Step Diffusion}
-\subtitle{Introduction, KPP, and two parameters}
 \author{YANG Zhenyu}
 \institute{The University of Hong Kong\\ MSc in Artificial Intelligence}
-\date{27 November 2026}
+\date{3 December 2026}
 
 \begin{document}
 
@@ -121,12 +120,11 @@
       {Master of Science in Artificial Intelligence \quad ARIN7600};
     \node[anchor=south,text=white,font=\scriptsize,align=center] at ([yshift=0.38cm]current page.south)
       {YANG Zhenyu \quad Group 12.2\\[0.15em]
-       Supervisor: Prof.\ Zhiwen Zhang \quad 27 November 2026};
+       Supervisor: Prof.\ Zhiwen Zhang \quad 3 December 2026};
   \end{tikzpicture}
   \vspace{2.2cm}
   \begin{center}
-    {\LARGE\bfseries Two-Step Diffusion}\\[0.45em]
-    {\large Introduction, KPP, and two parameters}\\[0.7em]
+    {\LARGE\bfseries Two-Step Diffusion}\\[0.7em]
     {\color{HKUGrey} Layout preview of these three sections}
   \end{center}
 \end{frame}
@@ -141,12 +139,12 @@
   We therefore want an \kw{efficient algorithm} for this measure.
   \vspace{0.35em}
   \small
-  \begin{tabular}{@{}p{4.2cm}p{7.8cm}@{}}
+  \begin{tabular}{@{}p{5.8cm}p{6.2cm}@{}}
     \toprule
     Equation & Property \\
     \midrule
     Keller--Segel & Solution of the equation \\
-    KPP & Front speed \\
+    Kolmogorov--Petrovsky--\newline Piskunov & Front speed \\
     Fokker--Planck & Spectral gap \\
     \bottomrule
   \end{tabular}
@@ -202,7 +200,7 @@
     \toprule
     Work & What it is \\
     \midrule
-    Three equations & Two-step diffusion on\newline Keller--Segel, KPP, and Fokker--Planck \\
+    Three equations & Two-step diffusion on Keller--Segel, Kolmogorov--Petrovsky--Piskunov, and Fokker--Planck \\
     Two parameters & Two-step diffusion with \((\sigma,\mu)\) together \\
     Beyond the PDE & The same algorithm outside the particle equations \\
     \bottomrule
@@ -211,9 +209,9 @@
 \end{frame}
 
 \renewcommand{\sectime}{About six minutes}
-\section[KPP]{KPP}
+\section[Kolmogorov--Petrovsky--Piskunov]{Kolmogorov--Petrovsky--Piskunov}
 
-\begin{frame}{The KPP equation, and what the front speed is}
+\begin{frame}{The Kolmogorov--Petrovsky--Piskunov equation}
   \setlength{\abovedisplayskip}{2pt}%
   \setlength{\belowdisplayskip}{2pt}%
   \begin{columns}[c,onlytextwidth]
