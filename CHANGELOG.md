@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/beamer/group_oral.tex`**：纳入刘嘉林最新 Keller–Segel，并把 `liu_backup.tex` 三页消融接在这一节后面。全组 PDF 46 页
 - **`final/杨振宇/`、`final/beamer/`**：第 4 页标题中的 particles 改为 deep particles
 - **`final/杨振宇/`、`final/beamer/`**：删去引言第一页的结论 “One measure, three properties. The rest of the talk is an algorithm that computes it.”
 - **`final/beamer/group_oral.tex`、`final/杨振宇/`**：标题只留 Two-Step Diffusion，日期改为 3 December 2026。方程名用全称，KPP 写成 Kolmogorov–Petrovsky–Piskunov
