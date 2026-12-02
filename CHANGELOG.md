@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`、`final/beamer/`、`final/figures/w2_one_vs_two.png`**：第五节加入双参数对单参数。三种子、143 个留出格、每格 32,000 次更新，一步 MeanFlow 的直方图 \(W_2\) 从 0.1993 降到 0.1215，低 39%。\(\mu=10\) 处是 0.611 对 0.242
 - **`final/杨振宇/`、`final/beamer/`**：引言第一页改成随机微分方程的不变测度。表头改为 Equation 与 Property：Keller–Segel 是方程的解，KPP 是前沿速度，Fokker–Planck 是谱间隙
 - **`final/杨振宇/`、`final/beamer/`**：引言第一页的表改成先写用在哪里，再写测度用来做什么。第二页改成三步流程图：粒子交互法、DeepParticle、两步扩散
 - **`final/杨振宇/`、`final/beamer/group_oral.pdf`**：引言按三段重写。背景写明这个方法用来求偏微分方程的不变测度。发展写成粒子交互法、DeepParticle、两步扩散：粒子法每个参数重算；DeepParticle 用小批量参数训练，目标仍是最优传输，初始云离目标远所以开销大；两步扩散先用 flow matching 运到附近，再微调，开销下降并且精度提高。最后一页仍是四项检查

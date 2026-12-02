@@ -430,4 +430,20 @@
   \vfill
 \end{frame}
 
+\begin{frame}{Two parameters are more accurate than one}
+  \footnotesize
+  \begin{columns}[c,onlytextwidth]
+    \column{0.44\textwidth}
+    Both clouds are the one-step MeanFlow output, at \(32{,}000\) updates per cell.
+    The single-parameter model sees only \(\sigma\), and is trained on the \(\mu=1\) row.
+    The two-parameter model sees \((\sigma,\mu)\).
+    \vspace{0.45em}
+    On \(143\) held-out cells and three seeds, the mean histogram \(W_2\) is \(0.1993\) against \(0.1215\).
+    \column{0.54\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{w2_one_vs_two.png}
+  \end{columns}
+  \take{The two-parameter error is \kw{39\% lower}. The curves meet near \(\mu=1\). Away from \(1\), only the single-parameter error rises.}
+\end{frame}
+
 \end{document}
