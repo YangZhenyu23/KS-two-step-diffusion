@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`、`final/beamer/`**：删去引言第一页的结论 “One measure, three properties. The rest of the talk is an algorithm that computes it.”
 - **`final/beamer/group_oral.tex`、`final/杨振宇/`**：标题只留 Two-Step Diffusion，日期改为 3 December 2026。方程名用全称，KPP 写成 Kolmogorov–Petrovsky–Piskunov
 - **`final/beamer/group_oral.tex`**：各章标题页去掉负责人姓名。第 38 页删去相邻对斜率表，保留 \(W_2\) 曲面
 - **`final/beamer/group_oral.pdf`**：重编全组幻灯，纳入 Keller–Segel 页的更新
