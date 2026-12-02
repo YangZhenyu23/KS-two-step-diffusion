@@ -47,6 +47,10 @@
   \medskip
   MeanFlow recovers the \liuKey{triangular outline}. Direct DP remains \liuKey{rounded} in this case.
   The two-stage result \liuKey{keeps the shear} and better matches the density.
+  \par\medskip
+  {\small \textbf{Training (Adam):} MeanFlow: \(1{,}000\) steps at \(10^{-3}\).
+    Direct DP: \(1{,}000\) steps at \(10^{-4}\).\par
+    MeanFlow + DP: \(500\) MF steps at \(10^{-3}\), then \(500\) DP steps at \(10^{-4}\) with MF frozen.}
 \end{frame}
 
 \begin{frame}{Laminar Flow: Accuracy Across the Parameter Sweep}
@@ -58,6 +62,10 @@
         \foreach \y in {0,.2,.4,.6,.8,1,1.2} {
           \draw[gray!25] (10,\y) -- (200,\y);
           \node[anchor=east,inner sep=2pt] at (10,\y) {\pgfmathprintnumber[fixed,precision=1]{\y}};
+        }
+        \foreach \x in {15,150} {
+          \draw[HKURed,densely dashed] (\x,0) -- (\x,1.2);
+          \node[anchor=south,text=HKURed] at (\x,1.2) {\(\sigma=\x\)};
         }
         \foreach \x in {10,40,80,120,160,200} {
           \draw (\x,0) -- ++(0,-.023);
@@ -88,23 +96,29 @@
         \draw[HKUGreen,very thick] (20,.86) -- (30,.86);
         \node[anchor=west] at (31,.86) {MeanFlow + DP};
       \end{tikzpicture}
-    \column{.34\textwidth}
+    \column{.37\textwidth}
       \small
-      \begin{tabular}{@{}lr@{}}
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}lrrr@{}}
         \toprule
-        Method & Mean \(W_2\) \\
+        Method & \(\alpha\) & \(\lambda_{\rm res}\) & Mean \(W_2\) \\
         \midrule
-        MeanFlow & 0.3545 \\
-        DeepParticle & 0.4564 \\
-        MeanFlow + DP & \textbf{\liuKey{0.1902}} \\
+        MF & -- & -- & 0.3545 \\
+        Direct DP & 0.1 & 0 & 0.4564 \\
+        MF + DP & 10 & 0.1 & \textbf{\liuKey{0.1902}} \\
         \bottomrule
       \end{tabular}
-      \medskip
+      {\scriptsize \(\alpha\): DP displacement scale.\par
+        \(\lambda_{\rm res}\): displacement penalty weight.\par}
+      \smallskip
       \textbf{\liuKey{46.35\% lower}} than MeanFlow on average. Lowest error at all 20 amplitudes.
   \end{columns}
   \medskip
-  {\scriptsize Seeds 88/89/90; \(10^5\) particles per amplitude;
-   exact OT on a \(16^3\) histogram.}
+  {\scriptsize \textbf{Training \(\sigma\):} \(15,20.84,28.96,40.24,55.91,77.69,107.95,150\) (rounded).
+   \quad \textbf{Test \(\sigma\):} \(10,20,\ldots,200\).\par
+   \textbf{Extrapolation (outside the dashed lines):} \(\sigma<15\) or \(\sigma>150\).
+   Test points: \(10\) and \(160,170,\ldots,200\).\par
+   Seeds 88/89/90; \(10^5\) particles per amplitude; exact OT on a \(16^3\) histogram.}
 \end{frame}
 
 \begin{frame}{Kolmogorov Flow: Testing Beyond the Training Range}
