@@ -1,6 +1,5 @@
 % LIU Jialin, 6:00. Input under Three Equations before the KPP frames.
 % Requires booktabs, amsmath, graphicx, tikz and the group's HKU colors.
-% Figures in fig/liu/ are crops from the group final report, Figs. 2 and 5.
 
 \providecommand{\liuKey}[1]{\textcolor{red!70!black}{#1}}
 
@@ -24,8 +23,6 @@
   \textbf{Prediction target:} the \liuKey{finite-time terminal particle cloud}.
   We vary the \liuKey{flow amplitude \(\sigma\)} and generate one reference law per condition
   by interacting-particle simulation.
-  \par\smallskip
-  {\scriptsize Group report, Secs.~3.1 and 4.1, Eqs.~(16)--(18).}
 \end{frame}
 
 \begin{frame}{Laminar Flow: Recovering the Sheared Cloud}
@@ -50,15 +47,13 @@
   \medskip
   MeanFlow recovers the \liuKey{triangular outline}. Direct DP remains \liuKey{rounded} in this case.
   The two-stage result \liuKey{keeps the shear} and better matches the density.
-  \par\smallskip
-  {\scriptsize Source: group report, Fig.~2, middle column.}
 \end{frame}
 
 \begin{frame}{Laminar Flow: Accuracy Across the Parameter Sweep}
   \begin{columns}[T,onlytextwidth]
     \column{.62\textwidth}
       \centering
-      % Three-seed means from Table 2, with no duplicate benchmark overlay.
+      % Three-seed means, with no duplicate benchmark overlay.
       \begin{tikzpicture}[x=.038cm,y=2.75cm,font=\scriptsize]
         \foreach \y in {0,.2,.4,.6,.8,1,1.2} {
           \draw[gray!25] (10,\y) -- (200,\y);
@@ -108,7 +103,7 @@
       \textbf{\liuKey{46.35\% lower}} than MeanFlow on average. Lowest error at all 20 amplitudes.
   \end{columns}
   \medskip
-  {\scriptsize Group report, Tables~1--2. Seeds 88/89/90; \(10^5\) particles per amplitude;
+  {\scriptsize Seeds 88/89/90; \(10^5\) particles per amplitude;
    exact OT on a \(16^3\) histogram.}
 \end{frame}
 
@@ -127,6 +122,6 @@
   \(W_{2,\mathrm{hist}}:\quad 0.26659\;\longrightarrow\;\liuKey{\mathbf{0.19772}}
      \qquad \text{(\liuKey{25.83\% lower})}\)
   \par\smallskip
-  {\scriptsize Group report, Fig.~5 and Table~3. One selected iMF 50k + DP 10k run.
+  {\scriptsize One selected iMF 50k + DP 10k run.
     \(24^3\) histogram; not directly comparable with the laminar score.}
 \end{frame}
