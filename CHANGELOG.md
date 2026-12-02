@@ -17,7 +17,7 @@
 
 ### 变更
 
-- **`final/杨振宇/`、`final/beamer/`、`final/figures/lhs_sample_map.png`**：第 36 页加上拉丁超立方的 20×10 采样位置图。用的是已有 40 格，最小间距仍是 0.1053，没有重抽
+- **`final/杨振宇/`、`final/beamer/`**：删去第 36 页的拉丁超立方采样位置图
 - **`final/杨振宇/`、`final/beamer/`、`final/figures/w2_one_vs_two.png`**：双参数对比图改成与前面曲线同一画法，并居中。单参数只有 \(\mu=1\) 的 20 格，比较在 143 个留出格上；结论写成双参数比单参数更准
 - **`final/杨振宇/`、`final/beamer/`**：DeepParticle 的问题改为计算开销大，解决改为可以反复使用。两步扩散的问题暂无，解决改为 MeanFlow 把分布拉近目标，从而减少 DeepParticle 的训练开销
 - **`final/杨振宇/`、`final/beamer/`**：引言方法页补上 Solving。删去两步扩散公式页。主要工作改为三项：三个方程上的两步扩散、双参数两步扩散、方程之外

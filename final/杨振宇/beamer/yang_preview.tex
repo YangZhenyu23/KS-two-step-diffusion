@@ -374,10 +374,10 @@
 
 \begin{frame}{Less training data does not weaken the result}
   \footnotesize
-  The grid is \(20\) values of \(\sigma\) by \(10\) values of \(\mu\).
-  A Latin hypercube keeps \(40\) of the \(200\) cells.
-  \vspace{0.05em}
-  \renewcommand{\arraystretch}{0.92}%
+  The skeleton is still \kw{two-step diffusion}.
+  The change is the input: two parameters, not one.
+  The grid is too large to train on every cell, so we keep a subset.
+  \vspace{0.15em}
   \begin{tabular}{@{}lccc@{}}
     \toprule
      & Full grid & Latin hypercube & Random \(40\) \\
@@ -388,10 +388,6 @@
     Minimum distance &  & \(0.1053\) & \(0.0526\) \\
     \bottomrule
   \end{tabular}
-  \vspace{-0.35em}
-  \centering
-  \includegraphics[height=0.32\textheight]{lhs_sample_map.png}
-  \par{\scriptsize Blue cells are the \(40\) training positions. Each column is used twice, each row four times.}
   \take{The subset still \kw{stands for the whole grid}. Training on less data \kw{keeps} the result.}
 \end{frame}
 
