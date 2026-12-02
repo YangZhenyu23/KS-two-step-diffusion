@@ -71,24 +71,12 @@
 
 \begin{frame}{No discontinuous point, and no singularity}
   \footnotesize
-  The height is \(W_2\) against \((\sigma,\mu)\), on the whole \(20\times 10\) grid.
-  The check is every adjacent pair, not the neighbours of one point.
-  \(h\) is the step in \(\log_{10}\) of the parameter that moves.
-  \vspace{0.1em}
+  The height is \(W_2\) against the two parameters \((\sigma,\mu)\).
+  \vfill
   \centering
-  \includegraphics[height=0.34\textheight]{w2_sigma_mu_surface.png}
-  \vspace{0.15em}
-  \scriptsize
-  \renewcommand{\arraystretch}{0.95}%
-  \begin{tabular}{@{}lccc@{}}
-    \toprule
-    Direction & Adjacent pairs & Median \(W_2/h\) & Largest \(W_2/h\) \\
-    \midrule
-    \(\sigma\) & \(190\) & \(4.61\) & \(11.37\) \\
-    \(\mu\) & \(180\) & \(0.45\) & \(1.20\) \\
-    \bottomrule
-  \end{tabular}
-  \take{Every adjacent slope stays finite. The chart has \kw{no discontinuous point} and \kw{no singularity}.}
+  \includegraphics[width=0.50\textwidth]{w2_sigma_mu_surface.png}
+  \take{The chart has \kw{no discontinuous point} and \kw{no singularity}.}
+  \vfill
 \end{frame}
 
 \begin{frame}{Two parameters are more accurate than one}
