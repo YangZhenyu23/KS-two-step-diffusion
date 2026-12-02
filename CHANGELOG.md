@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/beamer/group_oral.pdf`**：重编全组幻灯，纳入 Keller–Segel 页的更新
 - **`final/杨振宇/`、`final/beamer/`**：第 38 页补上全网格相邻对的 \(W_2/h\)。\(\sigma\) 方向 190 对，最大 11.37；\(\mu\) 方向 180 对，最大 1.20
 - **`final/beamer/group_oral.pdf`**：重编全组幻灯，纳入更新后的 Fokker–Planck 图
 - **`final/杨振宇/`、`final/beamer/`**：双参数 \(W_2\) 曲面的结论改为没有断点，也没有奇点
