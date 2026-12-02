@@ -20,29 +20,37 @@
 \begin{frame}{Three steps: particles, DeepParticle, two-step diffusion}
   \footnotesize
   The task stays the same: carry an initial distribution to the target invariant measure.
-  \vspace{0.7em}
-  \centering
-  \begin{tikzpicture}[
-    hist/.style={draw=HKUGreen, line width=0.7pt, rounded corners=1.5pt,
-      text width=3.45cm, align=center, inner sep=5pt, font=\footnotesize,
-      minimum height=2.55cm},
-    arr/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=HKUGreenDark}
-  ]
-    \node[hist] (a) {%
-      \textbf{1. Interacting particles}\\[0.45em]
-      A new parameter means the cloud is generated again.};
-    \node[hist, right=0.42cm of a] (b) {%
-      \textbf{2. DeepParticle}\\[0.45em]
-      Parameter in, measure out.\\[0.25em]
-      The cost is still long-range optimal transport.};
-    \node[hist, right=0.42cm of b] (c) {%
-      \textbf{3. Two-step diffusion}\\[0.45em]
-      MeanFlow brings the cloud close.\\[0.25em]
-      DeepParticle only fine-tunes.};
-    \draw[arr] (a) -- (b);
-    \draw[arr] (b) -- (c);
-  \end{tikzpicture}
-  \take{Step 2 removes the repeated solve. Step 3 removes the long-range transport. On \(10^5\) particles that full cost matrix does not fit in one training step.}
+  \vspace{0.45em}
+  \setlength{\tabcolsep}{6pt}%
+  \renewcommand{\arraystretch}{1.12}%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}>{\raggedright\arraybackslash\hyphenpenalty=10000}p{4.42cm}@{}}
+    \toprule
+    \textbf{1. Interacting particles}
+    & \textbf{2. DeepParticle}
+    & \textbf{3. Two-step diffusion} \\
+    \midrule
+    \kw{Structure}\newline
+    Particle simulation.\newline
+    One parameter, one run.
+    & \kw{Structure}\newline
+    A neural network fits\newline
+    parameter to measure.
+    & \kw{Structure}\newline
+    MeanFlow comes first.\newline
+    The network only fine-tunes. \\
+    \midrule
+    \kw{Problem solved}\newline
+    The run is the\newline
+    invariant measure.
+    & \kw{Problem solved}\newline
+    A new parameter needs\newline
+    no new simulation.
+    & \kw{Problem solved}\newline
+    Long-range transport\newline
+    leaves the training cost. \\
+    \bottomrule
+  \end{tabular}
+  \take{Step 2 removes the repeated solve. Step 3 removes the long-range transport. On \(10^5\) particles the full cost matrix does not fit in one training step.}
 \end{frame}
 
 \begin{frame}{Two-step diffusion fine-tunes a cloud that is already close}
