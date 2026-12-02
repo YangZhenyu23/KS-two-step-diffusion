@@ -39,18 +39,18 @@
     MeanFlow comes first.\newline
     The network only fine-tunes. \\
     \midrule
-    \kw{Problem solved}\newline
-    The run is the\newline
-    invariant measure.
-    & \kw{Problem solved}\newline
-    A new parameter needs\newline
-    no new simulation.
-    & \kw{Problem solved}\newline
-    Long-range transport\newline
-    leaves the training cost. \\
+    \kw{Problem}\newline
+    A new parameter\newline
+    needs a new run.
+    & \kw{Problem}\newline
+    Transport stays long-range.\newline
+    The \(10^5\) matrix does not fit.
+    & \kw{Problem}\newline
+    MeanFlow alone\newline
+    stays approximate. \\
     \bottomrule
   \end{tabular}
-  \take{Step 2 removes the repeated solve. Step 3 removes the long-range transport. On \(10^5\) particles the full cost matrix does not fit in one training step.}
+  \take{The problem in one column is what the next column changes.}
 \end{frame}
 
 \begin{frame}{Two-step diffusion fine-tunes a cloud that is already close}

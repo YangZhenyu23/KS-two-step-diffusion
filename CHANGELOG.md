@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`、`final/beamer/`**：引言三步表删去 Problem solved。第二行改为各方法仍存在的问题：粒子法要重算，DeepParticle 的传输仍是远距离的，MeanFlow 单独一步仍是近似
 - **`final/杨振宇/`、`final/beamer/`**：引言第二页的三列改成对齐的表。每列分结构与所解决的问题。DeepParticle 改为用神经网络拟合从参数到测度的映射
 - **`final/杨振宇/`、`final/beamer/`、`final/figures/w2_one_vs_two.png`**：第五节加入双参数对单参数。三种子、143 个留出格、每格 32,000 次更新，一步 MeanFlow 的直方图 \(W_2\) 从 0.1993 降到 0.1215，低 39%。\(\mu=10\) 处是 0.611 对 0.242
 - **`final/杨振宇/`、`final/beamer/`**：引言第一页改成随机微分方程的不变测度。表头改为 Equation 与 Property：Keller–Segel 是方程的解，KPP 是前沿速度，Fokker–Planck 是谱间隙
