@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/final 演讲稿初版.docx`**：按当前幻灯改写杨振宇的英文终稿演讲稿
 - **`final/杨振宇/`、`final/beamer/`**：第 4 页标题改为 Interacting particles。删去第 41 页在 \((100,1)\) 附近的比值表
 - **`final/beamer/group_oral.tex`、`final/杨振宇/beamer/`**：封面和章节页改用与正文相同的页眉和页脚
 - **`final/beamer/group_oral.tex`**：纳入刘嘉林最新 Keller–Segel，并把 `liu_backup.tex` 三页消融接在这一节后面。全组 PDF 46 页
