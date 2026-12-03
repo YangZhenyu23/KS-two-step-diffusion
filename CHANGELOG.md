@@ -17,6 +17,7 @@
 
 ### 变更
 
+- **`final/杨振宇/`**：演讲稿初版按原文恢复；优化稿另存为 `final 演讲稿修订.docx`，不再覆盖初版
 - **`final/杨振宇/final 演讲稿初版.docx`**：按当前幻灯改写杨振宇的英文终稿演讲稿
 - **`final/杨振宇/`、`final/beamer/`**：第 4 页标题改为 Interacting particles。删去第 41 页在 \((100,1)\) 附近的比值表
 - **`final/beamer/group_oral.tex`、`final/杨振宇/beamer/`**：封面和章节页改用与正文相同的页眉和页脚
