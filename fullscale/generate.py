@@ -53,6 +53,40 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def array_sha256(points) -> str:
+    """Digest of the coordinates alone.
+
+    The npz also carries ``meta``, which includes the wall-clock ``seconds`` of the
+    run. Two runs that produce bitwise identical particles therefore still give
+    different *file* hashes: the file hash answers "is this the same file", the
+    array digest answers "is this the same cloud". Keeping both means a resume check
+    can tell a genuine content change from a re-run that merely took a different
+    time.
+    """
+    return hashlib.sha256(np.ascontiguousarray(points, dtype=np.float32).tobytes()).hexdigest()
+
+
+def is_cached(path: Path, record: dict) -> bool:
+    """Is the file on disk the same *cloud* the manifest describes?
+
+    Newer records carry ``reference_sha256``, the digest of the coordinates alone.
+    That is the only check that survives a re-run: the npz also stores the
+    wall-clock ``seconds``, so its *file* hash changes even when the particles are
+    bitwise identical. Older records only have the file hash; that still catches a
+    truncated or replaced file, so it is used as a fallback.
+    """
+    expected = record.get("reference_sha256")
+    if expected:
+        try:
+            with np.load(path, allow_pickle=False) as payload:
+                return array_sha256(payload["reference"]) == expected
+        except Exception:
+            return False
+    if path.stat().st_size != record.get("bytes"):
+        return False
+    return sha256(path) == record.get("sha256")
+
+
 def unit_ball(n: int, seed: int, dimension: int = 3) -> np.ndarray:
     """Upstream initial-condition draw: uniform in the unit ball, float64."""
     generator = torch.Generator(device="cpu").manual_seed(seed)
@@ -141,12 +175,12 @@ def main(argv=None) -> int:
         record = previous.get(cell.key)
         path = DATA / "clouds" / f"{cell.key}.npz"
         if record and path.is_file() and not a.force:
-            if path.stat().st_size == record.get("bytes") and sha256(path) == record["sha256"]:
+            if is_cached(path, record):
                 log(f"[{position}/{len(cells)}] {cell.key} sigma={cell.sigma:g} "
                     f"mu={cell.mu:g} cached")
                 done_count += 1
                 continue
-            log(f"[{position}/{len(cells)}] {cell.key} hash mismatch, regenerating")
+            log(f"[{position}/{len(cells)}] {cell.key} content mismatch, regenerating")
 
         cell_started = time.perf_counter()
         noise_seed = config.seed + 1009 * (cell.i * len(MU_GRID) + cell.j)
@@ -184,7 +218,8 @@ def main(argv=None) -> int:
         os.replace(tmp, path)
         record = {"key": cell.key, "file": f"clouds/{path.name}", "sha256": sha256(path),
                   "bytes": path.stat().st_size, "i": cell.i, "j": cell.j,
-                  "sigma": cell.sigma, "mu": cell.mu, **meta}
+                  "sigma": cell.sigma, "mu": cell.mu,
+                  "reference_sha256": array_sha256(target), **meta}
         previous[cell.key] = record
         manifest_path.write_text(json.dumps({
             "schema": "fullscale_clouds_v1", "status": "running", "config": config.metadata(),

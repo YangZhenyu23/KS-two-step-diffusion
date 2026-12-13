@@ -145,6 +145,7 @@ python results/ks3d/analyze.py --run repro_ks3d --out repro_ks3d/analysis
 | [`docs/METRIC_CORRECTION.md`](docs/METRIC_CORRECTION.md) | 直方图 \(W_2\) 的口径修正 |
 | [`docs/NOISE_FLOOR_ANALYSIS.md`](docs/NOISE_FLOOR_ANALYSIS.md) | 噪声底从哪里来 |
 | [`docs/NOISE_FLOOR_THEORY.md`](docs/NOISE_FLOOR_THEORY.md) | 噪声底的理论估计 |
+| [`docs/W2_FLOOR_LITERATURE_AND_METHODS.md`](docs/W2_FLOOR_LITERATURE_AND_METHODS.md) | 底噪的文献进度、本仓库实测与改进方案 |
 
 **双参数、预算与否定实验**
 

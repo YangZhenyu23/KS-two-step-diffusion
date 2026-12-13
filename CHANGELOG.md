@@ -15,16 +15,27 @@
 
 ## [Unreleased]
 
+### 新增
+
+- **`docs/W2_FLOOR_LITERATURE_AND_METHODS.md`**：回答「蒙特卡洛抽样给 W2 造成下限，这个方向有没有人研究」。文献分三条互相独立的线：速率（两样本匹配定理与单样本界之别、Weed–Bach 最优性、$d\ge3$ 极限存在）、偏差（Papp & Sherlock 中心化 $U/L$、Sinkhorn 自距离、高斯平滑、两样本检验）、常数（$d=3$ 无解析值，只能实测）。应用端追到 2026：resolution floor、PopFloor、FID 去偏。**未找到**针对粒子型 PDE 替代模型的同类工作。文末给出六项实测与九条改进方案
+- **`scripts/floor_rate_check.py`** → `results/fullscale/floor_rate/`：从已存云重抽测底噪速率，实测指数 −0.29 ~ −0.32（$m=500\ldots4000$）；高斯矩部分指数 −0.502，与高斯参数速率一致。高斯矩只占底噪平方的 5–8%
+- **`scripts/centered_estimator_check.py`** → `results/fullscale/centered_estimator/`：Papp & Sherlock 中心化估计量 + **已知完美预测器对照**。$m=2000$ 两个单元模型 $U$ 分别落在对照的 0.7 与 1.5 个标准差内
+- **`scripts/paired_comparison_demo.py`** → `results/fullscale/paired_compare/`：配对 vs 非配对比较双/单参数，方差比 7.5× 与 98×，均值不变
+- **`scripts/ruler_floor_compare.py`** → `results/fullscale/ruler_compare/`：精确 W2、高斯平滑三档、去偏 Sinkhorn 两档、sliced，同批云同 $m$。只有 sliced 明显降低底噪占比（54.7%/43.6% 对 104.5%/94.9%），且便宜 5–20×
+- **`scripts/dispersion_check.py`** → `results/fullscale/dispersion/`：$(\sigma,\mu)=(10,10)$ 处模型云总方差比参考低 **7%**（同口径零假设 0.5%），存在欠扩散带来的利好偏差
+- **`scripts/simulation_reproducibility_check.py`** → `results/fullscale/reproducibility_sim/`：同 `noise_seed` 重跑 $n=20000$ 的 KS 模拟，两次结果**逐位相同**（$W_2=0$），与不同种子的 $W_2=0.2402$。确认仿真逐位确定，底噪复制必须换种子
+
+- **`fullscale/sensitivity.py`、`scripts/sensitivity_experiment.py`**：四组选点实验的程序。通过线 \(2\,\mathrm{SE}\) 用标准差 0.01 的例子自测，0.005 判停、0.020 判通过。参考云仍缺，训练未开始
+- **`fullscale/generate.py`**：清单里的「完成」改为按磁盘上真实存在的云计数。旧清单仍记着 200 条记录时，只重做一格也会被写成完成
+
+### 修复
+
+- **`fullscale/generate.py` 的断点续跑判定会永远失效**：npz 的 `meta` 里写了墙上时钟 `seconds`，清单的 `sha256` 又是对整个文件算的，于是同一格重跑后数组逐位不变、文件 sha 必变，续跑会判定「内容不一致」并重算。修复：新增 `array_sha256()` 只对坐标算 digest，清单记录新增 `reference_sha256`，续跑改用 `is_cached()`（有数组 digest 就比数组，没有则退回旧的「文件大小 + 文件 sha」）。三项自测：旧记录 → 真、带数组 digest → 真、篡改 digest → 假
+- **`scripts/backfill_manifest_digests.py`**：为改动前生成的记录补上 `reference_sha256` / `source_sha256`，并校验每个 npz 里的 `initial` 与清单的 `initial_sha256` 一致。纯读盘、不改结果。**需等正在跑的数据生成结束后再执行**（`fullscale/generate.py` 用非原子的 `write_text` 写清单，并发读可能读到半个 JSON）
+
 ### 文档
 
 - **`README.md`**：改成 GitHub 项目主页用的介绍。保留复现三步结论，以及充分训练后双参数相对单参数 **+38.4%**（0.1228 对 0.1992，121/143 格）这条主结果。详细协议仍在 `docs/`
-
-### 新增
-
-- **`docs/IDEA_LOG.md`**：第 1 轮论文想法。核心主张是按 \((\sigma,\mu)\mapsto\nu\) 的曲率放训练点。记下现有证据、还缺的对照实验、写作结构和期刊判断。未改实验数据
-- **`docs/IDEA_LOG.md`**：第 2 轮。合写对象定为张智文老师。主文同时报告 MeanFlow 与 MeanFlow+修正器，两行来自同一次实验，不把 38.4% 和 47.9% 相加。选点主分数改为一阶变化率 \(s\)，通过线为公共留出格上 \(\Delta>2\,\mathrm{SE}\)。实验未跑
-- **`fullscale/sensitivity.py`、`scripts/sensitivity_experiment.py`**：四组选点实验的程序。通过线 \(2\,\mathrm{SE}\) 用标准差 0.01 的例子自测，0.005 判停、0.020 判通过。参考云仍缺，训练未开始
-- **`fullscale/generate.py`**：清单里的「完成」改为按磁盘上真实存在的云计数。旧清单仍记着 200 条记录时，只重做一格也会被写成完成
 
 ### 移除
 
