@@ -25,6 +25,7 @@
 - **`docs/IDEA_LOG.md`**：第 2 轮。合写对象定为张智文老师。主文同时报告 MeanFlow 与 MeanFlow+修正器，两行来自同一次实验，不把 38.4% 和 47.9% 相加。选点主分数改为一阶变化率 \(s\)，通过线为公共留出格上 \(\Delta>2\,\mathrm{SE}\)。实验未跑
 - **`fullscale/sensitivity.py`、`scripts/sensitivity_experiment.py`**：四组选点实验的程序。通过线 \(2\,\mathrm{SE}\) 用标准差 0.01 的例子自测，0.005 判停、0.020 判通过。参考云仍缺，训练未开始
 - **`fullscale/generate.py`**：清单里的「完成」改为按磁盘上真实存在的云计数。旧清单仍记着 200 条记录时，只重做一格也会被写成完成
+- **`scripts/sensitivity_experiment.py`**：写 Bures 距离矩阵前先建目录。200 张参考云重做完成后算出四组设计。变化率 \(s\) 最大的格子在 \(\mu=10\)、高 \(\sigma\)；公共留出格 75。训练未开始
 
 ### 移除
 
