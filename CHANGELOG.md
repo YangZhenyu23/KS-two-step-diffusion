@@ -19,6 +19,10 @@
 
 - **`README.md`**：改成 GitHub 项目主页用的介绍。保留复现三步结论，以及充分训练后双参数相对单参数 **+38.4%**（0.1228 对 0.1992，121/143 格）这条主结果。详细协议仍在 `docs/`
 
+### 新增
+
+- **`docs/IDEA_LOG.md`**：第 1 轮论文想法。核心主张是按 \((\sigma,\mu)\mapsto\nu\) 的曲率放训练点。记下现有证据、还缺的对照实验、写作结构和期刊判断。未改实验数据
+
 ### 移除
 
 - 根目录 `liu_backup.tex`、`liu_keller_segel.tex`、`liu_related_works.tex`：与 `final/beamer/` 里的同名文件逐字节相同。全组 Beamer 实际读入的是后者
