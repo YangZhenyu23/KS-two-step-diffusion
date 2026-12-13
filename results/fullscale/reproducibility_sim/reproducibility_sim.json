@@ -1,0 +1,15 @@
+{
+  "n": 20000,
+  "sigma": 10.0,
+  "mu": 10.0,
+  "noise_seed": 1234567,
+  "subsample": 2000,
+  "device": "cuda",
+  "sha256_run0": "0d17113376786c9dbb4c936ac4a900f1d7c671f067f31a20280b6ed39154317f",
+  "sha256_run1": "0d17113376786c9dbb4c936ac4a900f1d7c671f067f31a20280b6ed39154317f",
+  "bitwise_identical": true,
+  "max_abs_difference": 0.0,
+  "w2_same_seed": 0.0,
+  "w2_different_seed": 0.24019152943246241,
+  "same_seed_over_independent": 0.0
+}

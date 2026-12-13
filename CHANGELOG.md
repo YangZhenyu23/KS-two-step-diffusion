@@ -26,6 +26,9 @@
 - **`fullscale/sensitivity.py`、`scripts/sensitivity_experiment.py`**：四组选点实验的程序。通过线 \(2\,\mathrm{SE}\) 用标准差 0.01 的例子自测，0.005 判停、0.020 判通过。参考云仍缺，训练未开始
 - **`fullscale/generate.py`**：清单里的「完成」改为按磁盘上真实存在的云计数。旧清单仍记着 200 条记录时，只重做一格也会被写成完成
 - **`scripts/sensitivity_experiment.py`**：写 Bures 距离矩阵前先建目录。200 张参考云重做完成后算出四组设计。变化率 \(s\) 最大的格子在 \(\mu=10\)、高 \(\sigma\)；公共留出格 75。训练未开始
+- **`docs/W2_FLOOR_LITERATURE_AND_METHODS.md` 及配套脚本、实测**：从 `research/w2-floor-literature` 的 `52064fe` 收进 main。论文里只作度量小节：两样本下限约按 \(n^{-1/3}\) 下降，设计比较看配对差值。选点公式不改
+- **`docs/IDEA_LOG.md`**：第 5 轮。按写死的绝对 \(W_2\) 变化率开训。底噪不单独成篇
+- **`scripts/sensitivity_experiment.py`**：`queue` 按四种设计、种子 88/89/90 依次训练 MeanFlow，已有权重则跳过
 
 ### 移除
 

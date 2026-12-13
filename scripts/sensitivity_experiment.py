@@ -362,6 +362,34 @@ def cmd_score(args) -> int:
     return 0
 
 
+def cmd_queue(args) -> int:
+    """Train MeanFlow for every design and seed, skipping finished checkpoints."""
+    _load_designs()
+    failures = []
+    for design in ("sensitivity", "lhs", "random", "j"):
+        for seed in SEEDS:
+            ckpt = OUT / "runs" / design / f"seed{seed}" / "mf_two_param.pt"
+            if ckpt.is_file() and not args.force:
+                log(f"skip {design} seed {seed}: {ckpt.name} exists")
+                continue
+            log(f"queue: {design} seed {seed}")
+            try:
+                cmd_train(argparse.Namespace(
+                    design=design, seed=seed,
+                    updates_per_cell=args.updates_per_cell,
+                    batch_size=args.batch_size, device=args.device,
+                ))
+            except Exception as exc:
+                failures.append(f"{design} seed {seed}: {exc}")
+                log(f"FAILED {design} seed {seed}: {exc}")
+    if failures:
+        (OUT / "queue_errors.txt").write_text("\n".join(failures) + "\n", encoding="utf-8")
+        log(f"{len(failures)} runs failed")
+        return 1
+    log("queue finished")
+    return 0
+
+
 def cmd_verdict(_args) -> int:
     arms = {}
     for design in ("sensitivity", "lhs", "random", "j"):
@@ -415,6 +443,12 @@ def main(argv=None) -> int:
     score.add_argument("--workers", type=int, default=4)
     score.set_defaults(func=cmd_score)
     sub.add_parser("verdict").set_defaults(func=cmd_verdict)
+    queue = sub.add_parser("queue")
+    queue.add_argument("--updates-per-cell", type=int, default=MF_UPDATES_PER_CELL)
+    queue.add_argument("--batch-size", type=int, default=4096)
+    queue.add_argument("--device", default="cuda")
+    queue.add_argument("--force", action="store_true")
+    queue.set_defaults(func=cmd_queue)
     args = ap.parse_args(argv)
     return args.func(args)
 
