@@ -1,6 +1,6 @@
 {
  "schema": "fullscale_clouds_v1",
- "status": "complete",
+ "status": "partial",
  "config": {
   "schema": "fullscale_v1",
   "n_train": 100000,
@@ -49,8 +49,8 @@
   {
    "key": "s00_m00",
    "file": "clouds/s00_m00.npz",
-   "sha256": "6090dc46d27986c3baa3919567fa6af69cff893628060b1e3771cdda6fdaaa39",
-   "bytes": 3341533,
+   "sha256": "e6721a9b9db6b815077ee726eef8405a3cad249c5be91d7e2329d9d6d5609b65",
+   "bytes": 3341534,
    "i": 0,
    "j": 0,
    "sigma": 10.0,
@@ -68,7 +68,7 @@
    "initial_seed": 88,
    "initial_sha256": "3b6be232f4a56c76afe17015ac3e4f52c27318e277d71ea73b2a3942c61f06dd",
    "noise_seed": 88,
-   "seconds": 80.7773,
+   "seconds": 85.2857,
    "grid": {
     "i": 0,
     "j": 0,
@@ -6647,5 +6647,6 @@
    "delta_tilde": 0.1
   }
  ],
- "elapsed_seconds": 11467.2
+ "elapsed_seconds": 85.4,
+ "cells_on_disk": 1
 }

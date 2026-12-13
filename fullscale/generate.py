@@ -199,9 +199,12 @@ def main(argv=None) -> int:
         log(f"[{position}/{len(cells)}] {cell.key} sigma={cell.sigma:g} mu={cell.mu:g} "
             f"{seconds:.1f}s  ({done_count} done, eta {eta / 60:.0f} min)")
 
+    on_disk = sum(1 for cell in full_grid()
+                  if (DATA / "clouds" / f"{cell.key}.npz").is_file())
     manifest_path.write_text(json.dumps({
         "schema": "fullscale_clouds_v1",
-        "status": "complete" if len(previous) >= len(full_grid()) else "partial",
+        "status": "complete" if on_disk >= len(full_grid()) else "partial",
+        "cells_on_disk": on_disk,
         "config": config.metadata(),
         "initial_sha256": initial_hash,
         "cells": sorted(previous.values(), key=lambda r: (r["i"], r["j"])),

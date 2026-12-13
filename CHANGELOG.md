@@ -24,6 +24,7 @@
 - **`docs/IDEA_LOG.md`**：第 1 轮论文想法。核心主张是按 \((\sigma,\mu)\mapsto\nu\) 的曲率放训练点。记下现有证据、还缺的对照实验、写作结构和期刊判断。未改实验数据
 - **`docs/IDEA_LOG.md`**：第 2 轮。合写对象定为张智文老师。主文同时报告 MeanFlow 与 MeanFlow+修正器，两行来自同一次实验，不把 38.4% 和 47.9% 相加。选点主分数改为一阶变化率 \(s\)，通过线为公共留出格上 \(\Delta>2\,\mathrm{SE}\)。实验未跑
 - **`fullscale/sensitivity.py`、`scripts/sensitivity_experiment.py`**：四组选点实验的程序。通过线 \(2\,\mathrm{SE}\) 用标准差 0.01 的例子自测，0.005 判停、0.020 判通过。参考云仍缺，训练未开始
+- **`fullscale/generate.py`**：清单里的「完成」改为按磁盘上真实存在的云计数。旧清单仍记着 200 条记录时，只重做一格也会被写成完成
 
 ### 移除
 
