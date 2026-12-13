@@ -318,23 +318,33 @@ def cmd_correct(args) -> int:
     return 0
 
 
-def _predict(design: str, seed: int, kind: str, cell: Cell) -> np.ndarray:
+def _models(design: str, seed: int, kind: str):
     import torch
-    from fullscale.model import sample_two_param
-    from fullscale.train import load_cell, load_two
-    from dp_two_param import TwoParamCorrector, apply_corrector
+    from fullscale.train import load_two
+    from dp_two_param import TwoParamCorrector
 
     run = OUT / "runs" / design / f"seed{seed}"
     model, _meta = load_two(run / "mf_two_param.pt", "cuda")
+    corrector = None
+    if kind == "dp":
+        blob = torch.load(run / "corrector.pt", map_location="cpu", weights_only=True)
+        corrector = TwoParamCorrector().to("cuda")
+        corrector.load_state_dict(blob["model"])
+        corrector.eval()
+    return model, corrector
+
+
+def _predict_with(model, corrector, kind: str, cell: Cell) -> np.ndarray:
+    import torch
+    from fullscale.model import sample_two_param
+    from fullscale.train import load_cell
+    from dp_two_param import apply_corrector
+
     source = torch.from_numpy(load_cell(cell)["clouds"]["source"])
     with torch.no_grad():
         mf = sample_two_param(model, source, cell.sigma, cell.mu)
     if kind == "mf":
         return mf.cpu().numpy().astype(np.float32)
-    blob = torch.load(run / "corrector.pt", map_location="cpu", weights_only=True)
-    corrector = TwoParamCorrector().to("cuda")
-    corrector.load_state_dict(blob["model"])
-    corrector.eval()
     return apply_corrector(corrector, mf, cell.sigma, cell.mu)
 
 
@@ -343,14 +353,21 @@ def cmd_score(args) -> int:
     from fullscale.train import load_cell
 
     payload = _load_designs()
-    held = [Cell(int(p["i"]), int(p["j"])) for p in payload["common_held_out"]]
+    if getattr(args, "heldout_json", None):
+        held_rows = json.loads(Path(args.heldout_json).read_text(encoding="utf-8"))
+        held = [Cell(int(p["i"]), int(p["j"])) for p in held_rows]
+    else:
+        held = [Cell(int(p["i"]), int(p["j"])) for p in payload["common_held_out"]]
+    model, corrector = _models(args.design, args.seed, args.kind)
     pairs = {}
     for cell in held:
         reference = load_cell(cell)["clouds"]["reference"]
-        prediction = _predict(args.design, args.seed, args.kind, cell)
+        prediction = _predict_with(model, corrector, args.kind, cell)
         pairs[cell.key] = (reference, prediction)
     rows = score_many(pairs, bins=G.BINS, workers=args.workers, log=log)
-    out = OUT / "runs" / args.design / f"seed{args.seed}" / f"heldout_{args.kind}.json"
+    tag = "posthoc" if getattr(args, "heldout_json", None) else args.kind
+    name = f"heldout_{args.kind}_{tag}.json" if tag == "posthoc" else f"heldout_{args.kind}.json"
+    out = OUT / "runs" / args.design / f"seed{args.seed}" / name
     summary = {
         "design": args.design, "seed": args.seed, "kind": args.kind,
         "n_held_out": len(rows),
@@ -359,6 +376,138 @@ def cmd_score(args) -> int:
     }
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     log(f"{args.design} seed {args.seed} {args.kind}: mean W2 {summary['mean_w2']:.5f} -> {out}")
+    return 0
+
+
+def _mu_table(kind: str) -> dict:
+    """Mean held-out W2 by mu, averaged over seeds, for the registered comparison."""
+    payload = _load_designs()
+    mu_of = {p["key"]: p["mu"] for p in payload["common_held_out"]}
+    table = {}
+    for design in ("sensitivity", "lhs", "random", "j"):
+        by_mu: dict[float, list[float]] = {}
+        for seed in SEEDS:
+            path = OUT / "runs" / design / f"seed{seed}" / f"heldout_{kind}.json"
+            if not path.is_file():
+                continue
+            for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
+                mu = mu_of.get(row["key"])
+                if mu is None:
+                    continue
+                by_mu.setdefault(mu, []).append(row["w2"])
+        table[design] = {f"{mu:.4g}": float(np.mean(values)) for mu, values in sorted(by_mu.items())}
+    return table
+
+
+def cmd_finish(args) -> int:
+    """Score MeanFlow, train correctors, score them, then apply the 2 SE rule."""
+    designs = ("sensitivity", "lhs", "random", "j")
+    for design in designs:
+        for seed in SEEDS:
+            held = OUT / "runs" / design / f"seed{seed}" / "heldout_mf.json"
+            ckpt = OUT / "runs" / design / f"seed{seed}" / "mf_two_param.pt"
+            if not ckpt.is_file():
+                log(f"missing checkpoint {design} seed {seed}")
+                continue
+            if not held.is_file():
+                cmd_score(argparse.Namespace(
+                    design=design, seed=seed, kind="mf", workers=args.workers, heldout_json=None,
+                ))
+    for design in designs:
+        for seed in SEEDS:
+            run = OUT / "runs" / design / f"seed{seed}"
+            if not (run / "mf_two_param.pt").is_file():
+                continue
+            if not (run / "corrector.pt").is_file():
+                try:
+                    cmd_correct(argparse.Namespace(
+                        design=design, seed=seed, updates_per_cell=DP_UPDATES_PER_CELL,
+                        batch=2000, device=args.device,
+                    ))
+                except Exception as exc:
+                    log(f"corrector failed {design} seed {seed}: {exc}")
+                    continue
+            if not (run / "heldout_dp.json").is_file():
+                cmd_score(argparse.Namespace(
+                    design=design, seed=seed, kind="dp", workers=args.workers, heldout_json=None,
+                ))
+    cmd_verdict(argparse.Namespace())
+    breakdown = {"mf": _mu_table("mf"), "dp": _mu_table("dp")}
+    path = OUT / "by_mu.json"
+    path.write_text(json.dumps(breakdown, indent=2), encoding="utf-8")
+    log(f"wrote {path}")
+    return 0
+
+
+def cmd_posthoc(args) -> int:
+    """Scale-free neighbour rate, trained after the registered comparison.
+
+    Each cloud is divided by its own root-mean-square radius before the
+    histogram W2, so a large cloud is not automatically a high score. This
+    does not replace the frozen sensitivity design.
+    """
+    from fullscale.grid import Config
+    from fullscale.train import load_cell, train_two_param
+
+    def load_scaled(i: int, j: int) -> np.ndarray:
+        points = load_cell(Cell(i, j))["clouds"]["reference"].astype(np.float64)
+        centre = points.mean(axis=0, keepdims=True)
+        rms = float(np.sqrt(((points - centre) ** 2).mean()))
+        return points / max(rms, 1e-8)
+
+    log("scoring scale-free neighbour rates")
+    scores, curvature = reference_rates(load_scaled)
+    chosen = select_by_sensitivity(scores)
+    if len(chosen) != N_TRAIN or min_spacing(chosen) < MIN_SPACING - 1e-12:
+        raise SystemExit(f"posthoc design failed: n={len(chosen)} spacing={min_spacing(chosen)}")
+    payload = _load_designs()
+    lhs = [(int(p["i"]), int(p["j"])) for p in payload["designs"]["lhs"]["points"]]
+    held = common_held_out({"shape": chosen, "lhs": lhs})
+    record = {
+        "note": "posthoc scale-free rate; not the registered comparison",
+        "points": _dump_points(chosen),
+        "held_out": _dump_points(held),
+        "n_held_out": len(held),
+        "min_spacing": min_spacing(chosen),
+        "mu_counts": {},
+    }
+    for _i, j in chosen:
+        mu = float(G.MU_GRID[j])
+        record["mu_counts"][f"{mu:.4g}"] = record["mu_counts"].get(f"{mu:.4g}", 0) + 1
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "posthoc_shape.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+    held_path = OUT / "posthoc_heldout.json"
+    held_path.write_text(json.dumps(record["held_out"]), encoding="utf-8")
+    log(f"posthoc held-out {len(held)}  mu counts {record['mu_counts']}")
+    cells = [_cell(p) for p in chosen]
+    config = Config(device=args.device)
+    steps = MF_UPDATES_PER_CELL * len(cells)
+    for seed in SEEDS:
+        out = OUT / "runs" / "shape" / f"seed{seed}"
+        if not (out / "mf_two_param.pt").is_file():
+            train_two_param(cells, config, out, steps=steps, batch_size=4096,
+                            seed=seed, cuda_graph=True)
+        if not (out / "heldout_mf_posthoc.json").is_file():
+            cmd_score(argparse.Namespace(
+                design="shape", seed=seed, kind="mf", workers=args.workers,
+                heldout_json=str(held_path),
+            ))
+        lhs_out = OUT / "runs" / "lhs" / f"seed{seed}" / "heldout_mf_posthoc.json"
+        if not lhs_out.is_file():
+            cmd_score(argparse.Namespace(
+                design="lhs", seed=seed, kind="mf", workers=args.workers,
+                heldout_json=str(held_path),
+            ))
+    shape_vals, lhs_vals = [], []
+    for seed in SEEDS:
+        shape_vals.append(json.loads((OUT / "runs" / "shape" / f"seed{seed}" / "heldout_mf_posthoc.json").read_text())["mean_w2"])
+        lhs_vals.append(json.loads((OUT / "runs" / "lhs" / f"seed{seed}" / "heldout_mf_posthoc.json").read_text())["mean_w2"])
+    decision = two_se_decision(shape_vals, lhs_vals)
+    decision["label"] = "posthoc_scale_free_vs_lhs"
+    decision["shape_means"] = shape_vals
+    decision["lhs_means"] = lhs_vals
+    (OUT / "posthoc_verdict.json").write_text(json.dumps(decision, indent=2), encoding="utf-8")
+    log(f"posthoc delta={decision['delta']:.5f}  2 SE={decision['threshold']:.5f}  passed={decision['passed']}")
     return 0
 
 
@@ -443,7 +592,16 @@ def main(argv=None) -> int:
     score.add_argument("--seed", type=int, default=88)
     score.add_argument("--kind", required=True, choices=("mf", "dp"))
     score.add_argument("--workers", type=int, default=4)
+    score.add_argument("--heldout-json", default=None)
     score.set_defaults(func=cmd_score)
+    finish = sub.add_parser("finish")
+    finish.add_argument("--workers", type=int, default=4)
+    finish.add_argument("--device", default="cuda")
+    finish.set_defaults(func=cmd_finish)
+    post = sub.add_parser("posthoc")
+    post.add_argument("--workers", type=int, default=4)
+    post.add_argument("--device", default="cuda")
+    post.set_defaults(func=cmd_posthoc)
     sub.add_parser("verdict").set_defaults(func=cmd_verdict)
     queue = sub.add_parser("queue")
     queue.add_argument("--updates-per-cell", type=int, default=MF_UPDATES_PER_CELL)

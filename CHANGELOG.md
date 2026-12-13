@@ -31,6 +31,7 @@
 - **`scripts/sensitivity_experiment.py`**：`queue` 按四种设计、种子 88/89/90 依次训练 MeanFlow，已有权重则跳过
 - **`fullscale/train.py`**：4090 上用 CUDA graph 重放同一种 Adam 更新。批量仍是 4096，随机索引和 \((r,t)\) 在每次重放前写进 GPU。不靠加大批量去填显卡
 - **`docs/CLOUD.md`**：云端训练的连接方式和目录。密码不入库
+- **`scripts/sensitivity_experiment.py`、`scripts/cloud_after_queue.sh`**：MeanFlow 队列结束后自动评测、训练修正器、按 \(\mu\) 汇总，并另跑一套按云尺度归一化的事后选点。注册对比的 \(s\) 不改
 
 ### 移除
 
