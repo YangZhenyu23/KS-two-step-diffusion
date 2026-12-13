@@ -32,7 +32,7 @@
 - **`fullscale/train.py`**：4090 上用 CUDA graph 重放同一种 Adam 更新。批量仍是 4096，随机索引和 \((r,t)\) 在每次重放前写进 GPU。不靠加大批量去填显卡
 - **`docs/CLOUD.md`**：云端训练的连接方式和目录。密码不入库
 - **`scripts/sensitivity_experiment.py`、`scripts/cloud_after_queue.sh`**：MeanFlow 队列结束后自动评测、训练修正器、按 \(\mu\) 汇总，并另跑一套按云尺度归一化的事后选点。注册对比的 \(s\) 不改
-- **`scripts/cloud_until_noon.py`**：同一条云端流水线排到 2026-12-15 12:00。修正器、尺度归一化选点、曲率选点、额外种子都要先确认能在中午前跑完才启动
+- **`scripts/cloud_until_noon.py`**：截止改到 2026-12-14 12:00。去掉种子 91 以后的重复训练，也不再自动开尺度归一化和曲率两套选点。只收尾四种设计、种子 88/89/90
 
 ### 移除
 

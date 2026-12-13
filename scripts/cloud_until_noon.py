@@ -1,9 +1,7 @@
-"""Keep the rented 4090 working until 2026-12-15 12:00 Asia/Shanghai.
+"""Finish the registered comparison before 2026-12-14 12:00 Asia/Shanghai.
 
-The registered comparison is unchanged: four designs, seeds 88/89/90,
-histogram W2, pass if the sensitivity design beats the Latin hypercube
-by more than 2 SE. Everything after that is extra, and each extra job
-starts only when it can finish before noon.
+Four designs, seeds 88/89/90, histogram W2. No extra seeds and no second
+design family. A corrector starts only when that one run can finish before noon.
 """
 from __future__ import annotations
 
@@ -17,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "fullscale" / "sensitivity_experiment"
-DEADLINE = datetime(2026, 12, 15, 12, 0, tzinfo=ZoneInfo("Asia/Shanghai"))
+DEADLINE = datetime(2026, 12, 14, 12, 0, tzinfo=ZoneInfo("Asia/Shanghai"))
 PY = sys.executable
 
 
@@ -52,7 +50,7 @@ def run(args: list[str]) -> int:
 
 def write_report() -> None:
     lines = ["# 云端进度", "",
-             f"截止 2026-12-15 12:00，写于 {datetime.now().astimezone(DEADLINE.tzinfo).isoformat(timespec='minutes')}",
+             f"截止 {DEADLINE.isoformat(timespec='minutes')}，写于 {datetime.now().astimezone(DEADLINE.tzinfo).isoformat(timespec='minutes')}",
              ""]
     verdict = OUT / "verdict.json"
     if verdict.is_file():
@@ -153,22 +151,6 @@ def train_curvature() -> None:
         log(f"curvature delta={decision['delta']:.5f} passed={decision['passed']}")
 
 
-def extra_seeds() -> None:
-    """More seeds on the two registered arms, while noon is still far enough."""
-    seed = 91
-    while seed <= 110 and fits(12 * 60):
-        for design in ("sensitivity", "lhs"):
-            if not fits(12 * 60):
-                return
-            dest = OUT / "runs" / design / f"seed{seed}" / "mf_two_param.pt"
-            if dest.is_file():
-                continue
-            run(["train", "--design", design, "--seed", str(seed),
-                 "--cuda-graph", "--device", "cuda"])
-            run(["score", "--design", design, "--seed", str(seed), "--kind", "mf"])
-        seed += 1
-
-
 def correct_registered(guess: float) -> float:
     order = [(d, s) for d in ("sensitivity", "lhs", "random", "j") for s in (88, 89, 90)]
     for design, seed in order:
@@ -200,23 +182,10 @@ def main() -> int:
             path = OUT / "runs" / design / f"seed{seed}" / "heldout_mf.json"
             if (OUT / "runs" / design / f"seed{seed}" / "mf_two_param.pt").is_file() and not path.is_file():
                 run(["score", "--design", design, "--seed", str(seed), "--kind", "mf"])
-    guess = correct_registered(4.5 * 3600)
+    correct_registered(2.5 * 3600)
     run(["verdict"])
     write_report()
-    if fits(50 * 60):
-        run(["posthoc", "--device", "cuda"])
-        write_report()
-    if fits(50 * 60):
-        try:
-            train_curvature()
-        except Exception as exc:
-            log(f"curvature phase failed: {exc}")
-        write_report()
-    extra_seeds()
-    correct_registered(guess)
-    run(["verdict"])
-    write_report()
-    log("schedule reached the last job that still fits before noon")
+    log("registered comparison stopped; no extra seeds")
     return 0
 
 
