@@ -106,6 +106,31 @@ class OneParamMeanflow(nn.Module):
         }
 
 
+def sample_times_cuda(batch: int, device, mean: float = -0.4, std: float = 1.0,
+                      out_r=None, out_t=None):
+    """Same distribution as ``sample_times``, drawn on the GPU.
+
+    The numpy sampler copies two tensors to the device on every update. On a
+    small network that copy is most of the step. Drawing here keeps the update
+    rule: sigmoid of two normals, the larger is ``t``, and half the batch lies
+    on the diagonal ``r = t``.
+    """
+    samples = torch.randn(batch, 2, device=device) * std + mean
+    samples = torch.sigmoid(samples)
+    t = torch.maximum(samples[:, 0], samples[:, 1])
+    r = torch.minimum(samples[:, 0], samples[:, 1])
+    selected = torch.randperm(batch, device=device)[: batch // 2]
+    r = r.clone()
+    r[selected] = t[selected]
+    r = r[:, None]
+    t = t[:, None]
+    if out_r is None:
+        return r, t
+    out_r.copy_(r)
+    out_t.copy_(t)
+    return out_r, out_t
+
+
 def sample_times(batch: int, mean: float = -0.4, std: float = 1.0):
     """Upstream time-pair sampler, reproduced exactly.
 

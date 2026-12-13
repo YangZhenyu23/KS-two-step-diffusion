@@ -278,7 +278,7 @@ def cmd_train(args) -> int:
     steps = args.updates_per_cell * len(cells)
     log(f"{args.design} seed {args.seed}: {len(cells)} cells, {args.updates_per_cell} updates/cell")
     result = train_two_param(cells, config, out, steps=steps, batch_size=args.batch_size,
-                             seed=args.seed)
+                             seed=args.seed, cuda_graph=args.cuda_graph)
     (out / "run.json").write_text(json.dumps({
         "design": args.design, "seed": args.seed,
         "updates_per_cell": args.updates_per_cell, **result,
@@ -378,6 +378,7 @@ def cmd_queue(args) -> int:
                     design=design, seed=seed,
                     updates_per_cell=args.updates_per_cell,
                     batch_size=args.batch_size, device=args.device,
+                    cuda_graph=args.cuda_graph,
                 ))
             except Exception as exc:
                 failures.append(f"{design} seed {seed}: {exc}")
@@ -428,6 +429,7 @@ def main(argv=None) -> int:
     train.add_argument("--updates-per-cell", type=int, default=MF_UPDATES_PER_CELL)
     train.add_argument("--batch-size", type=int, default=4096)
     train.add_argument("--device", default="cuda")
+    train.add_argument("--cuda-graph", action="store_true")
     train.set_defaults(func=cmd_train)
     correct = sub.add_parser("correct")
     correct.add_argument("--design", required=True, choices=("sensitivity", "lhs", "random", "j"))
@@ -447,6 +449,7 @@ def main(argv=None) -> int:
     queue.add_argument("--updates-per-cell", type=int, default=MF_UPDATES_PER_CELL)
     queue.add_argument("--batch-size", type=int, default=4096)
     queue.add_argument("--device", default="cuda")
+    queue.add_argument("--cuda-graph", action="store_true")
     queue.add_argument("--force", action="store_true")
     queue.set_defaults(func=cmd_queue)
     args = ap.parse_args(argv)

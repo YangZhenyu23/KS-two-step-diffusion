@@ -40,7 +40,9 @@ import torch
 from torch.func import jvp
 
 from .grid import DATA, MU_GRID, SIGMA_GRID, Cell, Config, ensure
-from .model import OneParamMeanflow, TwoParamMeanflow, meanflow_loss, sample_times
+from .model import (
+    OneParamMeanflow, TwoParamMeanflow, meanflow_loss, sample_times, sample_times_cuda,
+)
 
 
 def log(text: str) -> None:
@@ -84,6 +86,70 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _train_graphed(model, optimizer, initial, targets, log_sigma, log_mu, *,
+                   n_particles, steps, batch_size, log):
+    """Replay one Adam update from a CUDA graph.
+
+    The random indices and the (r, t) pair are written into fixed GPU tensors
+    before each replay, so every update is a new sample. The graph itself only
+    contains the gather, the jvp, the loss, and the optimizer step. A few eager
+    steps run first on a side stream so capture does not allocate.
+    """
+    device = initial.device
+    n_cells = targets.shape[0]
+    env = torch.empty(batch_size, dtype=torch.long, device=device)
+    idx = torch.empty(batch_size, dtype=torch.long, device=device)
+    r = torch.empty(batch_size, 1, device=device)
+    t = torch.empty(batch_size, 1, device=device)
+
+    def draw():
+        env.copy_(torch.randint(n_cells, (batch_size,), device=device))
+        idx.copy_(torch.randint(n_particles, (batch_size,), device=device))
+        sample_times_cuda(batch_size, device, out_r=r, out_t=t)
+
+    def body():
+        optimizer.zero_grad(set_to_none=False)
+        x_target = targets[env, idx]
+        x_source = initial[idx]
+        velocity = x_source - x_target
+        z = (1.0 - t) * x_target + t * x_source
+        u, derivative = jvp(
+            lambda zz, rr, tt: model(zz, rr, tt, log_sigma[env, None], log_mu[env, None]),
+            (z, r, t),
+            (velocity, torch.zeros_like(r), torch.ones_like(t)),
+        )
+        desired = (velocity - (t - r) * derivative).detach()
+        loss, _ = meanflow_loss(u - desired)
+        loss.backward()
+        optimizer.step()
+        return loss
+
+    side = torch.cuda.Stream()
+    side.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(side):
+        for _ in range(3):
+            draw()
+            body()
+    torch.cuda.current_stream().wait_stream(side)
+    graph = torch.cuda.CUDAGraph()
+    draw()
+    with torch.cuda.graph(graph):
+        loss = body()
+    rows = []
+    started = time.perf_counter()
+    for step in range(1, steps + 1):
+        draw()
+        graph.replay()
+        if step == 1 or step % 200 == 0 or step == steps:
+            value = float(loss.item())
+            if not math.isfinite(value):
+                raise FloatingPointError(f"non-finite loss at step {step}")
+            rows.append({"step": step, "loss": value})
+            log(f"  step {step}/{steps} loss={value:.6g}")
+    torch.cuda.synchronize()
+    return time.perf_counter() - started, rows
+
+
 def train_two_param(
     cells: list[Cell],
     config: Config,
@@ -96,6 +162,7 @@ def train_two_param(
     checkpoint_every: int = 0,
     conditioning: str = "log10",
     width: int = 64,
+    cuda_graph: bool = False,
 ) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -116,9 +183,35 @@ def train_two_param(
         torch.tensor([c.sigma for c in cells], device=device),
         torch.tensor([c.mu for c in cells], device=device),
         dtype=torch.float32, device=device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+    use_graph = bool(cuda_graph) and device.type == "cuda"
+    optimizer = torch.optim.Adam(
+        model.parameters(),
+        lr=torch.tensor(float(lr), device=device) if use_graph else lr,
+        capturable=use_graph,
+    )
     rows = []
     started = time.perf_counter()
+    if use_graph:
+        seconds, rows = _train_graphed(
+            model, optimizer, initial, targets, log_sigma, log_mu,
+            n_particles=config.n_train, steps=steps, batch_size=batch_size, log=log,
+        )
+        path = out_dir / "mf_two_param.pt"
+        model.eval()
+        for parameter in model.parameters():
+            parameter.requires_grad_(False)
+        _save(path, model, cells, config, steps, seed)
+        (out_dir / "training_log.json").write_text(json.dumps({
+            "kind": "two_param", "steps": steps, "batch_size": batch_size, "lr": lr,
+            "seconds": seconds, "rows": rows, "cells": [c.key for c in cells],
+            "n_cells": len(cells), "seed": seed, "cuda_graph": True,
+            "ms_per_step": 1000.0 * seconds / max(steps, 1),
+        }, indent=2), encoding="utf-8")
+        log(f"  graphed done in {seconds:.1f}s ({1000.0 * seconds / max(steps, 1):.3f} ms/step) "
+            f"-> {path.name} sha256={_sha256(path)[:16]}")
+        return {"checkpoint": str(path), "sha256": _sha256(path), "steps": steps,
+                "seconds": seconds, "final_loss": rows[-1]["loss"], "n_cells": len(cells),
+                "cuda_graph": True}
     for step in range(1, steps + 1):
         env = torch.randint(len(cells), (1,), device=device).expand(batch_size)
         idx = torch.randint(config.n_train, (batch_size,), device=device)

@@ -29,6 +29,8 @@
 - **`docs/W2_FLOOR_LITERATURE_AND_METHODS.md` 及配套脚本、实测**：从 `research/w2-floor-literature` 的 `52064fe` 收进 main。论文里只作度量小节：两样本下限约按 \(n^{-1/3}\) 下降，设计比较看配对差值。选点公式不改
 - **`docs/IDEA_LOG.md`**：第 5 轮。按写死的绝对 \(W_2\) 变化率开训。底噪不单独成篇
 - **`scripts/sensitivity_experiment.py`**：`queue` 按四种设计、种子 88/89/90 依次训练 MeanFlow，已有权重则跳过
+- **`fullscale/train.py`**：4090 上用 CUDA graph 重放同一种 Adam 更新。批量仍是 4096，随机索引和 \((r,t)\) 在每次重放前写进 GPU。不靠加大批量去填显卡
+- **`docs/CLOUD.md`**：云端训练的连接方式和目录。密码不入库
 
 ### 移除
 
