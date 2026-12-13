@@ -365,8 +365,10 @@ def cmd_score(args) -> int:
         prediction = _predict_with(model, corrector, args.kind, cell)
         pairs[cell.key] = (reference, prediction)
     rows = score_many(pairs, bins=G.BINS, workers=args.workers, log=log)
-    tag = "posthoc" if getattr(args, "heldout_json", None) else args.kind
-    name = f"heldout_{args.kind}_{tag}.json" if tag == "posthoc" else f"heldout_{args.kind}.json"
+    if getattr(args, "heldout_json", None):
+        name = f"heldout_{args.kind}_{Path(args.heldout_json).stem}.json"
+    else:
+        name = f"heldout_{args.kind}.json"
     out = OUT / "runs" / args.design / f"seed{args.seed}" / name
     summary = {
         "design": args.design, "seed": args.seed, "kind": args.kind,
@@ -487,12 +489,13 @@ def cmd_posthoc(args) -> int:
         if not (out / "mf_two_param.pt").is_file():
             train_two_param(cells, config, out, steps=steps, batch_size=4096,
                             seed=seed, cuda_graph=True)
-        if not (out / "heldout_mf_posthoc.json").is_file():
+        shape_score = out / "heldout_mf_posthoc_heldout.json"
+        if not shape_score.is_file():
             cmd_score(argparse.Namespace(
                 design="shape", seed=seed, kind="mf", workers=args.workers,
                 heldout_json=str(held_path),
             ))
-        lhs_out = OUT / "runs" / "lhs" / f"seed{seed}" / "heldout_mf_posthoc.json"
+        lhs_out = OUT / "runs" / "lhs" / f"seed{seed}" / "heldout_mf_posthoc_heldout.json"
         if not lhs_out.is_file():
             cmd_score(argparse.Namespace(
                 design="lhs", seed=seed, kind="mf", workers=args.workers,
@@ -500,8 +503,8 @@ def cmd_posthoc(args) -> int:
             ))
     shape_vals, lhs_vals = [], []
     for seed in SEEDS:
-        shape_vals.append(json.loads((OUT / "runs" / "shape" / f"seed{seed}" / "heldout_mf_posthoc.json").read_text())["mean_w2"])
-        lhs_vals.append(json.loads((OUT / "runs" / "lhs" / f"seed{seed}" / "heldout_mf_posthoc.json").read_text())["mean_w2"])
+        shape_vals.append(json.loads((OUT / "runs" / "shape" / f"seed{seed}" / "heldout_mf_posthoc_heldout.json").read_text())["mean_w2"])
+        lhs_vals.append(json.loads((OUT / "runs" / "lhs" / f"seed{seed}" / "heldout_mf_posthoc_heldout.json").read_text())["mean_w2"])
     decision = two_se_decision(shape_vals, lhs_vals)
     decision["label"] = "posthoc_scale_free_vs_lhs"
     decision["shape_means"] = shape_vals
