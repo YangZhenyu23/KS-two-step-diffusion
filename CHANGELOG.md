@@ -15,6 +15,18 @@
 
 ## [Unreleased]
 
+### 文档
+
+- **`README.md`**：改成 GitHub 项目主页用的介绍。保留复现三步结论，以及充分训练后双参数相对单参数 **+38.4%**（0.1228 对 0.1992，121/143 格）这条主结果。详细协议仍在 `docs/`
+
+### 移除
+
+- 根目录 `liu_backup.tex`、`liu_keller_segel.tex`、`liu_related_works.tex`：与 `final/beamer/` 里的同名文件逐字节相同。全组 Beamer 实际读入的是后者
+- 根目录 `technical note md.zip`：压缩包里的图已在 `results/`，笔记是更早的一份快照
+- `docs/technical note.pdf`：文件名含空格，仓库内无引用。现行技术笔记 PDF 是 `docs/TECHNICAL_NOTE.pdf`
+- 仅本机、本来就不入库：删掉与 `upstream/MF-DeepParticle/` 重复的根目录 `MF-DeepParticle/`，以及与 `docs/` 重复的 `future work/` 和 `MF-DeepParticle-分析报告.md`
+- **本机粒子云被误删。** 清理缓存时一条递归删除扫过了整个工作区。Git 跟踪的代码、文档、指标和图已从版本库恢复。本来就不入库、因此无法从 Git 找回的有：`repro_ks3d/` 里约 371 MB 的 `npz`，`results/` 里约 754 MB 的 `npz` 和少量 `npy`，以及 `original papers/` 里的 PDF。重做单参数云见 `docs/REPRODUCTION.md`，双参数云用 `python -m fullscale.cli data`
+
 ### 变更
 
 - **`final/杨振宇/final 演讲稿修订.docx`**：在初稿原文上润色英文，不改说法；初版文件未动
