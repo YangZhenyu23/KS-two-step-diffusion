@@ -33,6 +33,7 @@
 - **`docs/CLOUD.md`**：云端训练的连接方式和目录。密码不入库
 - **`scripts/sensitivity_experiment.py`、`scripts/cloud_after_queue.sh`**：MeanFlow 队列结束后自动评测、训练修正器、按 \(\mu\) 汇总，并另跑一套按云尺度归一化的事后选点。注册对比的 \(s\) 不改
 - **`scripts/cloud_until_noon.py`**：截止改到 2026-12-14 12:00。去掉种子 91 以后的重复训练，也不再自动开尺度归一化和曲率两套选点。只收尾四种设计、种子 88/89/90
+- **`scripts/sensitivity_experiment.py`**：`normalize` 在同一套拉丁超立方上比较 `log10`、`log10_norm`、`unit01`，每格 32,000 次，种子仍是 88/89/90。加种子不在这一步
 
 ### 移除
 

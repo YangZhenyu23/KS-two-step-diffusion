@@ -514,6 +514,62 @@ def cmd_posthoc(args) -> int:
     return 0
 
 
+def cmd_normalize(args) -> int:
+    """Equalize the two log-parameters, then compare with the trained log10 models.
+
+    Same 40 Latin-hypercube cells, same 32,000 updates per cell, seeds 88/89/90.
+    The held-out set is every cell the Latin hypercube did not train on.
+    Extra seeds are not part of this run.
+    """
+    from fullscale.grid import Config
+    from fullscale.train import train_two_param
+
+    payload = _load_designs()
+    lhs = [(int(p["i"]), int(p["j"])) for p in payload["designs"]["lhs"]["points"]]
+    trained = set(lhs)
+    held = [(i, j) for i in range(N_SIGMA) for j in range(N_MU) if (i, j) not in trained]
+    OUT.mkdir(parents=True, exist_ok=True)
+    held_path = OUT / "lhs_only_heldout.json"
+    held_path.write_text(json.dumps(_dump_points(held)), encoding="utf-8")
+    log(f"normalization held-out {len(held)} cells")
+    cells = [_cell(p) for p in lhs]
+    config = Config(device=args.device)
+    steps = MF_UPDATES_PER_CELL * len(cells)
+    score_name = "heldout_mf_lhs_only_heldout.json"
+    for mode in ("log10_norm", "unit01"):
+        for seed in SEEDS:
+            out = OUT / "runs" / mode / f"seed{seed}"
+            if not (out / "mf_two_param.pt").is_file():
+                train_two_param(cells, config, out, steps=steps, batch_size=4096,
+                                seed=seed, conditioning=mode, cuda_graph=True)
+            if not (out / score_name).is_file():
+                cmd_score(argparse.Namespace(
+                    design=mode, seed=seed, kind="mf", workers=args.workers,
+                    heldout_json=str(held_path),
+                ))
+    for seed in SEEDS:
+        lhs_score = OUT / "runs" / "lhs" / f"seed{seed}" / score_name
+        if not lhs_score.is_file():
+            cmd_score(argparse.Namespace(
+                design="lhs", seed=seed, kind="mf", workers=args.workers,
+                heldout_json=str(held_path),
+            ))
+    base = [json.loads((OUT / "runs" / "lhs" / f"seed{s}" / score_name).read_text())["mean_w2"]
+            for s in SEEDS]
+    report = {"held_out": len(held), "log10": base}
+    for mode in ("log10_norm", "unit01"):
+        vals = [json.loads((OUT / "runs" / mode / f"seed{s}" / score_name).read_text())["mean_w2"]
+                for s in SEEDS]
+        decision = two_se_decision(vals, base)
+        decision["means"] = vals
+        report[mode] = decision
+        log(f"{mode} delta={decision['delta']:.5f}  2 SE={decision['threshold']:.5f}  "
+            f"passed={decision['passed']}")
+    (OUT / "normalization_verdict.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    log(f"wrote {OUT / 'normalization_verdict.json'}")
+    return 0
+
+
 def cmd_queue(args) -> int:
     """Train MeanFlow for every design and seed, skipping finished checkpoints."""
     _load_designs()
@@ -605,6 +661,10 @@ def main(argv=None) -> int:
     post.add_argument("--workers", type=int, default=4)
     post.add_argument("--device", default="cuda")
     post.set_defaults(func=cmd_posthoc)
+    norm = sub.add_parser("normalize")
+    norm.add_argument("--workers", type=int, default=4)
+    norm.add_argument("--device", default="cuda")
+    norm.set_defaults(func=cmd_normalize)
     sub.add_parser("verdict").set_defaults(func=cmd_verdict)
     queue = sub.add_parser("queue")
     queue.add_argument("--updates-per-cell", type=int, default=MF_UPDATES_PER_CELL)
