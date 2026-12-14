@@ -117,6 +117,8 @@ def run(cells, held, workers, arms):
             folder = RUNS / arm / f"seed{seed}"
             checkpoint = folder / "mf_two_param.pt"
             score = folder / SCORE
+            print(f"KS_ARM: {arm}, seed={seed}, "
+                  f"{'verify checkpoint' if checkpoint.is_file() else 'new run'}", flush=True)
             if not checkpoint.is_file():
                 if arm in BASE or score.exists() or (folder / "training_log.json").exists():
                     raise RuntimeError(f"missing checkpoint; refusing to overwrite {folder}")
@@ -125,6 +127,7 @@ def run(cells, held, workers, arms):
                                 single_cell_batch=arm == "lhs_single_graph", max_ms_per_step=1.0)
             check_run(folder, arm, seed, cells)
             if not score.is_file() and arm not in BASE:
+                print(f"KS_SCORE: {arm}, seed={seed}, {len(held)} cells, exact CPU OT", flush=True)
                 exp.cmd_score(argparse.Namespace(design=arm, seed=seed, workers=workers,
                                                  kind="mf", heldout_json=str(HELD)))
             if score.stat().st_mtime < checkpoint.stat().st_mtime:

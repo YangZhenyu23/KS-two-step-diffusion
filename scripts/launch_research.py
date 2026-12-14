@@ -15,6 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "root@xj-member.bitahub.com"
 OPTIONS = ["-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15"]
+BRANCH = "research/paper-floor-and-design"
+REPOSITORY = "YangZhenyu23/KS-two-step-diffusion"
 FILES = [
     "fullscale", "scripts/cloud_conditioning.py", "scripts/sensitivity_experiment.py",
     "scripts/sample_efficiency.py", "scripts/dp_two_param.py", "scripts/dp_refine.py",
@@ -108,11 +110,72 @@ def launch(revision, archive):
         raise SystemExit(f"KS_NOT_VERIFIED: SSH exit {result.returncode}; inspect output above")
 
 
+def live_command(revision):
+    """Fast-forward the existing cloud checkout, with no duplicate worktree."""
+    return f"""set -eu
+export GIT_TERMINAL_PROMPT=0
+root="$HOME/ks-work/KS-two-step-diffusion"
+repo=https://github.com/{REPOSITORY}.git
+mkdir -p "$HOME/ks-work"
+exec 8>"$HOME/ks-work/.ks-sync.lock"
+flock -n 8 || {{ echo 'KS_BUSY: sync in progress'; exit 1; }}
+if [ ! -e "$root" ]; then
+    git clone --single-branch --branch {BRANCH} "$repo" "$root"
+fi
+cd "$root"
+test -d .git || {{ echo 'KS_STOP: existing non-Git directory, preserved'; exit 1; }}
+test -x /opt/conda/bin/python || {{ echo 'KS_STOP: Ubuntu Python missing'; exit 1; }}
+exec 9>results/fullscale/.research-wave.lock
+if flock -n 9; then
+    if [ "$(git rev-parse HEAD)" != {revision} ]; then
+        test "$(git branch --show-current)" = {BRANCH} || {{
+            echo 'KS_STOP: wrong branch, checkout preserved'; exit 1;
+        }}
+        git fetch --no-tags "$repo" {BRANCH}
+        test "$(git rev-parse FETCH_HEAD)" = {revision} || {{
+            echo 'KS_STOP: GitHub changed during sync'; exit 1;
+        }}
+        git merge --ff-only {revision}
+    fi
+    git diff --quiet HEAD -- fullscale scripts results/fullscale/sensitivity_experiment/designs.json results/fullscale/extrapolation || {{
+        echo 'KS_STOP: uncommitted cloud code or evaluation changes, preserved'; exit 1;
+    }}
+    echo "KS_SYNCED: $(git rev-parse HEAD)"
+    /opt/conda/bin/python -u scripts/cloud_live.py --start
+else
+    echo 'KS_BUSY: existing wave; monitor only'
+fi
+exec 9>&-
+exec 8>&-
+exec /opt/conda/bin/python -u scripts/cloud_live.py --watch
+"""
+
+
+def live(revision):
+    published = subprocess.check_output(
+        ["gh", "api", f"repos/{REPOSITORY}/commits/{BRANCH}", "--jq", ".sha"],
+        cwd=ROOT, text=True).strip()
+    if revision != published:
+        raise SystemExit("KS_STOP: local HEAD differs from GitHub; sync before launching")
+    env = os.environ.copy()
+    env.pop("SSH_ASKPASS", None)
+    env["SSH_ASKPASS_REQUIRE"] = "never"
+    print(f"GitHub {revision[:12]} | Ubuntu GPU | Ctrl+C disconnects the monitor only", flush=True)
+    result = subprocess.run(["ssh", "-T", *OPTIONS, "-o", "ServerAliveInterval=30",
+                             "-p", "42087", HOST, live_command(revision)], env=env)
+    if result.returncode:
+        raise SystemExit(f"KS_SESSION_EXIT: {result.returncode}; check the last cloud status")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--launch", action="store_true", help="send to the rented host and submit")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--launch", action="store_true", help="package and submit via SCP")
+    action.add_argument("--live", action="store_true", help="sync existing Ubuntu checkout and watch")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if args.live:
+        return live(revision)
     archive = subprocess.check_output(["git", "archive", "--format=tar", revision, "--", *FILES],
                                       cwd=ROOT)
     print(f"HEAD {revision}: {len(archive)} bytes; launch={args.launch}", flush=True)
