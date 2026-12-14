@@ -14,7 +14,7 @@ ssh -p 42087 root@xj-member.bitahub.com
 
 ## 双参数研究第一批
 
-首选 `python scripts/launch_research.py --live`。本机只比对 GitHub 分支的提交号并打开 SSH 监视终端。Ubuntu 复用 `/root/ks-work/KS-two-step-diffusion`，只有目录不存在才克隆；只允许快进到核准的同一提交。已有非 Git 目录、分支不匹配或运行代码有未提交修改时保留现场并停止。数据目录和旧权重不从 Git 重建。
+首选 `python scripts/launch_research.py --live`。本机只比对 GitHub 分支的提交号并打开 SSH 监视终端。Ubuntu 复用 `/root/ks-work/KS-two-step-diffusion`，只有目录不存在才克隆；只允许快进到核准的同一提交。已有非 Git 目录、无法快进或 LHS 训练格与提交不一致时保留现场并停止。若运行依赖本身有未提交修改，`KS_ISOLATED` 仅提取已提交的必要运行文件到临时目录，原项目、数据、权重和日志均保留在原处。
 
 同一时刻只允许一个云端队列。`KS_SYNCED` 说明版本一致，`KS_PENDING` 说明正在预检，`KS_RUNNING` 显示已记录的回放步数、损失、毫秒数和本次模型预计剩余时间。`KS_SCORE` 期间 CPU 求精确 OT，显卡可以暂时空闲。关闭监视终端不会停止后台任务；在已登录的 Ubuntu 终端执行 `cd /root/ks-work/KS-two-step-diffusion && /opt/conda/bin/python -u scripts/cloud_live.py --watch` 可从本轮日志重新浏览进度。日志位于 `results/fullscale/sensitivity_experiment/live-wave.log`。修改代码先在本地经 `sync.ps1` 提交推送，再同步到云端；有任务在跑时只监视，不切换其代码。
 

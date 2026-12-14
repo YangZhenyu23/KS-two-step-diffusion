@@ -112,6 +112,7 @@ def launch(revision, archive):
 
 def live_command(revision):
     """Fast-forward the existing cloud checkout, with no duplicate worktree."""
+    runtime = shlex.join([*FILES, "scripts/cloud_live.py"])
     return f"""set -eu
 export GIT_TERMINAL_PROMPT=0
 root="$HOME/ks-work/KS-two-step-diffusion"
@@ -137,10 +138,28 @@ if flock -n 9; then
         }}
         git merge --ff-only {revision}
     fi
-    git diff --quiet HEAD -- fullscale scripts results/fullscale/sensitivity_experiment/designs.json results/fullscale/extrapolation || {{
-        echo 'KS_STOP: uncommitted cloud code or evaluation changes, preserved'; exit 1;
-    }}
+    test "$(git rev-parse HEAD)" = {revision} || {{ echo 'KS_STOP: unexpected revision'; exit 1; }}
     echo "KS_SYNCED: $(git rev-parse HEAD)"
+    /opt/conda/bin/python -c 'import json, pathlib, subprocess
+p="results/fullscale/sensitivity_experiment/designs.json"
+def lhs(data):
+    return [(v["i"], v["j"]) for v in json.loads(data)["designs"]["lhs"]["points"]]
+if lhs(subprocess.check_output(["git", "show", "HEAD:"+p])) != lhs(pathlib.Path(p).read_bytes()):
+    raise SystemExit("KS_STOP: cloud LHS differs from GitHub")'
+    if ! git -c core.filemode=false diff --quiet HEAD -- {runtime}; then
+        echo 'KS_ISOLATED: preserving cloud edits; extracting only committed runtime files'
+        git -c core.filemode=false diff --name-only HEAD -- {runtime}
+        run=$(mktemp -d "/tmp/ks-{revision[:12]}-XXXXXXXX")
+        git archive --format=tar -o "$run/runtime.tar" HEAD -- {runtime}
+        cd "$run"
+        tar -xf runtime.tar
+        base="$root/results/fullscale"
+        mkdir -p "$base/transport_s88"
+        ln -s "$base/data" results/fullscale/data
+        ln -s "$base/sensitivity_experiment" results/fullscale/sensitivity_experiment
+        ln -s "$base/transport_s88" results/fullscale/transport_s88
+        ln -s "$base/.research-wave.lock" results/fullscale/.research-wave.lock
+    fi
     /opt/conda/bin/python -u scripts/cloud_live.py --start
 else
     echo 'KS_BUSY: existing wave; monitor only'
