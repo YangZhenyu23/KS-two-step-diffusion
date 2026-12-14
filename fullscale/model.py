@@ -34,6 +34,8 @@ import numpy as np
 import torch
 from torch import nn
 
+from .grid import FINAL_TIME, MU_GRID, R0, SIGMA_GRID
+
 
 class TwoParamMeanflow(nn.Module):
     def __init__(self, width: int = 64, hidden_layers: int = 3, dimension: int = 3,
@@ -67,6 +69,7 @@ class TwoParamMeanflow(nn.Module):
             "dimension": self.dimension,
             "conditioning": f"{self.conditioning}(sigma), {self.conditioning}(mu)",
             "condition_mode": self.condition_mode,
+            "conditioning_stats": CONDITION_STATS.get(self.conditioning),
             "input_order": ["z", "t", "r", "cond_sigma", "cond_mu"],
             "input_features": self.dimension + 4,
             "profile": "fullscale_two_param",
@@ -154,14 +157,25 @@ def sample_times(batch: int, mean: float = -0.4, std: float = 1.0):
 # encodings below are all O(1) and all cost exactly nothing at inference time, so
 # the choice is purely about conditioning quality (scripts/check_conditioning.py).
 #
-# ``grid`` statistics are used rather than design statistics so that the encoding
-# is a fixed property of the parameter box, not of a particular training subset.
+# Historical affine transform. Never reinterpret an existing log10_norm checkpoint.
 _GRID_LOG_SIGMA_MEAN = 1.6505
 _GRID_LOG_SIGMA_SD = 0.4046
 _GRID_LOG_MU_MEAN = 0.0
 _GRID_LOG_MU_SD = 0.5903
 
-CONDITIONING_MODES = ("log10", "log10_norm", "unit01")
+
+def _stats(first, second):
+    return {"mean": [float(np.mean(x)) for x in (first, second)],
+            "sd": [float(np.std(x, ddof=0)) for x in (first, second)]}
+
+
+# Fixed design coordinates only; no validation clouds or target moments.
+CONDITION_STATS = {
+    "zscore_grid_v2": _stats(np.log10(SIGMA_GRID), np.log10(MU_GRID)),
+    "physical_zscore": _stats(np.asarray(SIGMA_GRID) * FINAL_TIME / R0,
+                              np.sqrt(2 * np.asarray(MU_GRID) * FINAL_TIME) / R0),
+}
+CONDITIONING_MODES = ("log10", "log10_norm", "unit01", *CONDITION_STATS)
 
 
 def encode_condition(sigma, mu, mode: str = "log10", *, dtype=None, device=None):
@@ -169,17 +183,25 @@ def encode_condition(sigma, mu, mode: str = "log10", *, dtype=None, device=None)
 
     ``log10``      log10 of each parameter -- cheap, but the two axes keep a mean
                    offset of 2.0 and unequal spreads (sd ratio 0.57).
-    ``log10_norm`` zero mean and unit variance on both axes -- the two inputs then
-                   enter the first layer on equal footing.
+    ``log10_norm`` legacy fixed affine rescaling, not a grid z-score.
     ``unit01``     linear map of each log axis onto [0, 1].
+    ``zscore_grid_v2`` grid population z-scores of both log parameters.
+    ``physical_zscore`` grid population z-scores of S, G at fixed T and R0.
 
-    All three have identical inference cost (a few flops per particle), so this
-    does not touch the single-step constraint.
+    All modes keep two scalar inputs and the same one-step network.
     """
     import torch as _torch
 
-    ls = _torch.log10(_torch.as_tensor(sigma, dtype=dtype, device=device))
-    lm = _torch.log10(_torch.as_tensor(mu, dtype=dtype, device=device))
+    s = _torch.as_tensor(sigma, dtype=dtype, device=device)
+    m = _torch.as_tensor(mu, dtype=dtype, device=device)
+    if mode == "physical_zscore":
+        ls, lm = s * FINAL_TIME / R0, _torch.sqrt(2 * m * FINAL_TIME) / R0
+    else:
+        ls, lm = _torch.log10(s), _torch.log10(m)
+    if mode in CONDITION_STATS:
+        stats = CONDITION_STATS[mode]
+        return ((ls - stats["mean"][0]) / stats["sd"][0],
+                (lm - stats["mean"][1]) / stats["sd"][1])
     if mode == "log10":
         return ls, lm
     if mode == "log10_norm":

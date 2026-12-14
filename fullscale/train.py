@@ -41,7 +41,8 @@ from torch.func import jvp
 
 from .grid import DATA, MU_GRID, SIGMA_GRID, Cell, Config, ensure
 from .model import (
-    OneParamMeanflow, TwoParamMeanflow, meanflow_loss, sample_times, sample_times_cuda,
+    CONDITION_STATS, OneParamMeanflow, TwoParamMeanflow, meanflow_loss, sample_times,
+    sample_times_cuda,
 )
 
 
@@ -87,7 +88,8 @@ def _sha256(path: Path) -> str:
 
 
 def _train_graphed(model, optimizer, initial, targets, log_sigma, log_mu, *,
-                   n_particles, steps, batch_size, log):
+                   n_particles, steps, batch_size, log, single_cell_batch=False,
+                   max_ms_per_step=None):
     """Replay one Adam update from a CUDA graph.
 
     The random indices and the (r, t) pair are written into fixed GPU tensors
@@ -103,7 +105,10 @@ def _train_graphed(model, optimizer, initial, targets, log_sigma, log_mu, *,
     t = torch.empty(batch_size, 1, device=device)
 
     def draw():
-        env.copy_(torch.randint(n_cells, (batch_size,), device=device))
+        # Draw the same number of random values in both arms. Only the cell
+        # assignment changes; particle indices and time draws stay paired.
+        cells = torch.randint(n_cells, (batch_size,), device=device)
+        env.copy_(cells[:1] if single_cell_batch else cells)
         idx.copy_(torch.randint(n_particles, (batch_size,), device=device))
         sample_times_cuda(batch_size, device, out_r=r, out_t=t)
 
@@ -136,6 +141,7 @@ def _train_graphed(model, optimizer, initial, targets, log_sigma, log_mu, *,
     with torch.cuda.graph(graph):
         loss = body()
     rows = []
+    torch.cuda.synchronize()
     started = time.perf_counter()
     for step in range(1, steps + 1):
         draw()
@@ -146,6 +152,16 @@ def _train_graphed(model, optimizer, initial, targets, log_sigma, log_mu, *,
                 raise FloatingPointError(f"non-finite loss at step {step}")
             rows.append({"step": step, "loss": value})
             log(f"  step {step}/{steps} loss={value:.6g}")
+            # These logged losses already synchronise the device. The probe
+            # counts towards the run budget, rather than training a second model.
+            if step == 200:
+                probe_start = time.perf_counter()
+            elif step == 600:
+                ms = (time.perf_counter() - probe_start) * 1000 / 400
+                rows[-1]["probe_ms_per_step"] = ms
+                log(f"  probe: {ms:.3f} ms/update, ETA {(steps-step)*ms/60000:.1f} min")
+                if max_ms_per_step is not None and ms > max_ms_per_step:
+                    raise RuntimeError(f"probe exceeded {max_ms_per_step} ms/update")
     torch.cuda.synchronize()
     return time.perf_counter() - started, rows
 
@@ -163,7 +179,15 @@ def train_two_param(
     conditioning: str = "log10",
     width: int = 64,
     cuda_graph: bool = False,
+    single_cell_batch: bool = False,
+    max_ms_per_step: float | None = None,
 ) -> dict:
+    if (single_cell_batch or max_ms_per_step is not None) and not (
+        cuda_graph and config.device == "cuda" and torch.cuda.is_available()
+    ):
+        raise ValueError("graph sampling controls require CUDA graph training")
+    if max_ms_per_step is not None and (steps < 600 or max_ms_per_step <= 0):
+        raise ValueError("timed graph runs need at least 600 steps and a positive limit")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if config.device == "cuda" and torch.cuda.is_available() else "cpu")
@@ -195,6 +219,7 @@ def train_two_param(
         seconds, rows = _train_graphed(
             model, optimizer, initial, targets, log_sigma, log_mu,
             n_particles=config.n_train, steps=steps, batch_size=batch_size, log=log,
+            single_cell_batch=single_cell_batch, max_ms_per_step=max_ms_per_step,
         )
         path = out_dir / "mf_two_param.pt"
         model.eval()
@@ -205,6 +230,8 @@ def train_two_param(
             "kind": "two_param", "steps": steps, "batch_size": batch_size, "lr": lr,
             "seconds": seconds, "rows": rows, "cells": [c.key for c in cells],
             "n_cells": len(cells), "seed": seed, "cuda_graph": True,
+            "conditioning": conditioning, "warmup_updates": 3,
+            "cell_sampling": "single" if single_cell_batch else "mixed",
             "ms_per_step": 1000.0 * seconds / max(steps, 1),
         }, indent=2), encoding="utf-8")
         log(f"  graphed done in {seconds:.1f}s ({1000.0 * seconds / max(steps, 1):.3f} ms/step) "
@@ -363,6 +390,11 @@ def load_two(path: Path, device: str = "cuda") -> TwoParamMeanflow:
         mode = "log10_norm"
     elif "condition_mode" in arch and "unit01" in str(arch["condition_mode"]):
         mode = "unit01"
+    if mode in CONDITION_STATS:
+        saved = arch.get("conditioning_stats") or {}
+        if any(k not in saved or not np.allclose(saved[k], v, rtol=1e-12, atol=1e-14)
+               for k, v in CONDITION_STATS[mode].items()):
+            raise ValueError(f"checkpoint conditioning statistics mismatch: {mode}")
     model = TwoParamMeanflow(width=arch.get("width", 64),
                              hidden_layers=arch.get("hidden_layers", 3),
                              dimension=arch.get("dimension", 3),

@@ -21,6 +21,10 @@
 
 ### 新增
 
+- **双参数研究计划与首批云端实验**（`docs/RESEARCH_PLAN.md`、`docs/CLOUD.md`）：冻结归一化、抽格与物理条件对照的顺序和 2SE 口径，列出误差分解、模型筛选、外推、盲测与最后种子验证的放行条件和机时预算。
+- **`fullscale/model.py`、`fullscale/train.py`**：新增 `zscore_grid_v2` 和 `physical_zscore`，保存并校验统计量，保留旧 `log10_norm` 语义。新增单格 CUDA Graph 对照和前 600 次回放内的计时保护。
+- **`scripts/launch_research.py`、`scripts/cloud_conditioning.py`、`scripts/decompose_transport.py`**：云端独立部署，核对原三组权重和 160 格逐格得分，跳过合格产物；在每格共同直方图上分解 MF 与 MF+DP 的平方输运误差。新增 CPU 测试，不变更历史结果。
+
 - **`docs/IDEA_LOG.md`**：第 1 轮论文想法。核心主张是按 \((\sigma,\mu)\mapsto\nu\) 的曲率放训练点。记下现有证据、还缺的对照实验、写作结构和期刊判断。未改实验数据
 - **`docs/IDEA_LOG.md`**：第 2 轮。合写对象定为张智文老师。主文同时报告 MeanFlow 与 MeanFlow+修正器，两行来自同一次实验，不把 38.4% 和 47.9% 相加。选点主分数改为一阶变化率 \(s\)，通过线为公共留出格上 \(\Delta>2\,\mathrm{SE}\)。实验未跑
 - **`fullscale/sensitivity.py`、`scripts/sensitivity_experiment.py`**：四组选点实验的程序。通过线 \(2\,\mathrm{SE}\) 用标准差 0.01 的例子自测，0.005 判停、0.020 判通过。参考云仍缺，训练未开始
