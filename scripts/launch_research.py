@@ -171,19 +171,20 @@ exec /opt/conda/bin/python -u scripts/cloud_live.py --watch
 """
 
 
-def followup_command(revision, moments=False):
+def followup_command(revision, moments=False, confirm=False):
     # Fetch into the object database, but leave the active checkout and worker
     # untouched. Only the pinned queue script runs before the GPU lock releases.
+    stage = "confirm" if confirm else "moments" if moments else "followup"
     return f"""set -eu
 cd /root/ks-work/KS-two-step-diffusion
 export GIT_TERMINAL_PROMPT=0
 git fetch --no-tags https://github.com/{REPOSITORY}.git {BRANCH}
 test "$(git rev-parse FETCH_HEAD)" = {revision}
-git show {revision}:scripts/queue_bitahub.sh | bash -s -- {revision} {"moments" if moments else "followup"}
+git show {revision}:scripts/queue_bitahub.sh | bash -s -- {revision} {stage}
 """
 
 
-def live(revision, p5=False, followup=False, moments=False):
+def live(revision, p5=False, followup=False, moments=False, confirm=False):
     published = subprocess.check_output(
         ["gh", "api", f"repos/{REPOSITORY}/commits/{BRANCH}", "--jq", ".sha"],
         cwd=ROOT, text=True).strip()
@@ -193,7 +194,7 @@ def live(revision, p5=False, followup=False, moments=False):
     env.pop("SSH_ASKPASS", None)
     env["SSH_ASKPASS_REQUIRE"] = "never"
     print(f"GitHub {revision[:12]} | Ubuntu GPU | Ctrl+C disconnects the monitor only", flush=True)
-    remote = followup_command(revision, moments) if followup or moments else live_command(revision, p5)
+    remote = followup_command(revision, moments, confirm) if followup or moments or confirm else live_command(revision, p5)
     command = ["ssh", "-T", *OPTIONS, "-o", "ServerAliveInterval=30",
                "-p", "42087", HOST, remote]
     # Only remote stdout is mirrored. SSH prompts stay on the interactive tty.
@@ -202,6 +203,8 @@ def live(revision, p5=False, followup=False, moments=False):
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-followup.log"
     if moments:
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-moments.log"
+    if confirm:
+        monitor = Path(tempfile.gettempdir()) / "ks-bitahub-confirm.log"
     print(f"Monitor: {monitor}", flush=True)
     with monitor.open("w", encoding="utf-8") as log:
         with subprocess.Popen(command, env=env, stdout=subprocess.PIPE,
@@ -222,10 +225,11 @@ def main():
     action.add_argument("--p5", action="store_true", help="sync, run only P5, and watch")
     action.add_argument("--followup", action="store_true", help="queue gated Bitahub follow-up behind P5")
     action.add_argument("--moments", action="store_true", help="queue post-P5 calibration and DP controls")
+    action.add_argument("--confirm", action="store_true", help="simulate the 15 planned off-grid clouds and score the locked calibration")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    if args.live or args.p5 or args.followup or args.moments:
-        return live(revision, args.p5, args.followup, args.moments)
+    if args.live or args.p5 or args.followup or args.moments or args.confirm:
+        return live(revision, args.p5, args.followup, args.moments, args.confirm)
     archive = subprocess.check_output(["git", "archive", "--format=tar", revision, "--", *FILES],
                                       cwd=ROOT)
     print(f"HEAD {revision}: {len(archive)} bytes; launch={args.launch}", flush=True)

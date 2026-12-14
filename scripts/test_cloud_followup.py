@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+from scripts import cloud_confirm as confirm
 from scripts import cloud_followup as run
 from scripts import cloud_moments as moments
 from scripts.launch_research import followup_command
@@ -74,6 +75,25 @@ class Moments(unittest.TestCase):
         rev = "a" * 40
         self.assertTrue(followup_command(rev).strip().endswith(rev + " followup"))
         self.assertTrue(followup_command(rev, moments=True).strip().endswith(rev + " moments"))
+        self.assertTrue(followup_command(rev, confirm=True).strip().endswith(rev + " confirm"))
+
+
+class Confirm(unittest.TestCase):
+    def test_design(self):
+        rows = confirm.probes()
+        self.assertEqual(sum(row["new"] for row in rows), 15)
+        self.assertEqual(sum(row["region"] == "mu_continuation" for row in rows), 9)
+        self.assertEqual(sum(row["region"] == "corner" for row in rows), 6)
+        old = {88 + 1009 * (i * 10 + j) for i in range(20) for j in range(10)}
+        self.assertTrue(set(confirm.noise_seed(i) for i in range(15)).isdisjoint(old))
+
+    def test_gate(self):
+        passed = confirm.gate([.22, .21, .23], [.30, .31, .29])
+        self.assertTrue(passed["passed_confirm"])
+        self.assertGreaterEqual(passed["gain"], .20)
+        short = confirm.gate([.27, .27, .27], [.30, .30, .30])
+        self.assertFalse(short["passed_confirm"])
+        self.assertTrue(short["passed"])
 
 
 if __name__ == "__main__":
