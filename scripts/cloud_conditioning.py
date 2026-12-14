@@ -77,17 +77,20 @@ def compare(values, baseline):
 
 
 def preflight():
-    import torch
-    import ot  # Fail before spending GPU time if exact scoring is unavailable.
-
-    if sys.platform != "linux" or not torch.cuda.is_available():
+    if sys.platform != "linux":
         raise RuntimeError("cloud CUDA required; CPU training disabled")
+    # Check for other jobs before importing libraries that can initialise CUDA.
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.used,memory.total,utilization.gpu",
                     "--format=csv"], check=True)
     busy = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid",
                                     "--format=csv,noheader,nounits"], text=True)
     if any(pid.strip().isdigit() for pid in busy.splitlines()):
         raise RuntimeError("existing GPU process; leave it alone and retry later")
+    import torch
+    import ot  # Fail before spending GPU time if exact scoring is unavailable.
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("cloud CUDA required; CPU training disabled")
     if "4090" not in torch.cuda.get_device_name(0):
         raise RuntimeError("expected the rented RTX 4090")
     if not (exp.OUT / "normalization_verdict.json").is_file():

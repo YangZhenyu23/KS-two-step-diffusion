@@ -15,6 +15,10 @@
 
 ## [Unreleased]
 
+### 修复
+
+- **`scripts/launch_research.py`、`scripts/cloud_conditioning.py`**：将上传和启动拆成继承终端的 SCP/SSH，避免标准输入被部署包占用或调用失效的密码提示程序。认证失败不回显远程脚本；验证云端进程、单步计时和至少 1000 步进度后才确认开跑。GPU 占用检查移到导入 CUDA 相关库之前。`tests/test_launch_research.py` 覆盖失败和误判情形，操作说明见 `docs/CLOUD.md`。
+
 ### 文档
 
 - **`README.md`**：改成 GitHub 项目主页用的介绍。保留复现三步结论，以及充分训练后双参数相对单参数 **+38.4%**（0.1228 对 0.1992，121/143 格）这条主结果。详细协议仍在 `docs/`
