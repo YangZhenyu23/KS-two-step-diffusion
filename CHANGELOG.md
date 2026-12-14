@@ -17,6 +17,8 @@
 
 ### 新增
 
+- **Bitahub 连续实验队列**：`--followup` 在租用的 Ubuntu 服务器等待 P5 完成，不切换运行中代码。核验逐格指标、按预设规则接续配对种子、协方差诊断或 P6 修正器，记录分流依据。新增云端门槛测试、DP 计时保护和 MF 权重匹配校验。具体实验边界见 `docs/RESEARCH_PLAN.md`。
+
 - **首批云端结果复核**：`scripts/review_wave.py`、`results/fullscale/wave1_review/` 收录 160 格三种子比较、200 格 MF/DP 分解复核和来源 SHA256。log10 混格 0.102984，真正 Z-score 0.111719，单格 0.118449，物理编码 0.128675。仅扩散外推尺度项占 25.36%，固定离散形状的理想平移与缩放改善上限约 10.99%。未修改原 ks3d 复现数据。
 - **P5 外推先导实验**：`fullscale/scale_shape.py`、`scripts/cloud_shape.py` 和 `scripts/launch_research.py --p5`。用 45 个训练格拟合物理半径残差，比较直接生成、冻结后处理、形状重训。只训练 seed 88，评估 155 个未见参数点，复用实时监视和 GPU 计时保护。`docs/RESEARCH_PLAN.md` 登记分流依据与后续条件。
 

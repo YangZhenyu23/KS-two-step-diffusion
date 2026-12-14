@@ -133,7 +133,7 @@ def exact_assignment(current: np.ndarray, target: np.ndarray):
 def train_corrector(mf_model, cells, config, *, updates_per_cell: int,
                     batch: int, alpha: float, blocks: int,
                     residual_weight: float, ot_refresh: int, lr: float,
-                    seed: int, log=print) -> dict:
+                    seed: int, log=print, probe_limit_ms: float | None = None) -> dict:
     device = torch.device("cuda")
 
     log(f"pre-computing MF outputs for {len(cells)} cells")
@@ -199,6 +199,17 @@ def train_corrector(mf_model, cells, config, *, updates_per_cell: int,
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         optimizer.step()
+
+        if probe_limit_ms is not None and step in (ot_refresh, 4 * ot_refresh):
+            torch.cuda.synchronize()
+            if step == ot_refresh:
+                probe_start = time.perf_counter()
+            else:
+                ms = 1000 * (time.perf_counter() - probe_start) / (3 * ot_refresh)
+                log(f"DP probe: {ms:.3f} ms/update including exact OT, "
+                    f"ETA {ms * (total-step) / 60000:.1f} min")
+                if ms > probe_limit_ms:
+                    raise RuntimeError(f"DP time exceeds {probe_limit_ms} ms/update")
 
         if step == 1 or step % max(total // 10, 1) == 0 or step == total:
             rows.append({"step": step, "loss": float(loss.item()),

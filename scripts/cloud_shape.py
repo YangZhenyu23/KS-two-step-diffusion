@@ -55,22 +55,22 @@ def ridge_diagnostic(cells):
     return result, ss.fit(cells, centers, radii)
 
 
-def model_for(cells, shape):
+def model_for(cells, shape, seed=88):
     from fullscale.train import train_two_param, load_two
 
     arm = "shape" if shape else "direct"
-    folder = OUT / arm / "seed88"
+    folder = OUT / arm / f"seed{seed}"
     ckpt = folder / "mf_two_param.pt"
     log = folder / "training_log.json"
-    print(f"KS_ARM: P5 {arm}, log10 mixed, seed=88, reuse={ckpt.exists()}", flush=True)
+    print(f"KS_ARM: P5 {arm}, log10 mixed, seed={seed}, reuse={ckpt.exists()}", flush=True)
     if not ckpt.is_file():
         if log.exists():
             raise RuntimeError(f"missing expected checkpoint: {ckpt}")
         train_two_param(cells, G.Config(device="cuda"), folder, steps=STEPS, batch_size=4096,
-                        seed=88, cuda_graph=True, max_ms_per_step=1., shape_target=shape)
+                        seed=seed, cuda_graph=True, max_ms_per_step=1., shape_target=shape)
     model, meta = load_two(ckpt, "cuda")
     info = queue.read(log)
-    if (bool(meta.get("moment_spec")) != shape or meta["seed"] != 88
+    if (bool(meta.get("moment_spec")) != shape or meta["seed"] != seed
             or meta["cells"] != [c.key for c in cells] or meta["step"] != STEPS
             or model.conditioning != "log10" or info["cell_sampling"] != "mixed"
             or not info["cuda_graph"] or info["batch_size"] != 4096 or info["lr"] != 1e-3
@@ -101,6 +101,48 @@ def predictions(cell, direct, shape):
                                  "shape": learned.numpy()}
 
 
+def evaluate_models(regions, predict, folder, metadata):
+    held = [c for c in G.full_grid() if regions[c.key] != "train"]
+    rows = []
+    print(f"KS_SCORE: {folder.name}, {len(held)} unseen cells, shared grid", flush=True)
+    # Spawn instead of forking a CUDA context. Limit the number of clouds in flight.
+    with ProcessPoolExecutor(max_workers=4, mp_context=mp.get_context("spawn")) as pool:
+        for start in range(0, len(held), 8):
+            inputs = [(c, regions[c.key], *predict(c))
+                      for c in held[start:start+8]]
+            for scores in pool.map(score, inputs):
+                rows.extend(scores)
+            print(f"KS_SCORE: {start+len(inputs)}/{len(held)} cells", flush=True)
+    stats = transport.aggregate(rows)
+    for name, groups in stats.items():
+        for region, data in groups.items():
+            group = [r for r in rows if r["model"] == name and region in ("all", r["region"])]
+            data["radius_rmse"] = float(np.sqrt(data["mean"]["scale_sq"]))
+            data["unit_shape_w2"] = float(np.mean([
+                np.sqrt(r["shape_sq"] / (r["pred_rms"]*r["ref_rms"])) for r in group]))
+            data["p90"] = float(np.quantile([r["w2"] for r in group], .9))
+        print(name, {k: round(v["mean"]["w2"], 6) for k, v in groups.items()}, flush=True)
+    evaluate.write_csv(folder / "detail.csv", rows)
+    summary = folder / "summary.json"
+    tmp = summary.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"complete": True, **metadata, "models": stats},
+                              indent=2, allow_nan=False), encoding="utf-8")
+    tmp.replace(summary)
+    return stats
+
+
+def run_seed(cells, regions, seed, folder):
+    diag, spec = ridge_diagnostic(cells)
+    direct = model_for(cells, False, seed)
+    shape = model_for(cells, True, seed)
+    if not np.allclose(shape.moment_spec["coefficients"], spec["coefficients"],
+                       atol=2e-4, rtol=1e-3):
+        raise ValueError("saved predictor differs from the 45-cell fit")
+    return evaluate_models(regions, lambda c: predictions(c, direct, shape), folder,
+                           {"seed": seed, "training": [c.key for c in cells],
+                            "ridge_validation": diag})
+
+
 def main():
     if sys.argv[1:] != ["--execute"]:
         raise SystemExit("Start from launch_research.py --p5 on the client")
@@ -112,38 +154,7 @@ def main():
         raise RuntimeError("incomplete P5 summary; inspect before continuing")
     queue.preflight()
     cells, regions = manifest()
-    diag, spec = ridge_diagnostic(cells)
-    direct = model_for(cells, False)
-    shape = model_for(cells, True)
-    if not np.allclose(shape.moment_spec["coefficients"], spec["coefficients"],
-                       atol=2e-4, rtol=1e-3):
-        raise ValueError("saved predictor differs from the 45-cell fit")
-    held = [c for c in G.full_grid() if regions[c.key] != "train"]
-    rows = []
-    print("KS_SCORE: P5, 155 unseen cells, three predictions, shared grid", flush=True)
-    # Spawn instead of forking a CUDA context. Limit the number of clouds in flight.
-    with ProcessPoolExecutor(max_workers=4, mp_context=mp.get_context("spawn")) as pool:
-        for start in range(0, len(held), 8):
-            inputs = [(c, regions[c.key], *predictions(c, direct, shape))
-                      for c in held[start:start+8]]
-            for scores in pool.map(score, inputs):
-                rows.extend(scores)
-            print(f"KS_SCORE: {len(rows)//3}/{len(held)} cells", flush=True)
-    stats = transport.aggregate(rows)
-    for name, groups in stats.items():
-        for region, data in groups.items():
-            group = [r for r in rows if r["model"] == name and region in ("all", r["region"])]
-            data["radius_rmse"] = float(np.sqrt(data["mean"]["scale_sq"]))
-            data["unit_shape_w2"] = float(np.mean([
-                np.sqrt(r["shape_sq"] / (r["pred_rms"]*r["ref_rms"])) for r in group]))
-            data["p90"] = float(np.quantile([r["w2"] for r in group], .9))
-        print(name, {k: round(v["mean"]["w2"], 6) for k, v in groups.items()}, flush=True)
-    evaluate.write_csv(OUT / "detail.csv", rows)
-    tmp = summary.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"complete": True, "seed": 88, "training": [c.key for c in cells],
-                               "ridge_validation": diag, "models": stats},
-                              indent=2, allow_nan=False), encoding="utf-8")
-    tmp.replace(summary)
+    run_seed(cells, regions, 88, OUT)
 
 
 if __name__ == "__main__":

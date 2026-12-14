@@ -23,6 +23,15 @@
 3. 三组在 155 个未训练格上共享每格直方图，报各分区 W₂、P90、半径 RMSE 和单位形状 W₂。主看仅 μ 外推；`shape` 必须优于 `direct` 和 `calibrated`，单位形状距离比 `direct` 降低、内插退化 ≤5% 才优先补 89/90。半径更差不放行 DP。若只是校准有效，保留廉价基线，检查协方差与各向异性；不直接追加新种子。P5 本身是探索性筛选，不能用一个种子声称过 2SE。只有入选组和基线完成对照才做 P6、盲测、最后 91/92。
 4. 两次 MF 按 0.35 ms/步约 17 分钟纯训练，另有 155×3×2 次 CPU 精确 OT 和装载，预留总计约 30–60 分钟；产物位于云端 `results/fullscale/sensitivity_experiment/p5_extrapolation_v1/`。查看 `%TEMP%\\ks-p5-live.log` 或 Ubuntu 上 `scripts/cloud_live.py --watch`。具体开跑以实时步数为准。
 
+### Bitahub 自动接续（P5 结果公布前固定）
+
+仅在用户租用的 `xj-member.bitahub.com:42087` 的 Ubuntu 原仓库工作。`python scripts/launch_research.py --followup` 是 SSH 入口，本机只核验版本及显示日志。服务器先获取核准的 Git 对象，独立后台进程等待 P5 释放同一把锁，再快进代码、执行测试、核验 155 格 × 3 组逐格结果。`KS_WAIT` 表示排队，`KS_DECISION` 才是分流结论。关闭监视不影响后台队列，不允许同时提交第二份。
+
+1. 以 15 个仅扩散外推格平均 W₂ 为主，seed 88 的 shape 同时胜过 direct 和 calibrated、单位形状 W₂ 比 direct 低、90 格内插平均误差不比 direct 高出 5% 才补 89、90，每个种子同时训练 direct 和 shape，校准组复用冻结预测。每个种子独立汇总；三组齐后再判决。不得在不齐时用 2SE。
+2. 三种子按上述平均值条件再次检查，同时要求 shape 相对 direct 的 Δ>2SE 且半径 RMSE 均值不变差。任一次未通过，做一次 seed 88 各向异性诊断：只用 45 个训练格回归单位迹协方差矩阵的对数，预测时白化直接输出、按预测协方差恢复形状，质心和总尺度沿用原回归。四组共用新网格，单独报告；该诊断为探索性，结束后不重复训练。
+3. 通过才做 P6：同一 seed 的 direct 与 shape 分别配专属 DP，绑定 MF 权重 SHA256。对照一步 MF、同网络两次前向和 MF+DP。精确 OT 每十步更新，剔除首段预热后计时，超过 250 ms/步中止。先跑 seed 88 两个 DP；只有 shape+DP 在扩散外推优于 shape 且内插退化 ≤5%，才配对补 89、90。最后比较两条 MF+DP 路径，不能用 DP 的结果代替 MF 的结论。
+4. 上限为四次新增 MF 和六次 DP，失败即止或转诊断，不重复已有合格产物。结果保存在 `p5_extrapolation_v1/followup_v1/`，结束依据为 `finished.json` 和 `KS_COMPLETE`。云端日志为 `sensitivity_experiment/continue-*.log`。新物理模拟、独立盲测和额外 91/92 不在此队列内。
+
 ## 1. 论文问题与可否证预测
 
 在固定 40 个训练参数、10 万粒子、同等训练预算、MF 一次网络前向的约束下，分开预测粒子分布的整体尺度与标准化形状，能否比直接预测终态更好地外推？DP 的收益具体来自哪一项，值得付出多少额外成本？
