@@ -110,9 +110,10 @@ def launch(revision, archive):
         raise SystemExit(f"KS_NOT_VERIFIED: SSH exit {result.returncode}; inspect output above")
 
 
-def live_command(revision):
+def live_command(revision, p5=False):
     """Fast-forward the existing cloud checkout, with no duplicate worktree."""
-    runtime = shlex.join([*FILES, "scripts/cloud_live.py"])
+    runtime = shlex.join([*FILES, "scripts/cloud_live.py", "scripts/cloud_shape.py",
+                          "scripts/review_wave.py"])
     return f"""set -eu
 export GIT_TERMINAL_PROMPT=0
 root="$HOME/ks-work/KS-two-step-diffusion"
@@ -160,7 +161,7 @@ if lhs(subprocess.check_output(["git", "show", "HEAD:"+p])) != lhs(pathlib.Path(
         ln -s "$base/transport_s88" results/fullscale/transport_s88
         ln -s "$base/.research-wave.lock" results/fullscale/.research-wave.lock
     fi
-    /opt/conda/bin/python -u scripts/cloud_live.py --start
+    /opt/conda/bin/python -u scripts/cloud_live.py --start {"--p5" if p5 else ""}
 else
     echo 'KS_BUSY: existing wave; monitor only'
 fi
@@ -170,7 +171,7 @@ exec /opt/conda/bin/python -u scripts/cloud_live.py --watch
 """
 
 
-def live(revision):
+def live(revision, p5=False):
     published = subprocess.check_output(
         ["gh", "api", f"repos/{REPOSITORY}/commits/{BRANCH}", "--jq", ".sha"],
         cwd=ROOT, text=True).strip()
@@ -180,10 +181,20 @@ def live(revision):
     env.pop("SSH_ASKPASS", None)
     env["SSH_ASKPASS_REQUIRE"] = "never"
     print(f"GitHub {revision[:12]} | Ubuntu GPU | Ctrl+C disconnects the monitor only", flush=True)
-    result = subprocess.run(["ssh", "-T", *OPTIONS, "-o", "ServerAliveInterval=30",
-                             "-p", "42087", HOST, live_command(revision)], env=env)
-    if result.returncode:
-        raise SystemExit(f"KS_SESSION_EXIT: {result.returncode}; check the last cloud status")
+    command = ["ssh", "-T", *OPTIONS, "-o", "ServerAliveInterval=30",
+               "-p", "42087", HOST, live_command(revision, p5)]
+    # Only remote stdout is mirrored. SSH prompts stay on the interactive tty.
+    monitor = Path(tempfile.gettempdir()) / ("ks-p5-live.log" if p5 else "ks-wave-live.log")
+    print(f"Monitor: {monitor}", flush=True)
+    with monitor.open("w", encoding="utf-8") as log:
+        with subprocess.Popen(command, env=env, stdout=subprocess.PIPE,
+                              text=True, encoding="utf-8", errors="replace") as session:
+            for line in session.stdout:
+                print(line, end="", flush=True)
+                log.write(line)
+                log.flush()
+        if session.returncode:
+            raise SystemExit(f"KS_SESSION_EXIT: {session.returncode}; check the last cloud status")
 
 
 def main():
@@ -191,10 +202,11 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--launch", action="store_true", help="package and submit via SCP")
     action.add_argument("--live", action="store_true", help="sync existing Ubuntu checkout and watch")
+    action.add_argument("--p5", action="store_true", help="sync, run only P5, and watch")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    if args.live:
-        return live(revision)
+    if args.live or args.p5:
+        return live(revision, args.p5)
     archive = subprocess.check_output(["git", "archive", "--format=tar", revision, "--", *FILES],
                                       cwd=ROOT)
     print(f"HEAD {revision}: {len(archive)} bytes; launch={args.launch}", flush=True)

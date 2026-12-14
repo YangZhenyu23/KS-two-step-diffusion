@@ -181,6 +181,7 @@ def train_two_param(
     cuda_graph: bool = False,
     single_cell_batch: bool = False,
     max_ms_per_step: float | None = None,
+    shape_target: bool = False,
 ) -> dict:
     if (single_cell_batch or max_ms_per_step is not None) and not (
         cuda_graph and config.device == "cuda" and torch.cuda.is_available()
@@ -201,6 +202,10 @@ def train_two_param(
 
     model = TwoParamMeanflow(width=int(width), hidden_layers=3, dimension=3,
                              conditioning=conditioning).to(device)
+    if shape_target:
+        from .scale_shape import fit, normalize
+        targets, centers, radii = normalize(targets)
+        model.moment_spec = fit(cells, centers.cpu().numpy(), radii.cpu().numpy())
     # Encode each cell's parameters through the model's own conditioning, so the
     # training inputs and the inference inputs are guaranteed to be identical.
     log_sigma, log_mu = model.condition(
@@ -368,6 +373,7 @@ def _save(path: Path, model: TwoParamMeanflow, cells: list[Cell], config: Config
           step: int, seed: int) -> None:
     torch.save({
         "model": {k: v.detach().cpu().clone() for k, v in model.state_dict().items()},
+        "moment_spec": getattr(model, "moment_spec", None),
         "architecture": {**model.architecture(),
                          "conditioning_mode": model.conditioning},
         "step": step,
@@ -399,6 +405,10 @@ def load_two(path: Path, device: str = "cuda") -> TwoParamMeanflow:
                              hidden_layers=arch.get("hidden_layers", 3),
                              dimension=arch.get("dimension", 3),
                              conditioning=mode)
+    if payload.get("moment_spec") is not None:
+        model.moment_spec = payload["moment_spec"]
+        if model.moment_spec["cells"] != payload["cells"]:
+            raise ValueError("moment predictor and MF training cells differ")
     model.load_state_dict(payload["model"], strict=True)
     target = "cuda" if device == "cuda" and torch.cuda.is_available() else "cpu"
     return model.to(target).eval().requires_grad_(False), payload

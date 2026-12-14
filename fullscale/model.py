@@ -241,14 +241,18 @@ def sample_two_param(model: TwoParamMeanflow, source: torch.Tensor, sigma: float
     if steps == 1:
         t = torch.ones(batch, 1, dtype=x.dtype, device=device)
         r = torch.zeros(batch, 1, dtype=x.dtype, device=device)
-        return (x - model(x, r, t, logsigma, logmu)).cpu()
-    if steps == 2:
+        x = x - model(x, r, t, logsigma, logmu)
+    elif steps == 2:
         for t_hi, t_lo in ((1.0, 0.5), (0.5, 0.0)):
             t = torch.full((batch, 1), float(t_hi), dtype=x.dtype, device=device)
             r = torch.full((batch, 1), float(t_lo), dtype=x.dtype, device=device)
             x = x - (float(t_hi) - float(t_lo)) * model(x, r, t, logsigma, logmu)
-        return x.cpu()
-    raise ValueError("steps must be 1 or 2")
+    else:
+        raise ValueError("steps must be 1 or 2")
+    if getattr(model, "moment_spec", None) is not None:
+        from .scale_shape import restore
+        x = restore(x, model.moment_spec, sigma, mu)
+    return x.cpu()
 
 
 @torch.no_grad()

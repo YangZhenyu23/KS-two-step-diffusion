@@ -15,6 +15,11 @@
 
 ## [Unreleased]
 
+### 新增
+
+- **首批云端结果复核**：`scripts/review_wave.py`、`results/fullscale/wave1_review/` 收录 160 格三种子比较、200 格 MF/DP 分解复核和来源 SHA256。log10 混格 0.102984，真正 Z-score 0.111719，单格 0.118449，物理编码 0.128675。仅扩散外推尺度项占 25.36%，固定离散形状的理想平移与缩放改善上限约 10.99%。未修改原 ks3d 复现数据。
+- **P5 外推先导实验**：`fullscale/scale_shape.py`、`scripts/cloud_shape.py` 和 `scripts/launch_research.py --p5`。用 45 个训练格拟合物理半径残差，比较直接生成、冻结后处理、形状重训。只训练 seed 88，评估 155 个未见参数点，复用实时监视和 GPU 计时保护。`docs/RESEARCH_PLAN.md` 登记分流依据与后续条件。
+
 ### 修复
 
 - **`--live` 云端快进后的误停**：限定运行依赖检查范围，忽略纯权限差异，单独核对 GitHub 与云端 40 格 LHS 的实际顺序。有本地修改的运行文件保留不动，必要时用当前提交的小型运行快照，复用原始数据和输出路径，不复制整个仓库。

@@ -15,25 +15,28 @@ LOG = OUT / "live-wave.log"
 LOCK = OUT.parent / ".research-wave.lock"
 
 
-def wave():
+def wave(p5=False):
     os.chdir(ROOT)
     os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     try:
-        subprocess.run([sys.executable, "-u", "scripts/cloud_conditioning.py", "--execute",
-                        "--through", "physical_zscore"], check=True)
-        out = OUT.parent / "transport_s88"
-        if not (out / "summary.json").is_file():
-            print("KS_DIAGNOSTICS: MF and MF+DP, 200 parameter cells", flush=True)
-            subprocess.run([sys.executable, "-u", "scripts/decompose_transport.py",
-                            "--out", str(out)], check=True)
+        if p5:
+            subprocess.run([sys.executable, "-u", "scripts/cloud_shape.py", "--execute"], check=True)
+        else:
+            subprocess.run([sys.executable, "-u", "scripts/cloud_conditioning.py", "--execute",
+                            "--through", "physical_zscore"], check=True)
+            out = OUT.parent / "transport_s88"
+            if not (out / "summary.json").is_file():
+                print("KS_DIAGNOSTICS: MF and MF+DP, 200 parameter cells", flush=True)
+                subprocess.run([sys.executable, "-u", "scripts/decompose_transport.py",
+                                "--out", str(out)], check=True)
     except subprocess.CalledProcessError as exc:
         print(f"KS_FAILED: {exc.cmd[2]} exit {exc.returncode}", flush=True)
         return 1
-    print("KS_COMPLETE: first wave finished", flush=True)
+    print("KS_COMPLETE: P5 finished" if p5 else "KS_COMPLETE: first wave finished", flush=True)
     return 0
 
 
-def start():
+def start(p5=False):
     import fcntl
     # Keep the exact flock acquired by the sync shell across fork/exec. Neither
     # the watcher nor its SSH connection owns the lock after startup.
@@ -43,7 +46,10 @@ def start():
     if LOG.exists():
         LOG.rename(OUT / f"live-wave-{time.time_ns()}.log")
     with LOG.open("x", encoding="utf-8") as log:
-        job = subprocess.Popen([sys.executable, "-u", __file__, "--worker"], cwd=ROOT,
+        cmd = [sys.executable, "-u", __file__, "--worker"]
+        if p5:
+            cmd.append("--p5")
+        job = subprocess.Popen(cmd, cwd=ROOT,
                                stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                start_new_session=True, pass_fds=(9,))
     print(f"KS_PENDING: PID={job.pid}, log={LOG}", flush=True)
@@ -96,7 +102,8 @@ if __name__ == "__main__":
     action.add_argument("--start", action="store_true")
     action.add_argument("--watch", action="store_true")
     action.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--p5", action="store_true", help="run only the P5 pilot")
     args = parser.parse_args()
     if sys.platform != "linux":
         raise SystemExit("Ubuntu only; use launch_research.py --live on the client")
-    sys.exit(start() if args.start else watch() if args.watch else wave())
+    sys.exit(start(args.p5) if args.start else watch() if args.watch else wave(args.p5))
