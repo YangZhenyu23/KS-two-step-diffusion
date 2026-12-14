@@ -3,6 +3,8 @@
 set -euo pipefail
 cd /root/ks-work/KS-two-step-diffusion
 rev=${1:?required Git revision}
+stage=${2:-followup}
+[[ "$stage" == followup || "$stage" == moments ]] || exit 2
 [[ "$rev" =~ ^[0-9a-f]{40}$ ]]
 [[ "$(git rev-parse "$rev^{commit}")" = "$rev" ]]
 base=results/fullscale
@@ -19,9 +21,10 @@ nohup bash -c '
     export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
     export PYTHONDONTWRITEBYTECODE=1
     rev=$1
+    stage=$2
     py=/opt/conda/bin/python
     base=results/fullscale
-    echo "KS_WAIT: queued $rev; waiting for exclusive access after P5"
+    echo "KS_WAIT: queued $stage $rev; waiting for exclusive access"
     exec 9>"$base/.research-wave.lock"
     flock 9
     echo "KS_LOCKED: previous wave released the GPU lock"
@@ -32,9 +35,9 @@ nohup bash -c '
         results/fullscale/extrapolation/summary_s88.json
     echo "KS_SYNCED: $rev"
     "$py" -m unittest -v scripts.test_cloud_followup
-    "$py" -u scripts/cloud_followup.py --execute
-    echo "KS_COMPLETE: follow-up analysis saved"
-' -- "$rev" >"$log" 2>&1 </dev/null 7>&7 &
+    "$py" -u "scripts/cloud_${stage}.py" --execute
+    echo "KS_COMPLETE: $stage analysis saved"
+' -- "$rev" "$stage" >"$log" 2>&1 </dev/null 7>&7 &
 pid=$!
 exec 7>&-
 echo "KS_QUEUED: PID=$pid log=$log"

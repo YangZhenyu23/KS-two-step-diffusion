@@ -5,6 +5,8 @@ from unittest.mock import patch
 import numpy as np
 
 from scripts import cloud_followup as run
+from scripts import cloud_moments as moments
+from scripts.launch_research import followup_command
 
 
 def pilot(shape=.23, calibrated=.29, inside=.09, radius=.02, unit=.13):
@@ -41,6 +43,37 @@ class Decisions(unittest.TestCase):
         with patch.object(run.p5.queue, "read", return_value=report):
             with self.assertRaises(ValueError):
                 run.checked(run.OUT, 89, [], {}, run.ARMS)
+
+
+class Moments(unittest.TestCase):
+    def test_calibration(self):
+        trial = pilot(calibrated=.25)
+        for arm in trial.values():
+            for zone in ("sigma_extrap", "corner"):
+                arm[zone] = arm[run.MU]
+        self.assertTrue(moments.calibration_check([trial] * 3)["passed"])
+        with self.assertRaises(ValueError):
+            moments.calibration_check([trial])
+        trial["calibrated"][run.MU]["radius_rmse"] = .06
+        self.assertFalse(moments.calibration_check([trial] * 3)["passed"])
+        trial["calibrated"][run.MU]["radius_rmse"] = .02
+        trial["calibrated"][run.MU]["mean"]["w2"] = .29
+        self.assertFalse(moments.calibration_check([trial] * 3)["passed"])
+
+    def test_dp_controls(self):
+        trial = pilot(calibrated=.25, shape=.22)
+        trial["calibrated_two"] = trial["shape"]
+        trial["dp_then_calibrated"] = pilot(shape=.23)["shape"]
+        self.assertFalse(moments.promote_dp(trial))
+        trial["dp_then_calibrated"] = pilot(shape=.20)["shape"]
+        self.assertTrue(moments.promote_dp(trial))
+        trial["dp_then_calibrated"] = pilot(shape=.20, inside=.10)["shape"]
+        self.assertFalse(moments.promote_dp(trial))
+
+    def test_launcher(self):
+        rev = "a" * 40
+        self.assertTrue(followup_command(rev).strip().endswith(rev + " followup"))
+        self.assertTrue(followup_command(rev, moments=True).strip().endswith(rev + " moments"))
 
 
 if __name__ == "__main__":

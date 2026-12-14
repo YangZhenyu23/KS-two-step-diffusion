@@ -112,12 +112,12 @@ def matrix_power(matrix, exponent):
     return (vectors * eig**exponent) @ vectors.T
 
 
-def covariance_diagnostic(cells, regions):
+def covariance_diagnostic(cells, regions, seed=88):
     """Predict anisotropy from training clouds only; retain the same total RMS."""
     from fullscale import scale_shape as ss
     from fullscale.train import load_cell
 
-    folder = OUT / "covariance88"
+    folder = OUT / f"covariance{seed}"
     folder.mkdir(exist_ok=True)
     if not (folder / "summary.json").is_file():
         x, y = [], []
@@ -129,8 +129,8 @@ def covariance_diagnostic(cells, regions):
             x.append(ss.features(c.sigma, c.mu)[0])
         x = np.asarray(x)
         coeff = np.linalg.solve(x.T @ x + .001*np.diag([0, 1, 1, 1, 1, 1]), x.T @ y)
-        direct = p5.model_for(cells, False)
-        shape = p5.model_for(cells, True)
+        direct = p5.model_for(cells, False, seed)
+        shape = p5.model_for(cells, True, seed)
 
         def predict(c):
             reference, pred = p5.predictions(c, direct, shape)
@@ -144,32 +144,42 @@ def covariance_diagnostic(cells, regions):
             pred["covariance"] = (raw - raw.mean(0)) @ whitening @ matrix_power(target, .5) + center
             return reference, pred
 
-        p5.evaluate_models(regions, predict, folder, {"seed": 88, "training": [c.key for c in cells],
+        p5.evaluate_models(regions, predict, folder, {"seed": seed, "training": [c.key for c in cells],
                                                      "log_cov_coeff": coeff.tolist()})
     names = (*ARMS, "covariance")
-    stats = checked(folder, 88, cells, regions, names)
-    record("anisotropy", {z: {a: metric(stats, a, z) for a in names}
-                          for z in (MU, INSIDE, "sigma_extrap", "corner")})
+    stats = checked(folder, seed, cells, regions, names)
+    if seed == 88 and not (OUT / "anisotropy.json").exists():
+        record("anisotropy", {z: {a: metric(stats, a, z) for a in names}
+                              for z in (MU, INSIDE, "sigma_extrap", "corner")})
+    return stats
 
 
-def dp_pair(cells, regions, seed):
+def dp_pair(cells, regions, seed, *, calibration_study=False):
     import torch
     from fullscale.model import sample_two_param
     from fullscale.train import load_cell
     from scripts.dp_two_param import TwoParamCorrector, apply_corrector, train_corrector
 
-    folder = OUT / f"dp{seed}"
+    folder = OUT / (f"moments_dp{seed}" if calibration_study else f"dp{seed}")
     folder.mkdir(exist_ok=True)
-    names = ("direct", "direct_two", "direct_dp", "shape", "shape_two", "shape_dp")
+    names = ("direct", "direct_two", "direct_dp")
+    if calibration_study:
+        names += ("calibrated", "calibrated_two", "dp_then_calibrated")
+    else:
+        names += ("shape", "shape_two", "shape_dp")
     if not (folder / "summary.json").is_file():
         pairs = {}
-        for arm in ("direct", "shape"):
+        if calibration_study:
+            from fullscale.scale_shape import normalize, restore
+            # Use the exact same train-only coefficients as the P5 control.
+            spec = p5.model_for(cells, True, seed).moment_spec
+        for arm in (("direct",) if calibration_study else ("direct", "shape")):
             mf = p5.model_for(cells, arm == "shape", seed)
             mf_path = p5.OUT / arm / f"seed{seed}" / "mf_two_param.pt"
             digest = hashlib.sha256(mf_path.read_bytes()).hexdigest()
             path = folder / f"{arm}_corrector.pt"
             if not path.is_file():
-                print(f"KS_ARM: paired DP {arm} seed={seed}", flush=True)
+                print(f"KS_ARM: DP {arm} seed={seed}", flush=True)
                 result = train_corrector(mf, cells, G.Config(device="cuda"), updates_per_cell=2000,
                                          batch=2000, alpha=1., blocks=2, residual_weight=1.,
                                          ot_refresh=10, lr=1e-4, seed=seed, probe_limit_ms=250.)
@@ -194,12 +204,18 @@ def dp_pair(cells, regions, seed):
                 pred[arm] = one.numpy()
                 pred[arm+"_two"] = sample_two_param(mf, source, c.sigma, c.mu, steps=2).numpy()
                 pred[arm+"_dp"] = apply_corrector(dp, one, c.sigma, c.mu)
+            if calibration_study:
+                for origin, name in zip(names[:3], names[3:]):
+                    unit, _, _ = normalize(torch.from_numpy(pred[origin])[None])
+                    pred[name] = restore(unit[0], spec, c.sigma, c.mu).numpy()
             return clouds["reference"], pred
 
-        p5.evaluate_models(regions, predict, folder, {"seed": seed, "training": [c.key for c in cells]})
+        p5.evaluate_models(regions, predict, folder, {"seed": seed, "training": [c.key for c in cells],
+                                                     "calibration_study": calibration_study})
     stats = checked(folder, seed, cells, regions, names)
-    record(f"dp_metrics_{seed}", {z: {a: metric(stats, a, z) for a in names}
-                                  for z in (MU, INSIDE, "sigma_extrap", "corner")})
+    tag = "moments_dp_metrics" if calibration_study else "dp_metrics"
+    record(f"{tag}_{seed}", {z: {a: metric(stats, a, z) for a in names}
+                             for z in (MU, INSIDE, "sigma_extrap", "corner")})
     return stats
 
 
