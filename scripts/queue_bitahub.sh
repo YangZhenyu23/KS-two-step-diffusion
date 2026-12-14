@@ -4,7 +4,7 @@ set -euo pipefail
 cd /root/ks-work/KS-two-step-diffusion
 rev=${1:?required Git revision}
 stage=${2:-followup}
-[[ "$stage" == followup || "$stage" == moments || "$stage" == confirm ]] || exit 2
+[[ "$stage" == followup || "$stage" == moments || "$stage" == confirm || "$stage" == overnight ]] || exit 2
 [[ "$rev" =~ ^[0-9a-f]{40}$ ]]
 [[ "$(git rev-parse "$rev^{commit}")" = "$rev" ]]
 base=results/fullscale

@@ -7,6 +7,7 @@ import numpy as np
 from scripts import cloud_confirm as confirm
 from scripts import cloud_followup as run
 from scripts import cloud_moments as moments
+from scripts import cloud_overnight as overnight
 from scripts.launch_research import followup_command
 
 
@@ -76,6 +77,7 @@ class Moments(unittest.TestCase):
         self.assertTrue(followup_command(rev).strip().endswith(rev + " followup"))
         self.assertTrue(followup_command(rev, moments=True).strip().endswith(rev + " moments"))
         self.assertTrue(followup_command(rev, confirm=True).strip().endswith(rev + " confirm"))
+        self.assertTrue(followup_command(rev, overnight=True).strip().endswith(rev + " overnight"))
 
 
 class Confirm(unittest.TestCase):
@@ -94,6 +96,37 @@ class Confirm(unittest.TestCase):
         short = confirm.gate([.27, .27, .27], [.30, .30, .30])
         self.assertFalse(short["passed_confirm"])
         self.assertTrue(short["passed"])
+
+
+class Overnight(unittest.TestCase):
+    def test_designs_and_digest(self):
+        blind = overnight.blind_design()
+        self.assertEqual(len(blind), 24)
+        self.assertEqual(sum(r["representative"] for r in blind), 8)
+        self.assertEqual(len(overnight.boundary_design()), 16)
+        self.assertEqual(len(overnight.transfer_design()), 8)
+        self.assertEqual(len(overnight.manifest_digest()), 64)
+        all_init = [s for r in blind for s in r["init_seeds"]]
+        self.assertEqual(len(all_init), len(set(all_init)))
+
+    def test_coupled_integrator_matches_upstream(self):
+        import sys
+        from pathlib import Path
+        import torch
+        root = Path(__file__).resolve().parents[1]
+        up = str(root / "upstream" / "MF-DeepParticle" / "deepparticle")
+        if up not in sys.path:
+            sys.path.insert(0, up)
+        from training.protocol import simulate_original
+
+        rng = np.random.default_rng(123)
+        init = rng.normal(size=(20, 3)).astype(np.float64) * 0.5
+        np.random.seed(999)
+        ref = simulate_original(torch.from_numpy(init), 80.0, mu=2.5, dt=0.005, chunk=8, device="cpu").numpy().astype(np.float32)
+        np.random.seed(999)
+        noises = [np.random.normal(size=(20, 3)) for _ in range(4)]
+        got = overnight.simulate_with_noise(init, 80.0, 2.5, noises, dt=0.005, chunk=8, device="cpu")
+        np.testing.assert_allclose(got, ref, rtol=1e-6, atol=1e-6)
 
 
 if __name__ == "__main__":
