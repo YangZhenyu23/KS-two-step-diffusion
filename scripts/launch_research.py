@@ -5,6 +5,8 @@ The local process only packages code and frozen checkpoints. OpenSSH handles
 host verification and authentication; no password is read by this program.
 """
 import argparse
+import base64
+import hashlib
 import os
 import shlex
 import subprocess
@@ -171,21 +173,33 @@ exec /opt/conda/bin/python -u scripts/cloud_live.py --watch
 """
 
 
-def followup_command(revision, moments=False, confirm=False, overnight=False, round2=False):
+def followup_command(revision, moments=False, confirm=False, overnight=False, round2=False, round3=False):
     # Fetch into the object database, but leave the active checkout and worker
     # untouched. Only the pinned queue script runs before the GPU lock releases.
-    stage = ("round2" if round2 else "overnight" if overnight else "confirm" if confirm
+    stage = ("round3" if round3 else "round2" if round2 else "overnight" if overnight else "confirm" if confirm
              else "moments" if moments else "followup")
+    # Transfer only round-two metrics in the same authenticated session as the launch.
+    archive = """
+(
+    set -o pipefail
+    cd results/fullscale/sensitivity_experiment/p5_extrapolation_v1/round2_v1
+    test -s round2_finished.json
+    printf 'KS_ARCHIVE: '
+    tar -czf - -- *.json factorial36/detail.csv blind24/detail.csv grid155/detail.csv coupled8/detail.csv | base64 -w0
+    echo
+)
+""" if round3 else ""
     return f"""set -eu
 cd /root/ks-work/KS-two-step-diffusion
 export GIT_TERMINAL_PROMPT=0
 git fetch --no-tags https://github.com/{REPOSITORY}.git {BRANCH}
 test "$(git rev-parse FETCH_HEAD)" = {revision}
+{archive}
 git show {revision}:scripts/queue_bitahub.sh | bash -s -- {revision} {stage}
 """
 
 
-def live(revision, p5=False, followup=False, moments=False, confirm=False, overnight=False, round2=False):
+def live(revision, p5=False, followup=False, moments=False, confirm=False, overnight=False, round2=False, round3=False):
     published = subprocess.check_output(
         ["gh", "api", f"repos/{REPOSITORY}/commits/{BRANCH}", "--jq", ".sha"],
         cwd=ROOT, text=True).strip()
@@ -195,8 +209,8 @@ def live(revision, p5=False, followup=False, moments=False, confirm=False, overn
     env.pop("SSH_ASKPASS", None)
     env["SSH_ASKPASS_REQUIRE"] = "never"
     print(f"GitHub {revision[:12]} | Ubuntu GPU | Ctrl+C disconnects the monitor only", flush=True)
-    remote = (followup_command(revision, moments, confirm, overnight, round2)
-              if followup or moments or confirm or overnight or round2 else live_command(revision, p5))
+    remote = (followup_command(revision, moments, confirm, overnight, round2, round3)
+              if followup or moments or confirm or overnight or round2 or round3 else live_command(revision, p5))
     command = ["ssh", "-T", *OPTIONS, "-o", "ServerAliveInterval=30",
                "-p", "42087", HOST, remote]
     # Only remote stdout is mirrored. SSH prompts stay on the interactive tty.
@@ -211,11 +225,19 @@ def live(revision, p5=False, followup=False, moments=False, confirm=False, overn
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-overnight.log"
     if round2:
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-round2.log"
+    if round3:
+        monitor = Path(tempfile.gettempdir()) / "ks-bitahub-round3.log"
     print(f"Monitor: {monitor}", flush=True)
     with monitor.open("w", encoding="utf-8") as log:
         with subprocess.Popen(command, env=env, stdout=subprocess.PIPE,
                               text=True, encoding="utf-8", errors="replace") as session:
             for line in session.stdout:
+                if round3 and line.startswith("KS_ARCHIVE: "):
+                    raw = base64.b64decode(line.split(": ", 1)[1].strip(), validate=True)
+                    sha = hashlib.sha256(raw).hexdigest()
+                    dest = monitor.with_name(f"ks-round2-{sha[:12]}.tar.gz")
+                    dest.write_bytes(raw)
+                    line = f"KS_BACKUP: {dest} bytes={len(raw)} sha256={sha}\n"
                 print(line, end="", flush=True)
                 log.write(line)
                 log.flush()
@@ -234,8 +256,11 @@ def main():
     action.add_argument("--confirm", action="store_true", help="simulate the 15 planned off-grid clouds and score the locked calibration")
     action.add_argument("--overnight", action="store_true", help="queue the overnight P8/P5-F/P7/P6 completion pipeline")
     action.add_argument("--round2", action="store_true", help="queue frozen-model ablations, coupled checks and 36 new cells")
+    action.add_argument("--round3", action="store_true", help="archive round2 metrics and queue T1-T4 only")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if args.round3:
+        return live(revision, round3=True)
     if args.live or args.p5 or args.followup or args.moments or args.confirm or args.overnight or args.round2:
         return live(revision, args.p5, args.followup, args.moments, args.confirm, args.overnight, args.round2)
     archive = subprocess.check_output(["git", "archive", "--format=tar", revision, "--", *FILES],

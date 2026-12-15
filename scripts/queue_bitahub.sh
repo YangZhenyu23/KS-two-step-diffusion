@@ -4,7 +4,10 @@ set -euo pipefail
 cd /root/ks-work/KS-two-step-diffusion
 rev=${1:?required Git revision}
 stage=${2:-followup}
-[[ "$stage" == followup || "$stage" == moments || "$stage" == confirm || "$stage" == overnight || "$stage" == round2 ]] || exit 2
+case "$stage" in
+    followup|moments|confirm|overnight|round2|round3) ;;
+    *) exit 2 ;;
+esac
 [[ "$rev" =~ ^[0-9a-f]{40}$ ]]
 [[ "$(git rev-parse "$rev^{commit}")" = "$rev" ]]
 base=results/fullscale
@@ -35,8 +38,11 @@ nohup bash -c '
         results/fullscale/extrapolation/summary_s88.json
     echo "KS_SYNCED: $rev"
     "$py" -m unittest -v scripts.test_cloud_followup
-    if [[ "$stage" == round2 ]]; then
+    if [[ "$stage" == round2 || "$stage" == round3 ]]; then
         "$py" -m unittest -v scripts.test_round2
+    fi
+    if [[ "$stage" == round3 ]]; then
+        "$py" -m unittest -v scripts.test_round3
     fi
     "$py" -u "scripts/cloud_${stage}.py" --execute
     echo "KS_COMPLETE: $stage analysis saved"
