@@ -171,10 +171,10 @@ exec /opt/conda/bin/python -u scripts/cloud_live.py --watch
 """
 
 
-def followup_command(revision, moments=False, confirm=False, overnight=False):
+def followup_command(revision, moments=False, confirm=False, overnight=False, round2=False):
     # Fetch into the object database, but leave the active checkout and worker
     # untouched. Only the pinned queue script runs before the GPU lock releases.
-    stage = ("overnight" if overnight else "confirm" if confirm
+    stage = ("round2" if round2 else "overnight" if overnight else "confirm" if confirm
              else "moments" if moments else "followup")
     return f"""set -eu
 cd /root/ks-work/KS-two-step-diffusion
@@ -185,7 +185,7 @@ git show {revision}:scripts/queue_bitahub.sh | bash -s -- {revision} {stage}
 """
 
 
-def live(revision, p5=False, followup=False, moments=False, confirm=False, overnight=False):
+def live(revision, p5=False, followup=False, moments=False, confirm=False, overnight=False, round2=False):
     published = subprocess.check_output(
         ["gh", "api", f"repos/{REPOSITORY}/commits/{BRANCH}", "--jq", ".sha"],
         cwd=ROOT, text=True).strip()
@@ -195,8 +195,8 @@ def live(revision, p5=False, followup=False, moments=False, confirm=False, overn
     env.pop("SSH_ASKPASS", None)
     env["SSH_ASKPASS_REQUIRE"] = "never"
     print(f"GitHub {revision[:12]} | Ubuntu GPU | Ctrl+C disconnects the monitor only", flush=True)
-    remote = (followup_command(revision, moments, confirm, overnight)
-              if followup or moments or confirm or overnight else live_command(revision, p5))
+    remote = (followup_command(revision, moments, confirm, overnight, round2)
+              if followup or moments or confirm or overnight or round2 else live_command(revision, p5))
     command = ["ssh", "-T", *OPTIONS, "-o", "ServerAliveInterval=30",
                "-p", "42087", HOST, remote]
     # Only remote stdout is mirrored. SSH prompts stay on the interactive tty.
@@ -209,6 +209,8 @@ def live(revision, p5=False, followup=False, moments=False, confirm=False, overn
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-confirm.log"
     if overnight:
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-overnight.log"
+    if round2:
+        monitor = Path(tempfile.gettempdir()) / "ks-bitahub-round2.log"
     print(f"Monitor: {monitor}", flush=True)
     with monitor.open("w", encoding="utf-8") as log:
         with subprocess.Popen(command, env=env, stdout=subprocess.PIPE,
@@ -231,10 +233,11 @@ def main():
     action.add_argument("--moments", action="store_true", help="queue post-P5 calibration and DP controls")
     action.add_argument("--confirm", action="store_true", help="simulate the 15 planned off-grid clouds and score the locked calibration")
     action.add_argument("--overnight", action="store_true", help="queue the overnight P8/P5-F/P7/P6 completion pipeline")
+    action.add_argument("--round2", action="store_true", help="queue frozen-model ablations, coupled checks and 36 new cells")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    if args.live or args.p5 or args.followup or args.moments or args.confirm or args.overnight:
-        return live(revision, args.p5, args.followup, args.moments, args.confirm, args.overnight)
+    if args.live or args.p5 or args.followup or args.moments or args.confirm or args.overnight or args.round2:
+        return live(revision, args.p5, args.followup, args.moments, args.confirm, args.overnight, args.round2)
     archive = subprocess.check_output(["git", "archive", "--format=tar", revision, "--", *FILES],
                                       cwd=ROOT)
     print(f"HEAD {revision}: {len(archive)} bytes; launch={args.launch}", flush=True)
