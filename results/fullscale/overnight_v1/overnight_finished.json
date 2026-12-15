@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "elapsed_hours": 11.5,
+  "design_sha256": "bfaab71f866d222e624f07ea2563b3ceeed405a69b2d88ae0455d8287ad895b6",
+  "stages": [
+    "S1_five_seed_mf",
+    "S2_width112",
+    "S3_simulations_80",
+    "S4_p7_analysis",
+    "S5_physical_dp_3seed",
+    "S6_unit_dp_3seed"
+  ]
+}

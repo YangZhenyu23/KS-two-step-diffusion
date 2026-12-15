@@ -1,0 +1,16 @@
+{
+  "floor_region_mean": {
+    "interpolation": 0.0657476391031553,
+    "sigma_extrap": 0.07113524126529493,
+    "mu_extrap": 0.10341811213117863,
+    "corner": 0.1061320371982853
+  },
+  "floor_all_mean": 0.08660825742447857,
+  "halfstep_region_mean": {
+    "interpolation": 0.05145977488549021,
+    "sigma_extrap": 0.07627229586628365,
+    "mu_extrap": 0.10258132204972992,
+    "corner": 0.16004859396005977
+  },
+  "halfstep_all_mean": 0.09759049669039088
+}

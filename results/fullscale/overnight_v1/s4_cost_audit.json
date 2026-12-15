@@ -1,0 +1,29 @@
+{
+  "n_particles": 100000,
+  "gpu_sim_median_seconds": 19.495,
+  "mf_train_seconds": 487.0636993441731,
+  "timings": {
+    "direct_1step": {
+      "median_ms": 1.606140285730362,
+      "peak_vram_mib": 166.3505859375
+    },
+    "direct_2step": {
+      "median_ms": 2.268213778734207,
+      "peak_vram_mib": 166.73193359375
+    },
+    "calibrated_1step": {
+      "median_ms": 3.7433113902807236,
+      "peak_vram_mib": 166.3505859375
+    },
+    "calibrated_2step": {
+      "median_ms": 4.473707638680935,
+      "peak_vram_mib": 166.73193359375
+    },
+    "mf_plus_dp": {
+      "median_ms": 3.5284003242850304,
+      "peak_vram_mib": 188.09228515625
+    }
+  },
+  "speedup_calibrated_vs_sim": 5207.955728881536,
+  "amortization_queries_mf_only": 24.98882997261038
+}

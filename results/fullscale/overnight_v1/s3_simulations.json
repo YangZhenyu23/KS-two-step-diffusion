@@ -1,0 +1,8 @@
+{
+  "design_sha256": "bfaab71f866d222e624f07ea2563b3ceeed405a69b2d88ae0455d8287ad895b6",
+  "n_blind_clouds": 48,
+  "n_halfstep_pairs": 8,
+  "n_boundary_clouds": 16,
+  "n_transfer_clouds": 8,
+  "median_sim_seconds": 19.495
+}

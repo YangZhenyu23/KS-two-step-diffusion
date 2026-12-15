@@ -1,0 +1,4070 @@
+{
+  "summary": {
+    "hist_12": {
+      "interpolation": {
+        "direct": 0.10690550964778238,
+        "direct_two": 0.09713864732139403,
+        "calibrated": 0.0952436159895003,
+        "calibrated_two": 0.08351050910612479
+      },
+      "sigma_extrap": {
+        "direct": 0.18964359849515186,
+        "direct_two": 0.1801678654123484,
+        "calibrated": 0.12980257603317827,
+        "calibrated_two": 0.12142726147898346
+      },
+      "mu_extrap": {
+        "direct": 0.2504417660363433,
+        "direct_two": 0.23611975764438323,
+        "calibrated": 0.2210731153692598,
+        "calibrated_two": 0.20753827867606298
+      },
+      "corner": {
+        "direct": 0.2906373267691275,
+        "direct_two": 0.27472840282991823,
+        "calibrated": 0.2864156863287885,
+        "calibrated_two": 0.27524192500789546
+      },
+      "all": {
+        "direct": 0.20940705023710127,
+        "direct_two": 0.19703866830201097,
+        "calibrated": 0.18313374843018174,
+        "calibrated_two": 0.1719294935672667
+      }
+    },
+    "hist_16": {
+      "interpolation": {
+        "direct": 0.09532374165778072,
+        "direct_two": 0.08612903645735037,
+        "calibrated": 0.08590809599502484,
+        "calibrated_two": 0.0757066970190454
+      },
+      "sigma_extrap": {
+        "direct": 0.16628761554665042,
+        "direct_two": 0.1571174138593453,
+        "calibrated": 0.11515392725547564,
+        "calibrated_two": 0.10668386519731436
+      },
+      "mu_extrap": {
+        "direct": 0.22003437401831402,
+        "direct_two": 0.20879320245729416,
+        "calibrated": 0.19473259831623915,
+        "calibrated_two": 0.1842811486389869
+      },
+      "corner": {
+        "direct": 0.25535228332989385,
+        "direct_two": 0.24024916076481795,
+        "calibrated": 0.2526120277998995,
+        "calibrated_two": 0.24158739189978853
+      },
+      "all": {
+        "direct": 0.18424950363815976,
+        "direct_two": 0.17307220338470194,
+        "calibrated": 0.1621016623416598,
+        "calibrated_two": 0.1520647756887838
+      }
+    },
+    "hist_24": {
+      "interpolation": {
+        "direct": 0.08005726524643261,
+        "direct_two": 0.07262702049014368,
+        "calibrated": 0.07324981947200433,
+        "calibrated_two": 0.06560238767554227
+      },
+      "sigma_extrap": {
+        "direct": 0.13895198552662627,
+        "direct_two": 0.1307728864571661,
+        "calibrated": 0.09790101494854565,
+        "calibrated_two": 0.0908276797182328
+      },
+      "mu_extrap": {
+        "direct": 0.1856696599542368,
+        "direct_two": 0.1757702982802342,
+        "calibrated": 0.16449967591393758,
+        "calibrated_two": 0.15532586144897162
+      },
+      "corner": {
+        "direct": 0.21620125916880814,
+        "direct_two": 0.20290175499126328,
+        "calibrated": 0.21007826915605912,
+        "calibrated_two": 0.20131579538215427
+      },
+      "all": {
+        "direct": 0.15522004247402596,
+        "direct_two": 0.1455179900547018,
+        "calibrated": 0.13643219487263666,
+        "calibrated_two": 0.12826793105622522
+      }
+    },
+    "particle_m5000": {
+      "interpolation": {
+        "direct": 0.11698858024183363,
+        "direct_two": 0.11378151027499582,
+        "calibrated": 0.11384094062801199,
+        "calibrated_two": 0.1117566252899058
+      },
+      "sigma_extrap": {
+        "direct": 0.15352182423077124,
+        "direct_two": 0.1469047789560907,
+        "calibrated": 0.13152923313340978,
+        "calibrated_two": 0.12727496357027085
+      },
+      "mu_extrap": {
+        "direct": 0.19944279750289692,
+        "direct_two": 0.193830203035576,
+        "calibrated": 0.19261301054000693,
+        "calibrated_two": 0.18845137983709911
+      },
+      "corner": {
+        "direct": 0.22237654119399353,
+        "direct_two": 0.21426873755841272,
+        "calibrated": 0.22148642129984528,
+        "calibrated_two": 0.21615959320912345
+      },
+      "all": {
+        "direct": 0.1730824357923738,
+        "direct_two": 0.16719630745626882,
+        "calibrated": 0.1648674014003185,
+        "calibrated_two": 0.16091064047659978
+      }
+    }
+  },
+  "rows": [
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.08130003242562998
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.08366576132273336
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.06859370967295024
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.06429000449994651
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.07265014966833278
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.07412619849156077
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.06231788176058135
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.058958785585558865
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.06060791575149576
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.06087166888679712
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.05391183188485368
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.0512582360795437
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.10250996908486944,
+      "w2_std": 0.0030240758271317895
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.10139082296092537,
+      "w2_std": 0.003473360173457894
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.10009017610440603,
+      "w2_std": 0.00332052146594387
+    },
+    {
+      "seed": 88,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.09895825875700372,
+      "w2_std": 0.0034119815060709977
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.14471394739175877
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.12443592891866298
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.13097770952874946
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.11426986919841713
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.12842008586177583
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.10988976223291859
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.11682074533167956
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.10160281108849813
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.1068251327826434
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.09264930153802796
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.09763300816402652
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.08624670967846541
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.1389884042630424,
+      "w2_std": 0.011304483600658414
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.13420781851319938,
+      "w2_std": 0.007737485807532004
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.13365144244396832,
+      "w2_std": 0.007801157318814182
+    },
+    {
+      "seed": 88,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.13136397066866415,
+      "w2_std": 0.00690614531242234
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.12566368639396047
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.12374515370181184
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.08514362744879402
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.08463199373960117
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.11051940433665533
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.10829813466411621
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.07523992508148397
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.07410433905804595
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.09102531726384626
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.08899329723294108
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.06544130088203591
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.06475159725274425
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.11007812376498967,
+      "w2_std": 0.0018452968321819386
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.1101426570501574,
+      "w2_std": 0.0015864295439674753
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.10772083996656369,
+      "w2_std": 0.002416047458162828
+    },
+    {
+      "seed": 88,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.1074618165437319,
+      "w2_std": 0.0026200048480553824
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.26943266950997086
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.2419750486146342
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.1749696963656052
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.17938055171815476
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.23424146377146843
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.2108470023145861
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.15454640751585974
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.1560435074603589
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.19323968581676235
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.1752626097031183
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.1294036885754594
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.13054437335983768
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.1937835012393463,
+      "w2_std": 0.0050388468264183405
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.17851201081386972,
+      "w2_std": 0.004434894629506729
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.15134831284174852,
+      "w2_std": 0.004470825213674006
+    },
+    {
+      "seed": 88,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.1515542164681177,
+      "w2_std": 0.00461473717984663
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.16989076435818498
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.15475822519846272
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.16984351835862355
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.16031772712088677
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.147457447941131
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.13758364424986194
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.1487726553340553
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.1418127473523013
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.126005470084316
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.1177086772307322
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.12524455174194762
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.119133575372078
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.1635853911508798,
+      "w2_std": 0.0026504142998184017
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.1613696573381327,
+      "w2_std": 0.0021542634724467267
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.16369631552140737,
+      "w2_std": 0.0029617021324335334
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.16151674930436236,
+      "w2_std": 0.002002215248382851
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.3198505779297591
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.3190037170561897
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.3072120701934513
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.29334076582646695
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.28251414496556077
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.2796720462045357
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.27009491593132356
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.25797058229566594
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.237091534812168
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.2330481262496597
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.22728345114201176
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.2151714547747893
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.2270884741277335,
+      "w2_std": 0.003953223347944197
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.21776721561974446,
+      "w2_std": 0.0034271705485806837
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.22807483862720276,
+      "w2_std": 0.007399606759473099
+    },
+    {
+      "seed": 88,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.21648858436278764,
+      "w2_std": 0.007151266606784774
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.2137341501386036
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.1930398640705893
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.2365849546907502
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.21959398287932821
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.188841457851124
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.1702588507278914
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.20834732322135413
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.19291524942846472
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.15831663452457323
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.14455333213916363
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.1727641287940143
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.15989459661579383
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.18585109952756565,
+      "w2_std": 0.00466153230001746
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.18181639160925067,
+      "w2_std": 0.004661611048529476
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.19315274445637823,
+      "w2_std": 0.005894207538236536
+    },
+    {
+      "seed": 88,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.18738051134224742,
+      "w2_std": 0.0065792383711943065
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.3515431769940662
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.3148129968086065
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.3744070772698964
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.36040265144955963
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.30860464472828175
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.2742562132423797
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.3292990585427305
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.314413899762775
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.261576043440215
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.23367874747275688
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.27668394827559045
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.26464334197252665
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.2546484124603612,
+      "w2_std": 0.008928155270378851
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.23729097489275075,
+      "w2_std": 0.007180671191741498
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.27175522664154456,
+      "w2_std": 0.003090502986103382
+    },
+    {
+      "seed": 88,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.2637852696537056,
+      "w2_std": 0.00044296228691205914
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.08264598797876571
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.07954839562698322
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.06661301770882035
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.06351159994709278
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.0728828633439733
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.0697579651814178
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.06152954643859795
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.05799423644403777
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.06114129578532279
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.05839995061322043
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.05360056521446079
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.05080916614060964
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.09658733784479347,
+      "w2_std": 0.0016285278860853946
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.09493841330430774,
+      "w2_std": 0.0015927824532547571
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.09532089177475277,
+      "w2_std": 0.0010071254878328505
+    },
+    {
+      "seed": 89,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.0937660674982043,
+      "w2_std": 0.0009930154407645352
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.14665840224284254
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.11786773911597265
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.12763094530251087
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.09859059854639039
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.12823072030932378
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.10263300029102877
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.11392654149475309
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.08960329887666806
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.10665333504718702
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.0877161186032008
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.09570991264455818
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.07783487435145618
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.1385873395982654,
+      "w2_std": 0.006258122191673641
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.1302269637116882,
+      "w2_std": 0.0057543284299238565
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.13160820516358143,
+      "w2_std": 0.0034919406826050114
+    },
+    {
+      "seed": 89,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.1270042600821137,
+      "w2_std": 0.0035262187685013466
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.15087062972172002
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.1563663585325682
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.09339489347196142
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.09594672477162297
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.13112587812988002
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.13594635456390053
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.08241266855851269
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.08321801400444083
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.10789493954506024
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.11183710462657093
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.07066312322857989
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.07076188619301788
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.12441011005061725,
+      "w2_std": 0.011598601054080573
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.1271084281264859,
+      "w2_std": 0.012161144929401095
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.10887271947703607,
+      "w2_std": 0.004153873149158778
+    },
+    {
+      "seed": 89,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.10800920633916013,
+      "w2_std": 0.0038955557162187577
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.2941671220224219
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.28181788394527746
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.1794676635212254
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.15053541127086573
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.2569576734801808
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.24480341848726458
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.15764508941747843
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.13117885485626374
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.21640850142079188
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.20400405771179167
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.13397535081638148
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.10981904290070897
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.21440364533977985,
+      "w2_std": 0.0033041847208111876
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.19996775333418437,
+      "w2_std": 0.00394420823117402
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.1613871273744478,
+      "w2_std": 0.0035586476760283477
+    },
+    {
+      "seed": 89,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.1437426601399514,
+      "w2_std": 0.00309581273234045
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.17016168329356177
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.13731849644323088
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.15423647941610696
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.13372528251778398
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.14882690326352868
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.1218486679338853
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.13815308379348826
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.12232971813162911
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.12783220039806956
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.10801435994251389
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.11896084015574886
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.10636240256776211
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.15898686992190011,
+      "w2_std": 0.00516546238711161
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.15621182823174298,
+      "w2_std": 0.005148195970151767
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.1583274376988632,
+      "w2_std": 0.005122355269443039
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.15582625428585842,
+      "w2_std": 0.0051996164415716245
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.32276028166319415
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.30422407696831
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.2884865187698024
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.2709137605732264
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.28571048946301125
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.2718378052024619
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.25242728013095317
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.238978892265481
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.23977042272963958
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.2269553233939568
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.21112000753392313
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.19928097103894413
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.23189947229337896,
+      "w2_std": 0.003238589069979955
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.22276857190295637,
+      "w2_std": 0.003605216646538898
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.22314253008555648,
+      "w2_std": 0.0026600116277821187
+    },
+    {
+      "seed": 89,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.21747806896918434,
+      "w2_std": 0.001765250362271331
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.21966119078543933
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.21814357226630868
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.21258190178718156
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.19959308776898016
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.191714699366612
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.19069550369394428
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.1871340593905557
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.17631505732952815
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.16106777458416058
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.16002620663068196
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.1574975604427693
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.14766030381626757
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.1813669086388031,
+      "w2_std": 0.002936933173826811
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.18444866044738353,
+      "w2_std": 0.004037311246223461
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.1766633522935008,
+      "w2_std": 0.0011865135916949228
+    },
+    {
+      "seed": 89,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.1720230004460702,
+      "w2_std": 0.0014475364755573274
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.3457842345189948
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.3589045199251372
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.3372846904252812
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.32998958599652584
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.304213193414389
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.3141860148577543
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.297789228792905
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.29004884283705246
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.2613352710235719
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.26695029529499525
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.2466769423609037
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.24094611913686903
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.24877526986534293,
+      "w2_std": 0.0025217352419861267
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.25005340476815896,
+      "w2_std": 0.005097668851784137
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.25040684757336135,
+      "w2_std": 0.0040043233515458364
+    },
+    {
+      "seed": 89,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.24547979770253023,
+      "w2_std": 0.004038634729465488
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.06631104209564835
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.06616103709635256
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.06559020693323248
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.05935599139517392
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.06094077029805884
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.06036007356284169
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.06012880574290379
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.055523863098526825
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.05296652674999912
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.051967032616964934
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.05246796581540824
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.04919808550814106
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.0957059151816936,
+      "w2_std": 0.0005771093785272886
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.09433803218468166,
+      "w2_std": 0.000604542505410295
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.09527618606450615,
+      "w2_std": 0.0015269644471334767
+    },
+    {
+      "seed": 90,
+      "key": "b_int1_s55_m0p32",
+      "region": "interpolation",
+      "sigma": 55.0,
+      "mu": 0.32,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.09418468507099594,
+      "w2_std": 0.0014818208135925837
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.11980364575204892
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.11115302184765932
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.11205610679073844
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.101044991049728
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.10881786046521978
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.10000721898433468
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.10072505520163333
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.09055718702098271
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.09214938536194754
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.08415805068265082
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.08617563310871862
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.07826725429503764
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.12955251547833746,
+      "w2_std": 0.00043206755992905024
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.12758701097517258,
+      "w2_std": 0.0013129297566745416
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.12709874221685724,
+      "w2_std": 0.001363622472215519
+    },
+    {
+      "seed": 90,
+      "key": "b_int4_s135_m2p05",
+      "region": "interpolation",
+      "sigma": 135.0,
+      "mu": 2.05,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.1252625096624529,
+      "w2_std": 0.0007795349920925147
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.08551829756915233
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.09131548906442863
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.08503644712242361
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.07783883734836876
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.07777911035285699
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.07981497847938479
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.07755841818795095
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.07081835011739848
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.06654931554072575
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.06738869414481953
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.0660135061430671
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.06087397675913894
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.10641823881354806,
+      "w2_std": 0.0007855855480661342
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.10584439458681731,
+      "w2_std": 0.002015590030278338
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.10641599165759506,
+      "w2_std": 0.0006237564979082917
+    },
+    {
+      "seed": 90,
+      "key": "b_sig1_s165_m0p5",
+      "region": "sigma_extrap",
+      "sigma": 165.0,
+      "mu": 0.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.10462219056991838,
+      "w2_std": 0.0008082133468866859
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.21220918575368544
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.18578725861537013
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.16080312826906012
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.14023005002528727
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.18710216320886094
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.1629945946468195
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.143521054771568
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.1247401256873783
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.15859415357257128
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.13715155532375503
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.12190912004575016
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.10821520184394909
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.17203732617634623,
+      "w2_std": 0.01565114512390838
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.15985342982502956,
+      "w2_std": 0.014326151749681406
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.1534304074830675,
+      "w2_std": 0.0059705581773700465
+    },
+    {
+      "seed": 90,
+      "key": "b_sig4_s192_m2p2",
+      "region": "sigma_extrap",
+      "sigma": 192.0,
+      "mu": 2.2,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.14825969136074554,
+      "w2_std": 0.00727139644892856
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.16541721644995172
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.15783123653548672
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.13528769782516015
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.12578651580567451
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.14344952289276158
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.13880790974897533
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.12095630067443221
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.1117566488059757
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.1217606569887034
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.11694110848746263
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.10565771277983024
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.09859582078662084
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.1601817217845429,
+      "w2_std": 0.002433508424646521
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.15951652652111084,
+      "w2_std": 0.0029509946410556658
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.15620575465789077,
+      "w2_std": 0.0005325649789866225
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_1_s45_m5p6",
+      "region": "mu_extrap",
+      "sigma": 45.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.15542793203430808,
+      "w2_std": 0.0013888819966477854
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.35457007252340833
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.34358279366461936
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.27137240765241466
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.26114562021233917
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.31224773558389074
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.3030091414040447
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.23799135403318253
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.23283830298286826
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.26155767471252417
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.2519541943770799
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.19873149213016378
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.19341094415363524
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.2549148557389462,
+      "w2_std": 0.007022600887751708
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.2453474185997687,
+      "w2_std": 0.006407732977476407
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.22623118664912112,
+      "w2_std": 0.006579582145162852
+    },
+    {
+      "seed": 90,
+      "key": "b_mu_4_s125_m9p5",
+      "region": "mu_extrap",
+      "sigma": 125.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.2239706900660938,
+      "w2_std": 0.005854663404664063
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.21109555743470818
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.19326331973936528
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.211483101608895
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.20320510421024954
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.18897663723135594
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.1712247103968305
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.18898019479290962
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.17900368555056514
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.15771866192401518
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.14291375991833818
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.15619994408385748
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.14982003081957215
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.17898959517076976,
+      "w2_std": 0.0015123536329685184
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.1719199529248412,
+      "w2_std": 0.0010374869189682702
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.17919621697129032,
+      "w2_std": 0.0034398868726753374
+    },
+    {
+      "seed": 90,
+      "key": "b_cor1_s165_m5p6",
+      "region": "corner",
+      "sigma": 165.0,
+      "mu": 5.6,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.17445309215536106,
+      "w2_std": 0.0038778291546764307
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_12",
+      "w2": 0.40200565074295297
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_12",
+      "w2": 0.37020614416950265
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_12",
+      "w2": 0.3461523921907266
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_12",
+      "w2": 0.3386671377427292
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_16",
+      "w2": 0.34976306738760055
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_16",
+      "w2": 0.32087367167010755
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_16",
+      "w2": 0.3041223020589421
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_16",
+      "w2": 0.29682761649034584
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "hist_24",
+      "w2": 0.2971931695163131
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "hist_24",
+      "w2": 0.2692881884916437
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "hist_24",
+      "w2": 0.25064709097921944
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "hist_24",
+      "w2": 0.24493037993189642
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct",
+      "metric": "particle_m5000",
+      "w2": 0.2846279615011184,
+      "w2_std": 0.02209437008172932
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "direct_two",
+      "metric": "particle_m5000",
+      "w2": 0.26008304070809124,
+      "w2_std": 0.019769938208850354
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated",
+      "metric": "particle_m5000",
+      "w2": 0.2577441398629962,
+      "w2_std": 0.010363644566049511
+    },
+    {
+      "seed": 90,
+      "key": "b_cor4_s192_m9p5",
+      "region": "corner",
+      "sigma": 192.0,
+      "mu": 9.5,
+      "model": "calibrated_two",
+      "metric": "particle_m5000",
+      "w2": 0.2538358879548262,
+      "w2_std": 0.01019959575809292
+    }
+  ]
+}
