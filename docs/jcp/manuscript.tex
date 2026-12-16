@@ -30,7 +30,8 @@
 How should a particle map use shear and diffusivity to predict a terminal
 distribution outside its training range? We study a three-dimensional
 Keller--Segel benchmark whose regularized pair force is repulsive beyond
-the regularization length. A MeanFlow map learns from 45 parameter pairs.
+the regularization length. An interacting particle method supplies the
+reference distributions for training a MeanFlow map on 45 parameter pairs.
 A regression fitted to the same clouds translates and rescales its output
 using the predicted centroid and radius. On 36 new pairs with two
 simulations each and five training seeds, calibration reduces the mean
@@ -56,23 +57,36 @@ Optimal transport \sep Parameter extrapolation \sep Moment calibration
 \end{frontmatter}
 
 \section{Introduction}
-In a laminar flow the axial displacement of a particle depends on the
-transverse positions it visits. Increasing the shear amplitude multiplies
-the local velocity, whereas increasing diffusivity also changes how often
-particles sample the fastest part of the flow. A map that predicts a
-terminal cloud at a new shear rate may therefore require a different
-correction when the diffusivity changes as well.
+Keller and Segel introduced their chemotaxis model to describe how cells
+aggregate in response to a chemical signal \cite{ks70,ks71}. Diffusion
+spreads the cells, while motion up the concentration gradient draws
+them together. A background flow redistributes the cells and changes
+the signal they encounter. In attractive Keller--Segel (KS) systems,
+mixing and shear can suppress blow-up under suitable hypotheses
+\cite{mix,shear}.
 
-The classical Keller--Segel equations model aggregation driven by
-chemotaxis \cite{ks70,ks71}. Results on mixing and shear in attractive
-systems illustrate how advection can alter aggregation \cite{mix,shear}.
-Particle and blob methods approximate nonlocal drift and diffusion by
-different regularizations and sampling procedures
-\cite{blob,randomblob,diffblob}. Here the target is a particular
-discrete simulator used in a learning benchmark \cite{twostep}. Its
-force convention matters: at large separation the force points outward.
-We evaluate the surrogate for that simulator, without transferring
-claims about aggregation or blow-up from the attractive equations.
+In the parabolic--elliptic model the signal adjusts instantaneously to
+the density. Eliminating it gives a nonlocal drift. Interacting particle
+methods approximate this drift by a sum of pair forces and represent
+diffusion by independent Brownian increments
+\cite{randomblob,ksdp}. Related blob methods regularize the interaction
+or the diffusion operator \cite{blob,diffblob}. A direct force sum costs
+$O(N^2)$ per step for $N$ particles. Repeating that calculation for
+many flow strengths and diffusivities motivates learning the terminal
+distribution from a limited set of particle simulations.
+
+We use the laminar benchmark of Shen et al.\ \cite[Sec.~4.1]{twostep}.
+Its force points outward at large separation, unlike classical attractive
+KS. Section~\ref{sec:ipm} spells out the sign convention and the
+particle method that supplies our numerical reference. We ask how well
+a map trained on that reference predicts new distributions, not whether
+the scheme approximates aggregation in the attractive model.
+
+The two parameters affect transport differently. Shear multiplies the
+axial velocity at a given position. Diffusivity changes the transverse
+positions a particle visits and hence its residence time in the fast
+core. A correction that works at a new shear amplitude may therefore
+fail when diffusivity also moves outside the training range.
 
 DeepParticle fits transport maps by minimizing a discrete Wasserstein
 distance on particle data \cite{dp,ksdp}. Bidirectional maps have also been
@@ -117,33 +131,77 @@ Forming products of the two parameters supplies no additional information,
 but changes the functions that are easy to fit. We test these products
 separately in the moment regression and at the network input.
 
-\section{Particle dynamics and frozen maps}
-\subsection{The numerical target}
-We use nondimensional coordinates, with $x$ along the flow and $(y,z)$
-transverse to it. The target is the terminal empirical measure of a
-regularized Keller--Segel particle scheme in $\R^3$, not an exact solution
-of the unregularized continuum equation. The initial distribution is
-uniform in the solid ball of radius $R_0=1$ centered at the origin. Set
-$f(X)=\exp(-y^2-z^2)$ for $X=(x,y,z)$, and let
+\section{From the KS equations to the particle reference}\label{sec:ipm}
+\subsection{Continuum equations and sign convention}
+Write $X=(x,y,z)\in\R^3$, $e_x=(1,0,0)^\top$ and
+$v_\sigma(X)=\sigma f(X)e_x$ with $f(X)=\exp(-y^2-z^2)$.
+The shear is divergence free since $f$ is independent of $x$.
+For comparison, the attractive parabolic--elliptic KS system without
+signal degradation in free space is
+\begin{equation}
+ \partial_t\rho+\nabla\!\cdot(\rho v_\sigma)
+ =\mu\Delta\rho-\chi\nabla\!\cdot(\rho\nabla c),\qquad
+ -\Delta c=\rho,\qquad c(X,t)\longrightarrow0\quad(\|X\|\to\infty).
+ \label{eq:ks}
+\end{equation}
+Here $\rho$ has unit mass, $c$ is the signal concentration, $\mu>0$
+is diffusivity and $\chi>0$ is the response strength. With
+$G(q)=1/(4\pi\|q\|)$, the fundamental solution of $-\Delta$ in three
+dimensions, $c=G*\rho$. Thus the drift $+\chi\nabla c$ points toward
+an isolated positive source.
+
+In contrast, the positive kernel and the plus sign on the right of
+\cite[Eq.~(13)]{twostep} give the benchmark equation
+\begin{equation}
+ \partial_t\rho+\nabla\!\cdot(\rho v_\sigma)
+ =\mu\Delta\rho+\chi\nabla\!\cdot\bigl(\rho\,(\nabla G*\rho)\bigr),
+ \qquad
+ \rho(X,0)=\frac{3}{4\pi R_0^3}\,\mathbf{1}_{\{\|X\|\le R_0\}} .
+ \label{eq:benchmark}
+\end{equation}
+Moving the nonlocal flux to the left gives the drift
+$v_\sigma-\chi\,\nabla G*\rho$. We use nondimensional coordinates
+and $R_0=1$ unless stated otherwise. The numerical reference below
+also changes the kernel near the origin.
+
+\subsection{Interacting particle method (IPM)}
+We follow the construction in \cite[Eqs.~(14)--(15)]{twostep},
+specifying which coordinate is differentiated. For
+$q=X_i-X_j$ we differentiate with respect to $X_i$ and use
 \begin{equation}
  K_\delta(q)=\frac{\|q\|}{4\pi(\|q\|^2+\delta^2)},\qquad
  \nabla K_\delta(q)=
  \frac{(\delta^2-\|q\|^2)q}{4\pi\|q\|(\|q\|^2+\delta^2)^2}
  \quad(q\ne0).
+ \label{eq:kernel}
 \end{equation}
-The implementation assigns zero force to coincident particles; the
-gradient has no direction-independent limit at the origin. For a time
-step $\tau$, shear amplitude $\sigma$ and diffusivity $\mu$, the update is
+Let $g_\delta=\nabla K_\delta$ off the origin and set $g_\delta(0)=0$
+by convention. The gradient has no direction-independent limit there.
+Replacing $\rho$ in the regularized drift by the empirical measure
+$\nu_t^N=N^{-1}\sum_{j=1}^N\delta_{X_j(t)}$ gives the particle system
+\begin{equation}
+ dX_i=\left[v_\sigma(X_i)-\frac{\chi}{N}
+   \sum_{j\ne i}g_\delta(X_i-X_j)\right]dt+\sqrt{2\mu}\,dB_i,
+ \quad i=1,\ldots,N .
+ \label{eq:ipm}
+\end{equation}
+The $X_i(0)$ are independent draws from the density in Eq.~\eqref{eq:benchmark}.
+The $B_i$ are independent standard Brownian motions in $\R^3$,
+independent of the initial sample. The covariance $2\mu I_3\,dt$
+gives the diffusion operator $\mu\Delta$ in Eq.~\eqref{eq:benchmark}.
+The factor $1/N$ is the mass of a particle, unchanged when its zero
+self-interaction is omitted.
+
+The implementation first integrates the shear exactly over one step
+of length $\tau$ with transverse positions fixed. It then takes an
+Euler--Maruyama step for interaction and diffusion:
 \begin{align}
  Y_i &= X_i^n+\tau\sigma f(X_i^n)e_x, \label{eq:shear}\\
- X_i^{n+1} &= Y_i-\frac{\chi\tau}{N}\sum_{j\ne i}\nabla K_\delta(Y_i-Y_j)
+ X_i^{n+1} &= Y_i-\frac{\chi\tau}{N}\sum_{j\ne i}g_\delta(Y_i-Y_j)
                 +\sqrt{2\mu\tau}\,Z_i^n. \label{eq:solver}
 \end{align}
-We follow the positive kernel in the laminar benchmark
-\cite[Sec.~4.1]{twostep} and specify the gradient convention of the
-MF-DeepParticle implementation: differentiation is with respect to the
-particle being advanced, with $q=Y_i-Y_j$. Writing $d=\|q\|>0$, the
-radial force component is
+Writing $q=Y_i-Y_j$ and $d=\|q\|>0$, the contribution of $j$ to
+the radial velocity of $i$ is
 \begin{equation}
  \frac{q}{d}\cdot\left[-\frac{\chi}{N}\nabla K_\delta(q)\right]
  =\frac{\chi(d^2-\delta^2)}{4\pi N(d^2+\delta^2)^2}.
@@ -159,14 +217,22 @@ $0.1$ and $0.2$, the updates agreed with the radial velocities
 $-96$, $0$ and $24$ in Eq.~\eqref{eq:radial} for $\chi=16\pi$.
 All surrogate comparisons retain the original sign.
 
-Here $Z_i^n$ are independent standard Gaussian vectors, $N=10^5$,
+Here $\sqrt{\tau}Z_i^n=B_i((n+1)\tau)-B_i(n\tau)$, so the $Z_i^n$
+are independent standard Gaussian vectors. We use $N=10^5$,
 $\chi=16\pi$, $\delta=0.1$, and $T=0.02$. The interaction is evaluated
 \emph{after} advection. The primary reference takes four steps of
 $\tau=0.005$. Pair forces are accumulated in double precision, in blocks
 of 256 target particles, and terminal coordinates are stored in single
 precision. Each step requires $O(N^2)$ pair evaluations.
+The IPM baseline is the discrete terminal law
+$P_{\sigma,\mu}^{N,\tau}=N^{-1}\sum_i\delta_{X_i^{T/\tau}}$.
+It supplies training targets and numerical references, not an exact
+solution of either continuum equation. The uncorrected learned baseline
+is a single MeanFlow evaluation. Shen et al.\ varied $\sigma$ at fixed
+diffusivity in this experiment; we vary both parameters.
 
-The odd force in Eq.~\eqref{eq:solver} cancels in the particle mean. Writing
+Each unordered pair contributes $g_\delta(q)+g_\delta(-q)=0$ to
+the force sum in Eq.~\eqref{eq:solver}. Writing
 $c^n=N^{-1}\sum_i X_i^n$ and using bars for averages over particles gives
 \begin{equation}
  c_x^{n+1}-c_x^n=\tau\sigma\,\overline{f(X^n)}
@@ -177,25 +243,35 @@ Thus even the mean axial displacement depends on transverse motion.
 The identity motivates a shear--diffusion interaction in the regression;
 it does not determine the sign of a fitted centroid error.
 
-\subsection{Generator and residual map}
+\subsection{Learning the terminal law}
 We follow the interval-velocity formulation of MeanFlow \cite{mf,twostep}.
-The artificial time direction runs from the initial particle $x_1$ at
-$t=1$ to its simulated endpoint $x_0$ at $t=0$. Training pairs use the
-same particle index. For $z_t=(1-t)x_0+t x_1$, $v=x_1-x_0$ and
+The interpolation time $t\in[0,1]$ below is distinct from physical time.
+In the notation of the implementation, $x_1=X_i^0$ and
+$x_0=X_i^{T/\tau}$ share a particle index. The 45 training conditions
+share one initial sample and use separate noise draws. At prediction
+time we seek the terminal law, not the individual Brownian paths.
+For $z_t=(1-t)x_0+t x_1$, $v=x_1-x_0$ and
 $p=(\log_{10}\sigma,\log_{10}\mu)$, the network $u_\theta(z_t,s,t,p)$
 has seven inputs, three hidden layers of width 64 with SELU activations,
-and three outputs. Writing $u=u_\theta(z_t,s,t,p)$, we use an
-unweighted squared Euclidean loss:
+and three outputs. For a differentiable path, differentiating
+$(t-s)\bar u=z_t-z_s$ at fixed $s$ gives
+$\bar u=\dot z_t-(t-s)\,d\bar u/dt$ for its interval velocity.
+This identity motivates the following training target. Writing
+$u=u_\theta(z_t,s,t,p)$, we minimize
 \begin{equation}
  \mathcal L_{\rm MF}=\E\left\|u-\operatorname{sg}\!
  \left[v-(t-s)\left(\partial_t u+D_z u\,v\right)\right]\right\|^2 ,
  \label{eq:mf}
 \end{equation}
 where $\operatorname{sg}$ stops differentiation of the target. The directional
-derivative holds $s$ and $p$ fixed. Two independent normal variates of
+derivative holds $s$ and $p$ fixed: differentiating $u_\theta(z_t,s,t,p)$
+along the interpolant gives the Jacobian--vector product with tangent
+$(v,0,1)$ in $(z_t,s,t)$. The network concatenates $(z_t,t,s,p)$.
+Two independent normal variates of
 mean $-0.4$ and variance one are transformed by the logistic function and
 sorted to obtain $s\le t$; half the batch is set to $s=t$. Adam uses a
-learning rate of $10^{-3}$ and mixed-condition batches of 4096 particles.
+learning rate of $10^{-3}$. For each of 4096 batch entries we draw
+a training condition and particle index independently and uniformly.
 After three warm-up updates we perform $1.44\times10^6$ optimizer
 updates using CUDA graph replay to reduce kernel launch overhead.
 
@@ -219,7 +295,9 @@ sampled. The assignment $\pi$ in Eq.~\eqref{eq:dp} comes from the
 current outputs via the CPU network simplex solver in Python Optimal
 Transport (POT) \cite{pot}. We use \texttt{ot.emd} with an iteration
 limit of two million and check that the assignment is a permutation.
-Both batch and assignment are held fixed in between.
+Between refreshes both batch and assignment remain fixed. The first
+term is then the cost of a feasible coupling, an upper bound on the
+current minibatch squared Wasserstein distance, not necessarily its minimum.
 Each corrector uses 90,000 Adam updates at $10^{-4}$. We train one variant
 in physical coordinates and another on separately centered, unit-radius
 predictions and targets. The latter is normalized again before restoring
@@ -227,35 +305,62 @@ the fitted moments. These comparisons keep the generator fixed.
 
 \begin{figure}[tbp]
 \centering
-\art{.98}{01}
+\art{.92}{01}
 \caption{Terminal densities at $(\sigma,\mu)=(200,1)$ and
 $T=0.02$ for a pilot checkpoint (seed 88), separate from the factorial
-experiment. (a--c) Projections use one color scale and counts divided by
-$10^5(0.05)^2$. Labels report the axial centroid, total RMS radius and
-three-dimensional histogram distance on a shared $16^3$ grid.
-(d,e) Axial and transverse marginals from the same bins, without
-smoothing. The DP row is omitted from the line plots for legibility.
+experiment. Columns compare the IPM reference with three learned
+predictions. Rows (a--c) integrate out the missing coordinate, with the
+horizontal coordinate named first. Colors give counts divided by
+$10^5(0.05)^2$ on a common scale. Distances above the columns use
+the three-dimensional $16^3$ grid, not the projections.
+Panels (d,e) give unsmoothed marginals from (a). The MF + DP curve
+is omitted from these two panels for legibility.
 \plotnote}\label{fig:project}
 \end{figure}
 
 \section{Calibration and a fixed-shape benchmark}
-\subsection{A four-output fit to training moments}
+\subsection{How shear enters the first two moments}
 For a probability measure $P$ with finite second moment, define
 $c_P=\int x\,dP$ and
 $r_P=(\int\|x-c_P\|^2\,dP)^{1/2}$. The radius is a total root-mean-square
 (RMS) distance, not a standard deviation for each coordinate. In the
-absence of shear and interactions the initial second moment is
-$3R_0^2/5$, and independent Brownian increments add $6\mu T$. This gives
-a reference radius $b$ and dimensionless variables
+absence of shear and interactions, integration against the radial
+density $3s^2/R_0^3$ on $[0,R_0]$ gives initial second moment
+$3R_0^2/5$. Independent Brownian increments add $6\mu T$. Define
 \begin{equation}
  b=\sqrt{3R_0^2/5+6\mu T},\qquad S=\sigma T/R_0,\qquad
- \eta=6\mu T/b^2,\qquad
- \phi=(1,S,S^2,\eta,S\eta,S^2\eta)^\top .
+ \eta=6\mu T/b^2 .
+ \label{eq:scales}
 \end{equation}
-The free radius is a baseline, not a moment closure for the interacting
-system. The bounded variable $\eta$ expresses the fraction of the free
-second moment due to diffusion. At fixed $\eta$, the fitted centroid
-is quadratic in $S$. At fixed $S$ it is only linear in $\eta$.
+Here $b$ is a population RMS radius and $\eta$ is the fraction of its
+square due to diffusion. Neither is estimated from a test cloud.
+
+To see why shear enters the centroid and radius differently, set
+$\chi=0$ in the discrete scheme, keep $\sigma$ arbitrary and let
+$L_\tau=T/\tau$. For one particle define
+$A=L_\tau^{-1}\sum_{n=0}^{L_\tau-1} f(X^n)$ and
+$H=X^0+\sqrt{2\mu}\,B(T)$, where $B$ is its Brownian motion. Summing
+the updates gives $X^{L_\tau}=H+R_0 S A e_x$. The transverse path, and hence
+$A$, does not depend on the shear amplitude. Reflection in the initial
+axial coordinate gives $\E[X_x^0 A]=0$, even though the coordinates of
+the uniform ball are dependent. The axial Brownian motion is independent
+of $A$. Thus $\E[H_x A]=0$, and expansion of the centered second moment
+gives the population identities
+\begin{equation}
+ c_x=R_0S\,\E A,\qquad r^2=b^2+(R_0 S)^2\operatorname{Var}(A)
+ \qquad(\chi=0).
+ \label{eq:shear-moments}
+\end{equation}
+Diffusivity enters both coefficients through the transverse trajectory.
+For $\chi>0$, the transverse force also depends on axial separations,
+and the argument no longer removes the cross term. Equation~\eqref{eq:shear-moments}
+motivates a choice of predictors, not a moment closure.
+
+\subsection{A four-output fit to training moments}
+We allow the coefficients of $S$ and $S^2$ to vary linearly with
+$\eta$ by setting $\phi=(1,S,S^2,\eta,S\eta,S^2\eta)^\top$.
+The same basis is used for all four responses. The logarithmic
+radius response ensures a positive fitted radius after exponentiation.
 
 For the 45 training conditions, stack $\phi^\top$ in $\Phi$ and
 $(c_P^\top,\log(r_P/b))$ for each simulated terminal cloud in $L$.
@@ -265,12 +370,20 @@ With $J=\operatorname{diag}(0,1,1,1,1,1)$, solve
   (\tilde c^\top,\ell)=\phi^\top B,\qquad \tilde r=b\exp(\ell).
   \label{eq:fit}
 \end{equation}
-The intercept is unpenalized. The same 24 coefficients serve all network
-seeds. For a nondegenerate predicted cloud $Q$ the output is
+These are the normal equations for minimizing
+$\|\Phi B-L\|_F^2+10^{-3}\|JB\|_F^2$ since $J^\top J=J$.
+Its quadratic form is $\|\Phi w\|^2+10^{-3}\|Jw\|^2$.
+If it vanishes, $Jw=0$ leaves only the intercept component, and
+$\Phi w=0$ forces that component to vanish. Thus the solution is unique.
+The same 24 coefficients
+serve all network seeds. For a nondegenerate predicted cloud $Q$ we
+first normalize and then restore the fitted moments:
 \begin{equation}
  \mathcal C(q_i)=\tilde c+\frac{\tilde r}{r_Q}(q_i-c_Q).
  \label{eq:restore}
 \end{equation}
+The resulting centroid and radius equal $\tilde c$ and $\tilde r$
+since $(q_i-c_Q)/r_Q$ has zero mean and unit RMS radius.
 Moments are computed over the entire cloud, not over inference batches.
 The operation costs $O(N)$ and needs no target particles at test time.
 The centroid-only and radius-only controls retain $r_Q$ and $c_Q$,
@@ -290,6 +403,15 @@ shape whose contribution we aim to measure. Our restriction is a choice
 of diagnostic, not evidence against anisotropic corrections.
 
 \subsection{Optimal correction at fixed normalized shape}
+For probability measures with finite second moments we use
+\begin{equation}
+ W_2^2(P,Q)=\inf_{\pi\in\Pi(P,Q)}
+ \int_{\R^d\times\R^d}\|x-y\|^2\,d\pi(x,y),
+ \label{eq:w2}
+\end{equation}
+where $\Pi(P,Q)$ is the set of joint laws with marginals $P,Q$
+\cite{villani,ot}. In particular, the identity pairing of simulated
+trajectories need not minimize this cost.
 In one dimension, quantile correlations give a decomposition into
 location, scale and shape \cite{irpino}. For the total RMS radius,
 a coupling argument gives a corresponding identity in any dimension.
@@ -304,9 +426,10 @@ laws of $U$ and $V$. Then
 \begin{equation}
  W_2^2(P,Q)=\|c-m\|^2+(r-a)^2+ra h . \label{eq:decomp}
 \end{equation}
-Among the laws of $m'+a'V$ with $m'\in\R^d$ and $a'\ge0$, the
-minimizer, its squared distance and the excess for any calibrated choice
-$(m_{\rm cal},a_{\rm cal})$ are
+Define $F(m',a')=W_2^2(P,\operatorname{Law}(m'+a'V))$ for
+$m'\in\R^d$ and $a'\ge0$. Write $W_*^2=\inf F$ and
+$W_{\rm cal}^2=F(m_{\rm cal},a_{\rm cal})$ for a choice in this domain.
+The unique minimizing pair, minimum and excess satisfy
 \begin{align}
  m_*&=c,\qquad a_*=r(1-h/2),\qquad W_*^2=r^2(h-h^2/4),
  \label{eq:oracle}\\
@@ -316,17 +439,25 @@ $(m_{\rm cal},a_{\rm cal})$ are
 \end{align}
 \end{proposition}
 \noindent\textit{Proof.}
-The normalizations are invertible, so couplings of the original and
-normalized measures correspond bijectively. Put
+For $a'>0$, the maps $u\mapsto c+ru$ and $v\mapsto m'+a'v$
+are invertible. Pushing a coupling forward by their product and
+pulling it back by the inverse gives a bijection of coupling sets. Put
 $\gamma=\sup_\pi\E_\pi[U^\top V]$, where $\pi$ ranges over couplings of
-the normalized laws. Expansion of the quadratic transport cost
-\cite{villani,ot} gives $h=2-2\gamma$ and
-$W_2^2(P,Q)=\|c-m\|^2+r^2+a^2-2ra\gamma$.
-Independence gives zero cross moment and Cauchy--Schwarz gives the upper
-bound one. Thus $0\le\gamma\le1$, $0\le h\le2$, and $a_*=r\gamma$
-is feasible. Completing the square in $a'$ yields
-$(a'-r\gamma)^2+r^2(1-\gamma^2)$ in addition to the location term.
-The formula extends to $a'=0$ by continuity. \hfill$\square$
+the normalized laws. Both marginals have zero mean and unit second
+moment. Expanding the squared norm under any such coupling gives
+$h=2-2\gamma$ after taking the infimum, and
+\begin{align*}
+ F(m',a')&=\|c-m'\|^2+r^2+(a')^2-2ra'\gamma\\
+          &=\|c-m'\|^2+(a'-r\gamma)^2+r^2(1-\gamma^2).
+\end{align*}
+For $a'=0$ the second law is the point mass at $m'$ and the cost
+is $\|c-m'\|^2+r^2$, as in the same formula. The product coupling
+gives zero cross moment and Cauchy--Schwarz bounds every cross moment
+by one. Hence $0\le\gamma\le1$ and $0\le h\le2$.
+Substituting $(m,a)$ in the first line gives Eq.~\eqref{eq:decomp}.
+In the second line both squares vanish precisely at $(c,r\gamma)$,
+which is feasible even for $h=2$. Substituting $\gamma=1-h/2$
+gives Eqs.~\eqref{eq:oracle} and \eqref{eq:gap}. \hfill$\square$
 
 Even the exact reference
 radius need not minimize transport cost: shrinking the predicted cloud
@@ -425,12 +556,14 @@ DP restrict \emph{all} methods to seeds 88--90. No network or regression
 was tuned on the 36 conditions.
 
 \subsection{Scoring and decision rule}
-For each condition and simulation replicate, all predictions and the
-reference share the axis-aligned range of their pooled coordinates,
+For each condition and simulation replicate, all methods, seeds and
+references scored together share the axis-aligned range of their coordinates,
 padded by $10^{-6}$ times the span at either end. Each axis has 16 equal
 bins. Each occupied cell carries its empirical mass at its center.
 We denote the square root of the minimum transport cost with squared
-Euclidean ground cost by $\wh$. This is discrete optimal transport on
+Euclidean ground cost by $\wh$. With $H_{16}$ mapping each point to its bin
+center, $\wh(P,Q)=W_2((H_{16})_\#P,(H_{16})_\#Q)$, where $\#$ denotes the pushforward.
+This is discrete optimal transport on
 histograms, not exact transport on the original $10^5$ points. The bin
 width depends on the set of methods, so all paired comparisons use the
 same edges within an experiment. In evaluation, POT's \texttt{ot.emd2}
@@ -497,8 +630,10 @@ For the 18 high-shear conditions we score the same predictions from
 seeds 88--90 against references with 4, 8 and 16 steps to $T=0.02$.
 For each coarse standard normal vector
 $Z$ we draw an independent $B'\sim\mathcal N(0,I_3)$ and use the two
-vectors $(Z+B')/\sqrt2$ and $(Z-B')/\sqrt2$ for the half steps. Their
-Brownian increments sum to the coarse increment. We apply the same
+vectors $(Z+B')/\sqrt2$ and $(Z-B')/\sqrt2$ for the half steps. This
+orthogonal transformation preserves the joint standard Gaussian law.
+Multiplying the two vectors by $\sqrt{\tau/2}$ and adding gives
+$\sqrt{\tau}Z$, the coarse increment. We apply the same
 split to each half step with fresh independent Gaussian vectors
 \cite{higham,giles}. We checked the four-step replay against the
 archived cloud before the first refinement. The histogram comparison
@@ -510,8 +645,11 @@ one for the reference and one for the predictions, each of size 5000.
 Reuse them across methods and time steps. Repeat three times for each
 condition, simulation and seed. Solve the unregularized equal-weight
 transport problem for the normalized shapes and for the calibrated
-particles. Recover the direct distance by Eq.~\eqref{eq:decomp} and
-check the calibrated distance against the independent solve. Each step
+particles. Recover the direct distance by Eq.~\eqref{eq:decomp} without
+a third transport solve. For the calibrated distance we compare the
+independent solve with the expression using the original normalized
+shape, allowing an absolute difference of $2\times10^{-5}$ for rounding.
+Each step
 size gives 324 paired comparisons, with 162 per region. The draws share
 simulations and retain finite-sample transport error \cite{empirical}.
 The second refinement reuses the first two sets of particle scores.
@@ -583,7 +721,7 @@ Region & MF & Centroid & Radius & Both & Gain (\%) & $2\mathrm{SE}$ & Wins\\
 
 \begin{figure}[tbp]
 \centering
-\art{.97}{02}
+\art{.92}{02}
 \caption{Mean $\wh$ versus shear at the six diffusivities of the new
 factorial design. Markers denote tested conditions; lines connect means
 over two simulations and five seeds. Gray backgrounds indicate $\sigma>150$.
@@ -622,12 +760,12 @@ beneficial: at $(135,5.3)$ and $(165,5.3)$ the mean errors increase by
 
 \begin{figure}[tbp]
 \centering
-\art{1}{03}
+\art{.94}{03}
 \caption{Percentage reduction in $\wh$ relative to one MF evaluation,
 using the ratio of means within each condition. Negative values denote
 deterioration. Magnitudes below one percentage point are shown to one
-decimal place. The color scale maps $[-15,0]$ and $[0,50]$ separately
-onto its two halves. Dark rules separate tested levels
+decimal place. The linear color scale is symmetric about zero.
+Dark rules separate tested levels
 inside and outside each training range. Axis positions are categorical.
 \plotnote}\label{fig:maps}
 \end{figure}
@@ -673,8 +811,10 @@ therefore the effective ridge shrinkage differ.
 \subsection{What the fitted coefficients imply}
 The axial displacement in Eq.~\eqref{eq:center} supplies an analytical
 scale for the fit in Table~\ref{tab:coeff}. For a uniform unit ball,
-the density of $u=y^2+z^2$ is $3\sqrt{1-u}/2$ on $[0,1]$, obtained by
-integrating the axial chord over an annulus. Thus
+the annulus $u\le y^2+z^2\le u+du$ has area $\pi\,du$.
+Multiplying by the axial chord length $2\sqrt{1-u}$ and dividing by
+the ball volume $4\pi/3$ gives the density $3\sqrt{1-u}/2$ on $[0,1]$.
+Thus
 \begin{equation}
  \E f(X^0)=\frac32\int_0^1 e^{-u}\sqrt{1-u}\,du\simeq0.69288 .
 \end{equation}
@@ -682,9 +822,12 @@ If transverse positions remained fixed, this would be the coefficient
 of $S$ in the expected axial displacement at $R_0=1$. The fitted
 coefficient 0.68440 is close, but it is a slope at $S=\eta=0$, outside
 the training set, whereas the integral describes the initial law.
-The negative $S\eta$ coefficient reduces the predicted displacement as
-diffusion increases. This is consistent with reduced sampling of the
-fast core, a mechanism that terminal moments alone cannot verify.
+The fitted slope in $\eta$ is
+$\partial_\eta\tilde c_x\simeq-0.007604-0.092598S-0.002806S^2$.
+All three coefficients are negative, and $\eta$ increases with $\mu$.
+At fixed nonnegative shear the fit therefore predicts less axial
+displacement as diffusivity increases. The fit alone cannot establish
+how long particles spent in the fast core.
 Reflection symmetry in the two transverse coordinates predicts zero
 population means there; the fitted transverse coefficients are all
 smaller than 0.004 in magnitude.
@@ -746,7 +889,7 @@ gains. The diffusion-only region was not included in this analysis.
 
 \begin{figure}[tbp]
 \centering
-\art{.97}{04}
+\art{.91}{04}
 \caption{Calibration gain relative to MF for (a) shear alone and
 (b) joint extrapolation, each with nine conditions and two simulations
 per condition. Open symbols denote training seeds. Diamonds and adjacent
@@ -769,7 +912,7 @@ be explained solely by a lack of room to improve the moments.
 
 \begin{figure}[tbp]
 \centering
-\art{.99}{05}
+\art{.93}{05}
 \caption{Particle comparison at fixed normalized shape. (a) Arithmetic
 means of distances. True moments use the reference centroid and radius;
 the optimum uses $a_*$. Percentages report the fraction of the possible
@@ -817,7 +960,9 @@ of motion nor an estimate of the time-continuous centroid.
 \paragraph{What can the pooled distances tell us at sixteen steps?}
 Let $F$ and $Q$ denote paired empirical reference measures at eight and
 sixteen steps and $P_k$ the unchanged prediction for method $k$ on
-each draw. Averaging the reverse triangle inequality gives
+each draw. For either method the absolute difference of distances is
+bounded by $W_2(F,Q)$. The absolute mean difference is no larger than
+the mean absolute difference. Taking the larger of the two bounds gives
 \begin{equation}
  \overline{W_2(F,Q)}
  \ \ge\ \max_{k\in\{0,C\}}
@@ -1052,7 +1197,7 @@ The small margin over fixed calibration does not establish scale invariance.
 
 \begin{figure}[tbp]
 \centering
-\art{.97}{06}
+\art{.89}{06}
 \caption{Exploratory tests, excluded from the regional comparison.
 (a) Mean distances for three low-diffusion, nine high-diffusion and four
 high-shear conditions. (b) Each radius uses four conditions. Red squares

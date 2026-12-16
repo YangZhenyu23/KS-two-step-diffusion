@@ -6,7 +6,6 @@ from pathlib import Path
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 import pandas as pd
 
@@ -16,13 +15,14 @@ OUT = ROOT / "docs/jcp"
 FIG = OUT / "figures"
 REGIONS = ["interpolation", "sigma_extrap", "mu_extrap", "corner"]
 NAMES = ["Interior", "Shear only", "Diffusion only", "Joint"]
-BLUE, RED, INK, GOLD = "#006DA6", "#BD470D", "#253749", "#EBBB55"
-mpl.rcParams.update({"pdf.fonttype": 42, "font.family": "DejaVu Sans",
-                     "mathtext.fontset": "dejavusans", "font.size": 9,
-                     "axes.linewidth": .65, "axes.spines.right": False,
+BLUE, RED, INK, GOLD = "#176491", "#B54116", "#1D2630", "#EDC677"
+mpl.rcParams.update({"pdf.fonttype": 42, "font.family": "STIXGeneral",
+                     "mathtext.fontset": "stix", "font.size": 10,
+                     "axes.linewidth": .55, "axes.spines.right": False,
                      "axes.spines.top": False, "xtick.major.size": 3,
-                     "ytick.major.size": 3, "xtick.labelsize": 8, "ytick.labelsize": 8,
-                     "legend.frameon": False, "axes.titlesize": 9, "text.color": INK})
+                     "ytick.major.size": 3, "xtick.labelsize": 9, "ytick.labelsize": 9,
+                     "xtick.major.width": .55, "ytick.major.width": .55,
+                     "legend.frameon": False, "axes.titlesize": 10, "text.color": INK})
 sources = {}
 
 
@@ -41,9 +41,16 @@ def save(fig, number):
 def projections():
     p = load("jcp/pilot_histograms.json")
     assert (p["sigma"], p["mu"]) == (200, 1)
-    widths = [np.ptp(p["edges"][k]) for k in [0, 0, 1]]
-    fig, axes = plt.subplots(4, 3, figsize=(7.45, 7.25), width_ratios=widths)
-    fig.subplots_adjust(wspace=.32, hspace=.12, bottom=.303, left=.205, right=.89, top=.955)
+    # One column per method, one row per projection. The two x projections
+    # share abscissae. Equal physical aspect ratios are retained in all planes.
+    fig = plt.figure(figsize=(7.15, 5.5))
+    lefts = [.092, .302, .512, .722]
+    for i, (left, name) in enumerate(zip(lefts, p["rows"])):
+        cx = left + .097
+        fig.text(cx, .972, "IPM reference" if i == 0 else name,
+                 ha="center", fontsize=10, weight="bold")
+        fig.text(cx, .936, r"$W_{2,16}=%.4f$" % p["scores"][i]["w2"],
+                 ha="center", fontsize=9)
     peak = max(np.max(h) for row in p["counts"] for h in row)/(p["n"]*.05**2)
     for edge in p["edges"]:
         np.testing.assert_allclose(np.diff(edge), .05)
@@ -53,50 +60,46 @@ def projections():
         counts = np.array([row[j] for row in p["counts"]])
         assert np.all(counts.sum((1, 2)) == p["n"])
         z = counts / (p["n"] * np.outer(np.diff(u), np.diff(v)))
-        axes[0, j].set_title(f"({chr(97+j)})  " + "xyz"[x] + "–" + "xyz"[y])
-        for i, ax in enumerate(axes[:, j]):
+        bottom = [.750, .576, .355][j]
+        fig.text(.036, bottom+.082, ["(a)  $x$–$y$", "(b)  $x$–$z$", "(c)  $y$–$z$"][j],
+                 rotation=90, ha="center", va="center")
+        for i, left in enumerate(lefts):
+            ax = fig.add_axes([left, bottom, .194, .168])
             # Rasterize only the flat cell colors; a vector mesh shows white seams
             # in several PDF viewers. Axes, tick labels and lettering stay vector.
-            im = ax.pcolormesh(u, v, z[i].T, cmap="viridis", vmin=0, vmax=vmax,
+            im = ax.pcolormesh(u, v, z[i].T, cmap="magma_r", vmin=0, vmax=vmax,
                                rasterized=True, antialiased=False)
-            ax.set_aspect("equal", adjustable="box")
-            ax.set_anchor("S")
-            ax.set_xticks(np.arange(np.ceil(u.min()), np.floor(u.max())+1))
-            ax.tick_params(labelbottom=i == 3, pad=2)
-            ax.set_ylabel("xyz"[y], rotation=0, labelpad=5)
-            if j == 0:
-                score = p["scores"][i]
-                ymid = (ax.get_position().y0+ax.get_position().y1)/2
-                fig.text(.005, ymid+.042, p["rows"][i], weight="bold", fontsize=8)
-                fig.text(.005, ymid+.022, "$c_x$ = %.3f\n$r$ = %.3f\n$W_{2,16}$ = %.4f" %
-                         (score["cx"], score["radius"], score["w2"]), va="top", fontsize=8)
-            if i == 3:
-                ax.set_xlabel("xyz"[x], labelpad=1)
-    cb = fig.colorbar(im, cax=fig.add_axes([.916, .346, .014, .56]),
+            ax.set_aspect("equal")
+            ax.set_xticks([1, 2, 3, 4, 5] if x == 0 else [-1, 0, 1])
+            ax.set_yticks([-1, 0, 1])
+            ax.tick_params(labelbottom=j != 0, labelleft=i == 0, pad=1.5, length=2, direction="in")
+            for spine in ax.spines.values():
+                spine.set_visible(True)
+                spine.set_linewidth(.45)
+    cb = fig.colorbar(im, cax=fig.add_axes([.936, .381, .012, .512]),
                       ticks=np.arange(0, vmax+.01, .1))
-    cb.set_label("Projected probability density")
-    for k, (x, tag) in enumerate([(.08, "(d) Axial"), (.59, "(e) Transverse")]):
-        ax = fig.add_axes([x, .065, .365, .114])
+    cb.set_label("Projected density", labelpad=3)
+    for k, (x, tag) in enumerate([(.092, "(d)  Axial"), (.56, "(e)  Transverse")]):
+        ax = fig.add_axes([x, .067, .356, .155])
         edges = np.array(p["edges"][k])
-        for i, (color, ls) in enumerate([(INK, "-"), (BLUE, "--"), (RED, "-.")]):
-            row = [0, 1, 3][i]
+        for row, color, ls, lw in [(0, INK, "-", .9), (1, BLUE, "--", 1.3), (3, RED, "-.", 1.3)]:
             mass = np.array(p["counts"][row][0]).sum(axis=1-k)/p["n"]
-            ax.plot((edges[:-1]+edges[1:])/2, mass/np.diff(edges), ls, lw=1.1,
-                    color=color, label=p["rows"][row])
-        ax.set_xlabel("xy"[k], labelpad=0)
+            ax.plot((edges[:-1]+edges[1:])/2, mass/np.diff(edges), ls, lw=lw,
+                    color=color, label="IPM reference" if row == 0 else p["rows"][row])
+        ax.set_xlabel(["$x$", "$y$"][k], labelpad=0)
         ax.set_ylabel(r"$p(x)$" if k == 0 else r"$p(y)$", labelpad=1)
-        ax.set_title(tag, loc="left", pad=1)
+        ax.text(.02, .96, tag, va="top", transform=ax.transAxes, fontsize=9)
         ax.set_ylim(bottom=0)
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center",
-               bbox_to_anchor=(.51, .202), ncol=3, fontsize=8)
+               bbox_to_anchor=(.5, .235), ncol=3, fontsize=9)
     save(fig, 1)
 
 
 def sweeps(df):
-    fig, axes = plt.subplots(2, 3, figsize=(7.1, 4.25), sharex=True, sharey=True)
-    fig.subplots_adjust(wspace=.11, hspace=.29, top=.8)
+    fig, axes = plt.subplots(2, 3, figsize=(7.05, 3.82), sharex=True, sharey=True)
+    fig.subplots_adjust(wspace=.13, hspace=.30, top=.81, bottom=.14, left=.085, right=.985)
     for i, (ax, (mu, part)) in enumerate(zip(axes.flat, df.groupby("mu"))):
-        ax.axvspan(150, 225, color="#EDF1F5")
+        ax.axvspan(150, 225, color="#F1F3F5")
         ax.axvline(150, color="#738090", lw=.7, ls=":")
         for arm, label, col, line in [("direct", "MF", INK, "o-"),
                                       ("direct_two", "MF twice", "#518673", "x:"),
@@ -107,46 +110,46 @@ def sweeps(df):
                 avg, sd = d.mean(axis=1), d.std(axis=1)
                 ax.fill_between(d.index.to_numpy(), (avg-sd).to_numpy(), (avg+sd).to_numpy(),
                                 color=col, alpha=.15, linewidth=0)
-            ax.plot(d.index, d.mean(axis=1), line, c=col, ms=4.2, mfc="white",
-                    mew=1, lw=1.25, label=label)
-        suffix = " (extrap.)" if i >= 3 else ""
-        ax.set_title(f"({chr(97+i)})  $\\mu={mu:g}$"+suffix, loc="left", pad=3)
-        ax.set(xticks=[35, 85, 135, 165, 185, 215], xlim=(25, 225))
-        ax.tick_params(axis="x", labelrotation=45)
-        ax.grid(axis="y", lw=.4, alpha=.5)
+            ax.plot(d.index, d.mean(axis=1), line, c=col, ms=3.8, mfc="white",
+                    mew=.9, lw=1.12, label=label)
+        ax.set_title(f"({chr(97+i)})  $\\mu={mu:g}$", loc="left", pad=3)
+        ax.set(xticks=[35, 85, 135, 185, 215], xlim=(25, 225))
+        ax.grid(axis="y", lw=.4, alpha=.35)
         if i % 3 == 0:
             ax.set_ylabel(r"$W_{2,16}$")
         if i >= 3:
-            ax.set_xlabel(r"Shear $\sigma$")
+            ax.set_xlabel(r"Shear $\sigma$", labelpad=1)
     by_seed = df[df.model.isin(["direct", "direct_two", "calibrated", "calibrated_two"])].groupby(
         ["model", "sigma", "mu", "seed"]).w2.mean().unstack()
     axes[0, 0].set_ylim(0, (by_seed.mean(axis=1)+by_seed.std(axis=1)).max()*1.05)
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="upper center", ncol=4,
-               fontsize=8, columnspacing=1.1)
+               fontsize=9, columnspacing=1.4)
     save(fig, 2)
 
 
 def maps(df):
     p = df.pivot_table(index=["mu", "sigma"], columns="model", values="w2")
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.28), sharey=True)
-    fig.subplots_adjust(wspace=.12, bottom=.325, left=.08, right=.99)
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.02), sharey=True)
+    fig.subplots_adjust(wspace=.11, bottom=.281, left=.085, right=.995, top=.904)
     for ax, arm, title in zip(axes, ["center_only", "radius_only", "calibrated"],
                               ["(a) Centroid", "(b) Radius", "(c) Both"]):
         gain = (100*(1-p[arm]/p.direct)).unstack()
-        im = ax.imshow(gain, origin="lower", norm=TwoSlopeNorm(0, -15, 50), cmap="RdBu")
-        ax.set_xticks(range(6), gain.columns.astype(int), rotation=45)
+        assert gain.abs().max().max() <= 50
+        im = ax.imshow(gain, origin="lower", vmin=-50, vmax=50, cmap="RdBu", interpolation="none")
+        ax.set_xticks(range(6), gain.columns.astype(int))
         ax.set_yticks(range(6), [f"{x:g}" for x in gain.index])
-        ax.axvline(2.5, lw=.95, color=INK)
-        ax.axhline(2.5, lw=.95, color=INK)
-        ax.set_title(title)
+        ax.tick_params(length=0, pad=3)
+        ax.axvline(2.5, lw=.75, color=INK)
+        ax.axhline(2.5, lw=.75, color=INK)
+        ax.set_title(title, loc="left", pad=4)
         for (i, j), value in np.ndenumerate(gain.to_numpy()):
             label = f"{value:.0f}" if abs(value) >= 1 else f"{value:.1f}"
-            ax.text(j, i, label if abs(value) >= .05 else "0", fontsize=7.2,
-                    ha="center", va="center", color="white" if value < -9 or value > 30 else INK)
+            ax.text(j, i, label.replace("-", "−") if abs(value) >= .05 else "0", fontsize=8.6,
+                    ha="center", va="center", color="white" if abs(value) > 29 else INK)
     axes[0].set_ylabel(r"Diffusivity $\mu$")
     fig.colorbar(im, cax=fig.add_axes([.24, .081, .58, .042]), orientation="horizontal",
-                 ticks=[-15, -10, -5, 0, 10, 20, 30, 40, 50])
-    fig.text(.53, .182, r"Shear $\sigma$", ha="center")
+                 ticks=[-50, -25, 0, 25, 50])
+    fig.text(.53, .164, r"Shear $\sigma$", ha="center")
     fig.text(.22, .087, r"Gain (%)", ha="right")
     save(fig, 3)
 
@@ -190,17 +193,17 @@ def refinement(d):
 
 
 def sensitivity(d, pooled16):
-    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(7.45, 3.25))
-    fig.subplots_adjust(wspace=.14, left=.20, top=.77, bottom=.16, right=.89)
+    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(7.15, 2.96))
+    fig.subplots_adjust(wspace=.13, left=.17, top=.755, bottom=.176, right=.90)
     rows = [("coarse", "hist16", 4), ("fine", "hist16", 8),
             ("coarse", "particle", 4), ("fine", "particle", 8), ("quarter", "particle", 16)]
     stats = []
     for ax, reg, name in zip(axes, REGIONS[1::2], ["(a) Shear only", "(b) Joint"]):
         ax.axhspan(-.5, 2.5, color="#F1F5F8")
         ax.axvline(0, color=INK, lw=.8)
-        ax.text(.99, 1.04, "Pooled", ha="right", transform=ax.transAxes, fontsize=8)
+        ax.text(.99, 1.04, "Pooled", ha="right", transform=ax.transAxes, fontsize=9)
         if reg == "corner":
-            ax.text(1.07, 1.04, "$D$ (pp)", transform=ax.transAxes, fontsize=8)
+            ax.text(1.07, 1.04, "$D$ (pp)", transform=ax.transAxes, fontsize=9)
         for i, (dt, metric, _) in enumerate(rows):
             y = 4-i
             if dt == "quarter":
@@ -219,10 +222,10 @@ def sensitivity(d, pooled16):
             ax.plot(pooled, y-.11 if gains else y, "D", ms=4.5, c=RED,
                     label="Pooled" if i == 0 else None)
             ax.text(.99, y, f"{pooled:.2f}%", transform=ax.get_yaxis_transform(), ha="right",
-                    va="center", fontsize=8, color=RED)
+                    va="center", fontsize=9, color=RED)
             if reg == "corner":
                 ax.text(1.21, y, f"{stats[i]['gain_pct']-pooled:.2f}", ha="right",
-                        transform=ax.get_yaxis_transform(), va="center", fontsize=8)
+                        transform=ax.get_yaxis_transform(), va="center", fontsize=9)
         ax.set_title(name, loc="left")
         ax.set(xlim=(-13, 64), xticks=range(-10, 41, 10), ylim=(-.5, 4.5), xlabel="Error reduction (%)")
         ax.set_yticks(range(4, -1, -1), [f"{steps} steps, "+(r"$W_{2,16}$" if m == "hist16"
@@ -252,8 +255,8 @@ def oracle(d):
     a = p.groupby(["region", "dt"]).mean(numeric_only=True).loc[idx].copy()
     a["centroid_fraction"] = a.center_sq/a.gap
     a["total_fraction"] = a.center_sq/p.assign(sq=p.calibrated**2).groupby(["region", "dt"]).sq.mean()
-    fig, (l, r) = plt.subplots(1, 2, figsize=(7.4, 3.45), sharey=True)
-    fig.subplots_adjust(wspace=.21, top=.735, left=.143, right=.99, bottom=.15)
+    fig, (l, r) = plt.subplots(1, 2, figsize=(7.2, 3.13), sharey=True)
+    fig.subplots_adjust(wspace=.18, top=.71, left=.14, right=.99, bottom=.16)
     y = np.array([3.3, 2.3, 1, 0])
     l.hlines(y, a.optimal, a.direct, lw=1, color="#95A4AD")
     for k, lab, code, color, dy in [("direct", "MF", "o", INK, .20),
@@ -267,12 +270,12 @@ def oracle(d):
     for i, x, align in [(1, .306, "right"), (3, .123, "left")]:
         row = a.iloc[i]
         fraction = (row.direct-row.calibrated)/(row.direct-row.optimal)
-        l.text(x, y[i], f"{fraction:.1%} recovered", fontsize=7.7, ha=align, va="center")
+        l.text(x, y[i], f"{fraction:.1%} recovered", fontsize=8.8, ha=align, va="center")
     r.barh(y, a.center_sq, height=.5, color=BLUE, label="Centroid")
     r.barh(y, a.scale, left=a.center_sq, height=.5, color=GOLD, hatch="///",
            edgecolor="#755927", linewidth=.35, label="Radius")
     for j, v, gap in zip(y, a.centroid_fraction, a.gap):
-        r.text(gap+.001, j, f"{gap:.4f}\n({v:.1%})", va="center", fontsize=7.8)
+        r.text(gap+.001, j, f"{gap:.4f}\n({v:.1%})", va="center", fontsize=8.8)
     r.set(xlim=(0, .058), xticks=[0, .01, .02, .03, .04, .05], xlabel=r"Mean excess squared $W_2$")
     r.set_title("(b) Gap to the optimum", loc="left")
     for ax in [l, r]:
@@ -293,8 +296,8 @@ def oracle(d):
 def exploratory():
     far = load("overnight_v1/s4_boundary.json")["calibrated_vs_direct"]
     transfer = load("overnight_v1/s4_transfer.json")
-    fig, (l, r) = plt.subplots(1, 2, figsize=(7.1, 3.05))
-    fig.subplots_adjust(wspace=.55, left=.158, right=.97, top=.71, bottom=.21)
+    fig, (l, r) = plt.subplots(1, 2, figsize=(7.1, 2.68))
+    fig.subplots_adjust(wspace=.5, left=.15, right=.98, top=.71, bottom=.21)
     for ax, group, keys, labels, name, xmax in [
             (l, far, ["far_mu_low", "far_mu_high", "far_sigma"],
              ["Low diff. (3)", "High diff. (9)", "High shear (4)"], "(a) Far extrapolation", .76),
@@ -309,7 +312,7 @@ def exploratory():
             delta = np.array(group[key]["paired_deltas"])
             np.testing.assert_allclose(delta.mean(), group[key]["baseline"]-group[key]["candidate"])
             ax.text(.03, yi-.32, f"$\\Delta$: {delta.min():.3f} to {delta.max():.3f}",
-                    transform=ax.get_yaxis_transform(), va="center", fontsize=7.3)
+                    transform=ax.get_yaxis_transform(), va="center", fontsize=8.5)
         ax.set_yticks(y, labels)
         ax.set(xlim=(0, xmax), ylim=(-.54, len(y)-.46), xlabel=r"Mean $W_{2,16}$")
         ax.grid(axis="x", alpha=.32)

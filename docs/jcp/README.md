@@ -1,8 +1,12 @@
 # JCP 英文研究稿｜交接与复核
 
-[英文 PDF](manuscript.pdf) · [LaTeX 主文件](manuscript.tex) · [可独立编译的源码包](jcp-source.zip) · [Highlights](highlights.txt) · [投稿信草稿](cover-letter.txt)
+[英文 PDF](manuscript.pdf) · [LaTeX 主文件](manuscript.tex) · [逐式复核](MATH_REVIEW.md) · [可独立编译的源码包](jcp-source.zip) · [Highlights](highlights.txt) · [投稿信草稿](cover-letter.txt)
 
 目标期刊按研究计划中的 *Journal of Computational Physics* 处理。当前是供作者审核的完整英文研究稿，未向期刊提交。保留[原中文综合报告](../FINAL_PAPER.md)作为历史版本；两版不是逐句对应译本，数字和解释有差异时请先核对下列分组及原始记录。
+
+## 数学修订
+
+第 2 节从经典吸引型 KS 方程和基准的正散度约定出发，给出正则化、经验测度、相互作用粒子系统和实际分步法。IPM 是生成训练与评估分布的数值基准。结果表中计算校准收益时的基线是未修正 MF。第 3 节先在无相互作用时推导剪切下的质心和总半径平方，再说明为什么带相互作用的矩回归只是拟合。命题 1 包括最优缩放退化成点质量的情形。详见[式 (1)–(23) 的用途、推导、实现与局限](MATH_REVIEW.md)。
 
 ## 第五轮：双参数输入、矩校准与网络特征
 
@@ -42,8 +46,13 @@
 
 1. [Shen 等，Two-Step Diffusion，图 2–3](https://arxiv.org/html/2601.20024)：以参数扫描和同工况三平面投影为参照。原仓库只读脚本 `upstream/MF-DeepParticle/paper_reproduction/ks.py::_projections` 使用 NumPy/Matplotlib，具体规则见[投影说明](../PROJECTION_FIGURES.md)。能核实的是这篇论文及其代码，未把近似题名的其他预印本当作第二项独立工作。
 2. [Wang 等，JCP 464 (2022)，图 3–4](https://webapps.math.uci.edu/~jxin/deep_particle_JCP_2022.pdf)：同尺度参考/预测分布和参数误差对照。[Zhang 等，JCP (2026)，图 2–6](https://webapps.math.uci.edu/~jxin/BDP_JCP_2026.pdf)：同一流场下按方法并排比较。此处画的是投影边缘密度，不是切面。没有复用论文内图像。
-3. 图 1 采用原始网格最大剪切、基准扩散 `(σ,μ)=(200,1)`，10 万粒子、箱宽 0.05、等比例坐标，全图共用线性色标，附两个一维边际。标注的质心和半径从三维坐标直接计算，直方图距离从四行共同确定的三维 16³ 箱计算，不由二维投影估算。原始 NPZ 的 `seconds` 与清单不同，脚本校验其他元数据和本地坐标哈希。本地早期权重与确认权重哈希不同，只作示例。分箱计数、定量标注和哈希见 [pilot_histograms.json](../../results/fullscale/jcp/pilot_histograms.json)。密度色块以 600 dpi 嵌入 PDF，坐标文字保留矢量。
+3. 图 1 采用原始网格最大剪切、基准扩散 `(σ,μ)=(200,1)`，10 万粒子、箱宽 0.05、等比例坐标，全图共用线性色标，附两个一维边际。正文的质心和半径从三维坐标直接计算，列标题下的距离由四列共同确定的三维 16³ 箱计算，不由二维投影估算。原始 NPZ 的 `seconds` 与清单不同，脚本校验其他元数据和本地坐标哈希。本地早期权重与确认权重哈希不同，只作示例。分箱计数、定量标注和哈希见 [pilot_histograms.json](../../results/fullscale/jcp/pilot_histograms.json)。密度色块以 600 dpi 嵌入 PDF，坐标文字保留矢量。
 4. 表 1 汇总协议，表 2 使用[历史参考](../../results/fullscale/overnight_v1/s4_physical_references.json)。图 2–3 和表 3、6 来自 [36 点明细](../../results/fullscale/round2_v1/factorial36/detail.csv)、[延迟记录](../../results/fullscale/round2_v1/r3_latency.json)；表 4 使用 [T2 汇总](../../results/fullscale/round3_v1/t2_summary.json)及[明细](../../results/fullscale/round3_v1/t2/detail.csv)，表 5 展示[矩回归系数](../../results/fullscale/round2_v1/calibration.json)。图 4–5 来自 [T3/T4 明细](../../results/fullscale/round3_v1/t34/detail.csv)；图 B.1（`fig06.pdf`）来自 [远外推](../../results/fullscale/overnight_v1/s4_boundary.json)和[半径迁移](../../results/fullscale/overnight_v1/s4_transfer.json)。[分析审计](../../results/fullscale/jcp/audit.json)记录分母、残差、分种子结果及输入文件规范化换行后的 SHA256。
+
+### 版式参照与取舍
+
+- 图 1 将 IPM、MF、MF + DP、校准 MF 改为四列，三个投影平面逐行对齐，等比例显示，保留未经平滑的一维边际。参照上列 JCP 文章的同工况方法比较，以及 [Craig 与 Bertozzi，Math. Comp.，图 1–3、7](https://arxiv.org/abs/1405.6424) 的实线、虚线叠图和同类算例并列。本文的参照是数值 IPM，不能标作解析解。
+- [Carrillo、Craig 与 Patacchini，Calc. Var. Partial Differential Equations，图 1、3、6](https://arxiv.org/abs/1709.09195) 用线宽与线型区分曲线，并将密度比较与误差诊断分开。图 1–2 采用相同思路，图 3 的色标改为零点对称线性色标，等幅升降使用同一幅度刻度，逐格标值。图 4–5 分开表示平均距离与平方差额，附图保留初始半径迁移。各图使用 STIX 字体和矢量轴标。参考的是作者公开版本的图版组织，不是期刊规定的统一模板。
 
 ## 重建
 
