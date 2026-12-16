@@ -1,0 +1,62 @@
+[
+  {
+    "distance": 0.0,
+    "sign": 1,
+    "velocity": 0.0,
+    "delta_separation": 0.0
+  },
+  {
+    "distance": 0.0,
+    "sign": -1,
+    "velocity": -0.0,
+    "delta_separation": 0.0
+  },
+  {
+    "distance": 0.05,
+    "sign": 1,
+    "velocity": -96.0,
+    "delta_separation": -0.0019199989736080197
+  },
+  {
+    "distance": 0.05,
+    "sign": -1,
+    "velocity": 96.0,
+    "delta_separation": 0.0019200004637241336
+  },
+  {
+    "distance": 0.1,
+    "sign": 1,
+    "velocity": 0.0,
+    "delta_separation": 1.4901161138336505e-09
+  },
+  {
+    "distance": 0.1,
+    "sign": -1,
+    "velocity": -0.0,
+    "delta_separation": 1.4901161138336505e-09
+  },
+  {
+    "distance": 0.2,
+    "sign": 1,
+    "velocity": 24.0,
+    "delta_separation": 0.00047999918460844837
+  },
+  {
+    "distance": 0.2,
+    "sign": -1,
+    "velocity": -24.0,
+    "delta_separation": -0.00047999322414399304
+  },
+  {
+    "distance": 1.0,
+    "sign": 1,
+    "velocity": 1.9409861778257034,
+    "delta_separation": 3.886222839355469e-05
+  },
+  {
+    "distance": 1.0,
+    "sign": -1,
+    "velocity": -1.9409861778257034,
+    "delta_separation": -3.88026237487793e-05
+  }
+]

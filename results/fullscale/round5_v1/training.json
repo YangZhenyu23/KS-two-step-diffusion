@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "sigma_mask",
+    "seed": 88,
+    "sha256": "2fb14a1acac513c610f0cb18e50e698f08ba6c048507b58a4a01a21825750288",
+    "seconds": 490.0334845818579,
+    "probe_ms": 0.3526934515684843,
+    "parameters": 9027
+  },
+  {
+    "arm": "sigma_mask",
+    "seed": 89,
+    "sha256": "c8f68667c7067c455042e46b0d0ab34a85d9f86182870ae07db75292bca351dc",
+    "seconds": 488.97093402408063,
+    "probe_ms": 0.34009654074907303,
+    "parameters": 9027
+  },
+  {
+    "arm": "sigma_mask",
+    "seed": 90,
+    "sha256": "af8e8a6005bde0ad07c50957c10e26d4e43061ccdae4fec583041cc7720a3239",
+    "seconds": 489.5252935625613,
+    "probe_ms": 0.33920205663889647,
+    "parameters": 9027
+  },
+  {
+    "arm": "factor_separate",
+    "seed": 88,
+    "sha256": "c0997b852d907e5754f757e3dfa4d2a25fcfbe67c9a8510879c38bf82ec0331e",
+    "seconds": 474.42698676884174,
+    "probe_ms": 0.3426228044554591,
+    "parameters": 9283
+  },
+  {
+    "arm": "factor_separate",
+    "seed": 89,
+    "sha256": "aba23dd6e4c2ebeacd0ce046c7712b330039e6cee5c7ec3a4037e5e45c94c778",
+    "seconds": 474.91648850776255,
+    "probe_ms": 0.3291496867313981,
+    "parameters": 9283
+  },
+  {
+    "arm": "factor_separate",
+    "seed": 90,
+    "sha256": "5f1329041a0a142b66222234d70d12588a14ee4e53500984016fcc777acb4309",
+    "seconds": 474.1033997088671,
+    "probe_ms": 0.32858602702617645,
+    "parameters": 9283
+  },
+  {
+    "arm": "factor_cross",
+    "seed": 88,
+    "sha256": "8b97fb0fe3791cf075fa97ef4edaa09ab585c802e80635b75991c74a2fa6866c",
+    "seconds": 475.9928403105587,
+    "probe_ms": 0.33025022596120834,
+    "parameters": 9283
+  },
+  {
+    "arm": "factor_cross",
+    "seed": 89,
+    "sha256": "4327e052ae1684a3329827ff31a95182acb72abe0622e8afd9fb67734590c96a",
+    "seconds": 476.0164947900921,
+    "probe_ms": 0.33006685320287943,
+    "parameters": 9283
+  },
+  {
+    "arm": "factor_cross",
+    "seed": 90,
+    "sha256": "ea709f11521aa41fde8f8681eea2bf116749f04140ffcc07ba45b41bfc11f9f9",
+    "seconds": 476.3544362448156,
+    "probe_ms": 0.3313004598021507,
+    "parameters": 9283
+  }
+]

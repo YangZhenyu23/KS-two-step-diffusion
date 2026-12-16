@@ -50,8 +50,9 @@ def log(text: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {text}", flush=True)
 
 
-def load_cell(cell: Cell) -> dict:
-    path = DATA / "clouds" / f"{cell.key}.npz"
+def load_cell(cell: Cell, data_dir: Path | None = None) -> dict:
+    base = DATA if data_dir is None else Path(data_dir)
+    path = base / "clouds" / f"{cell.key}.npz"
     if not path.is_file():
         raise FileNotFoundError(f"missing cloud {path}; run fullscale.generate first")
     with np.load(path, allow_pickle=False) as values:
@@ -60,12 +61,13 @@ def load_cell(cell: Cell) -> dict:
     return {"clouds": clouds, "meta": meta}
 
 
-def load_training_tensors(cells: list[Cell], device: torch.device, *, dtype=torch.float32):
+def load_training_tensors(cells: list[Cell], device: torch.device, *, dtype=torch.float32,
+                          data_dir: Path | None = None):
     """Stack the training clouds: one shared initial (N,3), per-cell targets (K,N,3)."""
     initial = None
     targets = []
     for cell in cells:
-        payload = load_cell(cell)
+        payload = load_cell(cell, data_dir=data_dir)
         start = payload["clouds"]["initial"]
         target = payload["clouds"]["reference"]
         if initial is None:
@@ -182,6 +184,7 @@ def train_two_param(
     single_cell_batch: bool = False,
     max_ms_per_step: float | None = None,
     shape_target: bool = False,
+    data_dir: Path | None = None,
 ) -> dict:
     if (single_cell_batch or max_ms_per_step is not None) and not (
         cuda_graph and config.device == "cuda" and torch.cuda.is_available()
@@ -198,7 +201,7 @@ def train_two_param(
 
     log(f"training two-parameter MeanFlow: {len(cells)} cells, {steps} steps, "
         f"batch {batch_size}, N={config.n_train}, conditioning={conditioning}")
-    initial, targets = load_training_tensors(cells, device)
+    initial, targets = load_training_tensors(cells, device, data_dir=data_dir)
 
     model = TwoParamMeanflow(width=int(width), hidden_layers=3, dimension=3,
                              conditioning=conditioning).to(device)
@@ -321,7 +324,7 @@ def train_one_param(
     mu_label = f"mu={mus.pop()}" if len(mus) == 1 else f"{len(mus)} mixed mu values"
     log(f"training one-parameter control: {len(cells)} cells ({mu_label}), "
         f"{steps} steps, batch {batch_size}")
-    initial, targets = load_training_tensors(cells, device)
+    initial, targets = load_training_tensors(cells, device, data_dir=data_dir)
     log_sigma = torch.tensor([math.log10(c.sigma) for c in cells],
                              dtype=torch.float32, device=device)
 

@@ -27,7 +27,7 @@ def main():
                 archive.writestr(ZipInfo(name), (PAPER/name).read_bytes(), compress_type=ZIP_DEFLATED)
         with ZipFile(bundle) as archive:
             archive.extractall(folder)
-        for _ in range(2):
+        for _ in range(3):
             proc = subprocess.run(["pdflatex", "-interaction=batchmode", "-halt-on-error",
                                    "manuscript.tex"], cwd=folder)
             log = (folder/"manuscript.log").read_text(encoding="utf8", errors="replace")

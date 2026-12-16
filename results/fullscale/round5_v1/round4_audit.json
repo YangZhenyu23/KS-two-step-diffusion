@@ -1,0 +1,31 @@
+{
+  "protocol": "69adadb221a9135d0444db9da397864476f62ae3feeaea24362fcd6eec686a5f",
+  "pooled_then_reps": [
+    {
+      "shear": 0.19467248079635635,
+      "joint": -0.021046882170002723,
+      "D": 0.21571936296635907
+    },
+    {
+      "shear": 0.19041938815133874,
+      "joint": -0.02044421271709429,
+      "D": 0.21086360086843303
+    },
+    {
+      "shear": 0.19887252305146874,
+      "joint": -0.02165571939038391,
+      "D": 0.22052824244185265
+    }
+  ],
+  "decreasing": {
+    "sigma_extrap": {
+      "coupled_rms": true,
+      "center": true
+    },
+    "corner": {
+      "coupled_rms": true,
+      "center": true
+    }
+  },
+  "positive": true
+}

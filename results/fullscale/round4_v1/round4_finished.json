@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "protocol": "69adadb221a9135d0444db9da397864476f62ae3feeaea24362fcd6eec686a5f",
+  "session_hours": 1.2050729625351313,
+  "files": {
+    "plan.json": "8f761730979ce6fd979b054ea91f53eb2f31c581dc859bacd31c5d94a613be3f",
+    "pair_check.json": "8d5a8582483f93e83c28f1e7cfc38a620c37179c4349ad20abf3681ce9aa2c7f",
+    "detail.csv": "0be476347205f06d176a092ecfecd41f19124e872215446f2cde6d01f263cb15",
+    "sign.csv": "e803c901bf898b98a198728a3f7056ada9b053809931a872d4a14f2f913e31d7",
+    "references.csv": "4c1889ba7e7acb6839f284dafb9fdb41940acdc3453ae9dd77c3c6cb19acca51",
+    "summary.json": "b6a334e8fe7b21a1a1fd90af4f05d586b450873d948ded46ad8c1e68e37521fb"
+  }
+}

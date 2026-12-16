@@ -15,7 +15,13 @@
 
 ## [Unreleased]
 
+### 新增
+
+- **第六轮多保真十六步矩重拟合、冻结确认投影与经典吸引型 KS 对照计划及代码**（`docs/RESEARCH_PLAN.md`、`scripts/cloud_round6.py`、`scripts/test_round6.py`、`fullscale/train.py`、`scripts/launch_research.py`、`scripts/queue_bitahub.sh`）：新增 `--round6` 云端队列入口与 `train_two_param(..., data_dir=...)` 可选数据目录参数。（A）保持 4 步 MeanFlow 权重冻结，用嵌套高斯桥生成 45 个训练格 16 步参考云重拟合 24 参数物理回归 $B_{16}$，在 36 套高剪切三档参考（逐套核验 `quarter_sha256`）上分离粗标签分裂偏差与多项式基截断误差；（B）用冻结 `mf88`/`dp88` 导出 $(215,1.15)$ 与 $(215,14.2)$ 双工况投影直方图与边际；（C）反转核符号（$\chi\mapsto-\chi$，经典远场吸引）在 45 训练格 + 32 套四区平衡测试云上训练三种子 MeanFlow 并检验物理矩校准泛化。52 项本地 CPU 测试全部通过。
+
 ### 变更
+
+- **第四轮、第五轮与协方差对照原始明细入库及 JCP 研究稿审稿修订**（`results/fullscale/{round4_v1,round5_v1,followup_v1,jcp}/`、`scripts/jcp_figures.py`、`scripts/jcp_build.py`、`docs/jcp/`）：归档并校验第四轮 1,296 条三档配对记录、36 条有符号参考位移与 4 条 16 步反号力对照，第五轮 2,160 条逐点记录（432 + 1,080 + 648），以及三种子 155 格协方差各向异性校准负对照。重绘 `fig04.pdf`（补齐三档共边直方图与粒子 OT 全 6 行的分种子散点）和 `fig05.pdf`（覆盖全部 972 条固定形状分解，双外推 16 步质心项占固定形状差额 94.2%、占总平方误差 48.9%）。修订 `manuscript.tex`：加入 16 步反号力定量对比，以式 (22) 精确耦合有符号轴向位移与快流核暴露度替代反三角不等式下界，补入协方差负对照与无惩罚 OLS 敏感性上界（物理基质心/半径最大变化 0.00500 / 0.00122），厘清推理反向区间记号并优化全文学术段落与 Highlights。`jcp_build.py` 改为三遍编译稳定页码引用，19 页 PDF 与 14 文件源码包零警告通过。
 
 - **云端结果接收目录（`scripts/pull_cloud_archive.py`、`.gitignore`）**：交互 SSH 把 Bitahub 上的 `results/` 和当次清单流式保存到本地 `cloud-archive/`，该目录不入库。密码只在本机终端输入。
 

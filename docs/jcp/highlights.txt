@@ -1,5 +1,5 @@
-- Providing diffusivity lowers mean histogram distance by 45.36% versus masking it.
-- Shear-diffusion products lower exterior error by 16.12% in the moment fit.
-- Replacing squares by products at the network input raises exterior error by 11.10%.
-- At 16 steps, particle error falls 19.47% for shear alone but rises 2.10% jointly.
-- At 8 steps, centroid error accounts for 90.9% of the joint fixed-shape gap.
+- Two-parameter MeanFlow maps 3D Keller-Segel clouds across shear and diffusivity.
+- Dimensionless moment calibration lowers shear-extrapolation error by 30.99%.
+- Products cut moment-fit error by 16.12% yet raise network-input error by 11.10%.
+- Refining targets to 16 steps flips joint gain (+6.22% to -2.10%) via core shift.
+- Exact fixed-shape W2 bounds show centroid drift is 94.2% of the 16-step gap.

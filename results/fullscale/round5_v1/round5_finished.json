@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "protocol": "695defbf62a977b628e197e5e90df9ea65d9c9ee2ed2ddedb4366713f0817625",
+  "session_hours": 1.2850248165045761,
+  "supported": {
+    "moments": true,
+    "encoding": false,
+    "information": true
+  },
+  "files": {
+    "plan.json": "3b63aee66e79c020ceae6ba538f87b63af75dd37cd4ffad28287d6d3dbbd9fe5",
+    "training.json": "0b32a72eabcd418e82e2bc00adead2dbd532624d0f0eb01f4295eedf40792bfd",
+    "round4_audit.json": "27ebc1b14333703bca81653cdda16c2d8794143b142197f2bfaf99679cb29aaf",
+    "moments/summary.json": "5f75fe8ebc40ac4d30eabd10a3dfebbda98ad7790cf3c0aa2e59a038f5dde03e",
+    "moments/detail.csv": "a4f316c2d5847a0f6b3db61da01ceeec17c3aad644ad1bc37cb72230455e423f",
+    "information/summary.json": "bb18b7d6ac69dac2bb162750ff5de28c7b5b68901fe79e9955c3d83ff4824085",
+    "information/detail.csv": "02e4c41405e340d3034e6853d33e89d9467f973367aa2a2e697a41cac331f709",
+    "encoding/summary.json": "365a50781ed006ccea90c866413210ea658e776e0046cbe474bbd0807fa262cb",
+    "encoding/detail.csv": "3acb0cf97dbedb15be3a4fbf2187fc7f4e98117038c52a8c412ed5f707cd2939"
+  }
+}

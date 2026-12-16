@@ -174,10 +174,11 @@ exec /opt/conda/bin/python -u scripts/cloud_live.py --watch
 
 
 def followup_command(revision, moments=False, confirm=False, overnight=False, round2=False, round3=False,
-                     round4=False, round5=False):
+                     round4=False, round5=False, round6=False):
     # Fetch into the object database, but leave the active checkout and worker
     # untouched. Only the pinned queue script runs before the GPU lock releases.
-    stage = ("round5" if round5 else "round4" if round4 else "round3" if round3 else "round2" if round2
+    stage = ("round6" if round6 else "round5" if round5 else "round4" if round4
+             else "round3" if round3 else "round2" if round2
              else "overnight" if overnight else "confirm" if confirm
              else "moments" if moments else "followup")
     # Back up only prior metrics in the same authenticated session as the launch.
@@ -213,7 +214,7 @@ git show {revision}:scripts/queue_bitahub.sh | bash -s -- {revision} {stage}
 
 
 def live(revision, p5=False, followup=False, moments=False, confirm=False, overnight=False, round2=False, round3=False,
-         round4=False, round5=False):
+         round4=False, round5=False, round6=False):
     published = subprocess.check_output(
         ["gh", "api", f"repos/{REPOSITORY}/commits/{BRANCH}", "--jq", ".sha"],
         cwd=ROOT, text=True).strip()
@@ -223,8 +224,9 @@ def live(revision, p5=False, followup=False, moments=False, confirm=False, overn
     env.pop("SSH_ASKPASS", None)
     env["SSH_ASKPASS_REQUIRE"] = "never"
     print(f"GitHub {revision[:12]} | Ubuntu GPU | Ctrl+C disconnects the monitor only", flush=True)
-    remote = (followup_command(revision, moments, confirm, overnight, round2, round3, round4, round5)
-              if followup or moments or confirm or overnight or round2 or round3 or round4 or round5
+    remote = (followup_command(revision, moments, confirm, overnight, round2, round3, round4, round5, round6)
+              if (followup or moments or confirm or overnight or round2 or round3
+                  or round4 or round5 or round6)
               else live_command(revision, p5))
     if round5:
         remote += """
@@ -235,6 +237,17 @@ if test -s round5_finished.json; then
     tar -czf - -- round5_finished.json plan.json training.json round4_audit.json \
         moments/{summary.json,detail.csv} information/{summary.json,detail.csv} \
         encoding/{summary.json,detail.csv} | base64 -w0
+    echo
+fi
+"""
+    if round6:
+        remote += """
+cd results/fullscale/sensitivity_experiment/p5_extrapolation_v1/round6_v1
+if test -s round6_finished.json; then
+    set -o pipefail
+    printf 'KS_RESULTS: '
+    tar -czf - -- round6_finished.json plan.json training_moments.csv canonical_projections.json \
+        multifidelity/{summary.json,detail.csv} attractive/{summary.json,detail.csv,training.json} | base64 -w0
     echo
 fi
 """
@@ -258,16 +271,18 @@ fi
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-round4.log"
     if round5:
         monitor = Path(tempfile.gettempdir()) / "ks-bitahub-round5.log"
+    if round6:
+        monitor = Path(tempfile.gettempdir()) / "ks-bitahub-round6.log"
     print(f"Monitor: {monitor}", flush=True)
     with monitor.open("w", encoding="utf-8") as log:
         with subprocess.Popen(command, env=env, stdout=subprocess.PIPE,
                               text=True, encoding="utf-8", errors="replace") as session:
             for line in session.stdout:
                 if ((round3 or round5) and line.startswith("KS_ARCHIVE: ")) or (
-                        round5 and line.startswith("KS_RESULTS: ")):
+                        (round5 or round6) and line.startswith("KS_RESULTS: ")):
                     raw = base64.b64decode(line.split(": ", 1)[1].strip(), validate=True)
                     sha = hashlib.sha256(raw).hexdigest()
-                    number = 5 if line.startswith("KS_RESULTS: ") else (4 if round5 else 2)
+                    number = (6 if round6 else 5) if line.startswith("KS_RESULTS: ") else (4 if round5 else 2)
                     dest = monitor.with_name(f"ks-round{number}-{sha[:12]}.tar.gz")
                     dest.write_bytes(raw)
                     line = f"KS_BACKUP: {dest} bytes={len(raw)} sha256={sha}\n"
@@ -292,8 +307,11 @@ def main():
     action.add_argument("--round3", action="store_true", help="archive round2 metrics and queue T1-T4 only")
     action.add_argument("--round4", action="store_true", help="signed-force check and 4/8/16-step paired sensitivity")
     action.add_argument("--round5", action="store_true", help="archive round4 and queue matched two-parameter controls")
+    action.add_argument("--round6", action="store_true", help="queue 16-step training-moment refit, canonical projections and attractive-KS control")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if args.round6:
+        return live(revision, round6=True)
     if args.round5:
         return live(revision, round5=True)
     if args.round4:
