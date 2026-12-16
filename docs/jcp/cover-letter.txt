@@ -1,10 +1,10 @@
 Dear Editors of the Journal of Computational Physics,
 
-Please consider the manuscript “When does moment calibration improve extrapolation of particle maps for three-dimensional Keller–Segel flow?” for publication as a research article.
+Please consider the manuscript “Moment calibration and fixed-shape transport error in a three-dimensional Keller–Segel particle benchmark” for publication as a research article.
 
-The computational question is whether a trained particle map needs a second learned model when it is evaluated beyond its training range. We use a regression fitted to the existing training clouds to change only the centroid and total radius. This restriction permits a direct calculation of the best achievable translation and isotropic scaling for each predicted shape. The resulting diagnostic separates errors in the moment predictor from errors that a moment correction cannot remove.
+When a learned particle map fails to extrapolate, should one improve the predicted shape or the moments used to position and scale it? We compute the minimum quadratic Wasserstein distance attainable by translating and isotropically scaling each empirical shape. We then measure how closely a regression fitted to the original training clouds approaches that minimum. The numerical target is a specific regularized particle benchmark, whose pair force is repulsive beyond the regularization length.
 
-The distinction matters in numerical practice. On a held-out factorial design, calibration reduces the mean histogram transport distance by 30.99% when only shear exceeds the training range and by 11.17% when both shear and diffusion do. With a finer reference step and transport on particle subsamples, the corresponding reductions are 21.56% and 0.32%. A comparison based only on the pooled histogram score would conceal the second result.
+On 36 new parameter pairs, calibration reduces the mean histogram distance by 30.99% when only shear exceeds the training range and by 11.17% when both shear and diffusivity do. A paired refinement study on the 18 high-shear conditions distinguishes a limitation of the shape from a limitation of the correction. Against the finer reference, calibration recovers 89.1% of the available reduction in mean particle distance for shear alone but only 1.3% for joint extrapolation. In the latter region, centroid error accounts for 90.9% of the remaining squared gap to the optimum.
 
 The manuscript reports the particle update, the paired evaluation design, the sensitivity to discretization, and the measured cost of an alternative learned correction. We believe these comparisons will interest readers who use learned particle solvers in repeated parameter studies.
 

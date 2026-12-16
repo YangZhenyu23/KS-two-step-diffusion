@@ -101,6 +101,7 @@
         "dt": "coarse",
         "direct": 0.189898886795629,
         "calibrated": 0.14240722689821955,
+        "true_moments": 0.13739509122442742,
         "optimal": 0.13714442824866535,
         "gap": 0.0015476284151922678,
         "center_sq": 0.000671392500669346,
@@ -113,6 +114,7 @@
         "dt": "fine",
         "direct": 0.18214519868227666,
         "calibrated": 0.14287265057954276,
+        "true_moments": 0.13829750608821198,
         "optimal": 0.13804396702841032,
         "gap": 0.0014242631056607788,
         "center_sq": 0.0008547681749185038,
@@ -125,6 +127,7 @@
         "dt": "coarse",
         "direct": 0.28254926411470793,
         "calibrated": 0.26496651290536977,
+        "true_moments": 0.22378491748424953,
         "optimal": 0.22316108033972595,
         "gap": 0.02452151461984863,
         "center_sq": 0.019081225323369953,
@@ -137,6 +140,7 @@
         "dt": "fine",
         "direct": 0.2896063194960992,
         "calibrated": 0.2886858656673572,
+        "true_moments": 0.2198829178770198,
         "optimal": 0.219301706696151,
         "gap": 0.04192091334439528,
         "center_sq": 0.03809694139191237,
@@ -144,17 +148,56 @@
         "centroid_fraction": 0.9087812824814285,
         "total_fraction": 0.4161662786984606
       }
+    ],
+    "rms_centroid_shift_lower_bound": {
+      "corner": 0.059193926115834905,
+      "sigma_extrap": 0.014106961079159167
+    },
+    "increases": {
+      "corner": 162,
+      "sigma_extrap": 91
+    },
+    "fine_joint_centroid_share_by_mu": {
+      "5.3": 0.05140334563411384,
+      "8.3": 0.19074010849153739,
+      "14.2": 0.7578565458743487
+    }
+  },
+  "diagnostics": {
+    "sd_reductions": 27,
+    "sd_ratio_215": {
+      "0.35": 7.334601774723351,
+      "1.15": 3.529916940587677,
+      "3.35": 3.672444859204519,
+      "5.3": 6.203011436495272,
+      "8.3": 4.751659726931334,
+      "14.2": 1.8002981791289445
+    },
+    "three_seed_primary_edges_pct": {
+      "corner": 10.981112432448247,
+      "sigma_extrap": 33.86979966882119
+    },
+    "exterior_p90": {
+      "calibrated": 0.37225672501144236,
+      "direct": 0.46634131770299253
+    },
+    "eta_one_log_radius": [
+      -0.003287822841581939,
+      -0.002192574135975945,
+      0.008280483270392448
     ]
   },
   "sha256_lf": {
     "round2_v1/factorial36/detail.csv": "364a692bef6f88930674de121d2d7ac250f80443be5119d972c04fed7ae7bbc8",
     "round3_v1/t34/detail.csv": "64a2a9dc3a3e2b5e92edd70e19fe7ce72d42ad92d1faeee2ca21a78cc8754921",
     "round2_v1/round2_finished.json": "9a5900c4d425384f120c0ab59ac1c0f012761003e9db2fd6097c6d6d53270bd4",
-    "jcp/pilot_histograms.json": "67f913018b19b00816e1a158829da6d037f66694300f50f4f9d2aa543ccfe774",
+    "jcp/pilot_histograms.json": "364f3e3270cb43e1cbd41f74eb63dabd99ad76b50a173fcba6134ed141b2b2d6",
     "round2_v1/plan.json": "0b856c7b60f7e66aac0decea63912ecbe3dc1981fc88e088fe6e9da946f1210c",
     "round2_v1/calibration.json": "b910cacf231703c064e582a54a1ba5b012895c5fdfd223f135c852ea9ee0fb3f",
     "round3_v1/t2_summary.json": "77a24e2afbc10440030f94c59bee4a17d094b160edfbd54ccd61e57e76442b17",
+    "round3_v1/t2/detail.csv": "9e59962e519bde868b32039bb1e3f0f03234dc03ca21fb41c1f046aebbce200c",
     "round2_v1/r3_latency.json": "96950f0f17e35772f1311f5f5ae9cd8cefb4155c54472ade3e5a5626a1e8a633",
+    "overnight_v1/s4_physical_references.json": "cc6f79b1d4ddf2238c9760f0554072689c704319a0c5b1ccfbe7fa1c8f0020f4",
     "overnight_v1/s4_boundary.json": "6cf30b13eab827da1529b83ea4aa63b9ec0fa54d50164e925c1ca1efbb3ff5d9",
     "overnight_v1/s4_transfer.json": "f625e2f6302799acf1355b859aac949dc917fee4a73403f64f95ff32a8b44046"
   }

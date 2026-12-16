@@ -9,7 +9,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from fullscale import scale_shape
+from fullscale import evaluate, scale_shape
 from fullscale.model import sample_two_param
 from fullscale.train import load_two
 from dp_two_param import TwoParamCorrector, apply_corrector
@@ -22,7 +22,7 @@ def main():
     pilot = DATA / "extrapolation"
     mf_path = pilot / "mf_s88/mf_two_param.pt"
     dp_path = pilot / "dp_s88/dp_corrector.pt"
-    cell = "s15_m05"  # first shear level above the training box, baseline diffusion
+    cell = "s19_m05"  # maximum grid shear, baseline diffusivity
     base = DATA / "data/full"
     files = {p["key"]: p for p in json.loads((base / "manifest.json").read_text())["cells"]}
     path = base / files[cell]["file"]
@@ -39,16 +39,27 @@ def main():
         source, ref = torch.from_numpy(f["source"]), f["reference"]
         meta = json.loads(f["meta"].item())
         assert np.array_equal(f["initial"], source.numpy())
-    # The archive embeds wall time. Repacking with the manifest time reproduced
-    # b9f10162dc49... exactly; pin the coordinate bytes independently of timing.
+    # The archive embeds wall time. Pin coordinate bytes separately.
+    assert all(v == files[cell][k] for k, v in meta.items() if k != "seconds")
     hashes["reference"] = sha256(ref.tobytes()).hexdigest()
     hashes["source"] = sha256(source.numpy().tobytes()).hexdigest()
-    assert hashes["reference"] == "cccb6a4ca11c014ea1ccebab5d52deb8be8654aa148227bbc797c20a07ae81d6"
+    assert hashes["reference"] == "9408c1f5b1db7ff5bec99ad046c6def8314191d16f00b4e306f9b1be16690b63"
     assert hashes["source"] == files[cell]["initial_sha256"]
-    assert (meta["sigma"], meta["mu"]) == (160, 1)
-    raw = sample_two_param(mf, source, 160., 1.)
-    fixed = scale_shape.restore(scale_shape.normalize(raw[None])[0][0], spec, 160., 1.)
-    clouds = [ref, raw.numpy(), apply_corrector(dp, raw, 160., 1.), fixed.numpy()]
+    sigma, mu = meta["sigma"], meta["mu"]
+    assert (sigma, mu) == (200, 1)
+    raw = sample_two_param(mf, source, sigma, mu)
+    fixed = scale_shape.restore(scale_shape.normalize(raw[None])[0][0], spec, sigma, mu)
+    clouds = [ref, raw.numpy(), apply_corrector(dp, raw, sigma, mu), fixed.numpy()]
+    grid = evaluate.shared_edges(clouds, 16)
+    target = evaluate.measure(ref, grid, 16)
+    scores = []
+    for x in clouds:
+        a = x.astype(np.float64)
+        center = a.mean(0)
+        radius = np.sqrt(((a-center)**2).sum(1).mean())
+        w2 = 0. if x is ref else evaluate.solve(target, evaluate.measure(x, grid, 16))["w2"]
+        scores.append(dict(cx=center[0], radius=radius, w2=w2))
+    print(scores)
     # Match paper_reproduction/ks.py::_projections(bins=None, density=True).
     # Store counts, not particle positions; divide by N and bin area at render time.
     lo = np.min([x.min(0) for x in clouds], axis=0).astype(float)
@@ -64,7 +75,7 @@ def main():
             assert hist.sum() == len(x)
             row.append(hist.astype(int).tolist())
         counts.append(row)
-    result = dict(cell=cell, sigma=160, mu=1, seed=88, n=len(ref), sha256=hashes,
+    result = dict(cell=cell, sigma=sigma, mu=mu, seed=88, n=len(ref), sha256=hashes, scores=scores,
                   rows=["Reference", "MF", "MF + DP", "Calibrated MF"],
                   edges=[e.round(6).tolist() for e in edges], counts=counts)
     payload = json.dumps(result, separators=(",", ":")) + "\n"
