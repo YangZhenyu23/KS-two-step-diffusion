@@ -1,0 +1,14 @@
+Dear Editors of the Journal of Computational Physics,
+
+Please consider the manuscript “When does moment calibration improve extrapolation of particle maps for three-dimensional Keller–Segel flow?” for publication as a research article.
+
+The computational question is whether a trained particle map needs a second learned model when it is evaluated beyond its training range. We use a regression fitted to the existing training clouds to change only the centroid and total radius. This restriction permits a direct calculation of the best achievable translation and isotropic scaling for each predicted shape. The resulting diagnostic separates errors in the moment predictor from errors that a moment correction cannot remove.
+
+The distinction matters in numerical practice. On a held-out factorial design, calibration reduces the mean histogram transport distance by 30.99% when only shear exceeds the training range and by 11.17% when both shear and diffusion do. With a finer reference step and transport on particle subsamples, the corresponding reductions are 21.56% and 0.32%. A comparison based only on the pooled histogram score would conceal the second result.
+
+The manuscript reports the particle update, the paired evaluation design, the sensitivity to discretization, and the measured cost of an alternative learned correction. We believe these comparisons will interest readers who use learned particle solvers in repeated parameter studies.
+
+Thank you for considering the manuscript.
+
+Sincerely,
+Zhenyu Yang

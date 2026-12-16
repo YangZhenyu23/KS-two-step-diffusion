@@ -1,0 +1,4 @@
+- A 24-coefficient fit calibrates a frozen three-dimensional particle map.
+- Histogram error falls by 30.99% for shear alone and 11.17% for joint extrapolation.
+- The joint gain falls to 0.32% with finer time steps and particle transport.
+- A fixed-shape optimum separates centroid and radius contributions to the gap.

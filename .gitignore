@@ -42,4 +42,5 @@ desktop.ini
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+docs/jcp/manuscript.spl
 HARRY_NOTE_for_Harry/

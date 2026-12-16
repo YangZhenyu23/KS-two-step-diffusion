@@ -1,0 +1,692 @@
+\documentclass[3p,number,sort&compress]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\journal{Journal of Computational Physics}
+\newcommand{\wh}{W_{2,16}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\plotnote}{The plotting code was developed with AI assistance.}
+\newcommand{\art}[2]{\includegraphics[width=#1\linewidth]{figures/fig#2.pdf}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1 }
+\makeatother
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.72}
+\raggedbottom
+\begin{document}
+\begin{frontmatter}
+\title{When does moment calibration improve extrapolation of particle maps for three-dimensional Keller--Segel flow?}
+% Confirm author order, affiliations and corresponding author before submission.
+\author{Zhenyu Yang}
+\begin{abstract}
+A particle map trained at moderate shear and diffusivity can misplace a cloud
+or give it the wrong spatial extent even when its normalized shape is useful.
+We test whether replacing the centroid and root-mean-square radius of a
+frozen MeanFlow prediction improves extrapolation for a regularized
+three-dimensional Keller--Segel particle system. A regression with 24
+coefficients uses the same 45 training conditions as the map. It predicts
+the log radius relative to that of a freely diffusing ball. On a separate
+factorial design with two simulations per condition and five training seeds,
+calibration reduces the mean histogram Wasserstein distance by 30.99\% for
+shear extrapolation alone and by 11.17\% when both parameters exceed the
+training range. The contrast persists when the reference time step is halved
+and transport is computed on particle subsamples, but the respective
+reductions become 21.56\% and 0.32\%. We derive the best translation and
+isotropic scaling for a fixed empirical shape. For joint extrapolation at
+the finer step, centroid error accounts for 90.9\% of the excess squared
+distance above this optimum, but only 41.6\% of the total squared distance.
+At two network evaluations, a separately trained residual map does not
+improve the mean exterior score over two evaluations of the calibrated
+generator. The results identify a regime where moment correction is effective
+and a regime where the reference discretization changes its practical value.
+\end{abstract}
+\begin{keyword}
+Keller--Segel system \sep Interacting particles \sep MeanFlow \sep
+Optimal transport \sep Parameter extrapolation \sep Moment calibration
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+Suppose a terminal particle distribution is needed at a shear rate larger
+than any used to train a surrogate. A small error in mean velocity then
+displaces the entire predicted cloud. Increasing diffusivity introduces a
+different difficulty: the cloud spreads in directions transverse to the
+flow, changing both its size and the velocities sampled by the particles.
+Correcting a translation and correcting a spread are inexpensive operations.
+It is less clear whether the corrections remain accurate when shear and
+diffusivity increase together.
+
+DeepParticle fits transport maps by minimizing a discrete Wasserstein
+distance on particle data \cite{dp,ksdp}. Bidirectional maps have also been
+studied for low-dimensional systems, including three-dimensional
+Keller--Segel flow \cite{bdp}. MeanFlow instead learns a velocity averaged
+over a time interval \cite{mf}. Shen et al.\ \cite{twostep} combine a
+MeanFlow prediction with a separate DeepParticle correction and assess the
+result using parameter sweeps and projected densities. A second evaluation
+of the same velocity network is also possible. It changes the sampling
+schedule without fitting a second model. We distinguish these two uses of
+a second network evaluation throughout.
+
+We study a narrower question than learning a new transport map. Given a
+fixed map and the terminal clouds already used to train it, how much of
+the error outside the training range can be removed by predicting just
+four numbers? The proposed correction translates every particle by the
+same amount and multiplies all centered coordinates by a single factor.
+It cannot rotate the cloud, change an aspect ratio, or repair a misplaced
+tail relative to the center. This restriction makes it possible to compute
+the best attainable error for each empirical shape and to measure how far
+the fitted correction falls short.
+
+An earlier test of a uniform benefit at elevated diffusivity missed its
+target. This motivated a different, regional hypothesis: the relative gain
+should be larger for shear extrapolation alone than for simultaneous
+extrapolation. We evaluate this contrast on new parameter pairs and then
+revisit the same predictions with coupled reference trajectories. The key
+distinction is between a large error that no translation or isotropic
+rescaling can remove and a large error left by an inaccurate moment
+predictor. These lead to different choices for the next numerical experiment.
+
+\section{Particle dynamics and frozen maps}
+\subsection{The numerical target}
+We use nondimensional coordinates, with $x$ along the flow and $(y,z)$
+transverse to it. The target is the terminal empirical measure of a
+regularized Keller--Segel particle scheme in $\R^3$, not an exact solution
+of the unregularized continuum equation. The initial distribution is
+uniform in the solid ball of radius $R_0=1$ centered at the origin. Set
+$f(X)=\exp(-y^2-z^2)$ for $X=(x,y,z)$, and let
+\begin{equation}
+ K_\delta(q)=\frac{\|q\|}{4\pi(\|q\|^2+\delta^2)},\qquad
+ \nabla K_\delta(q)=
+ \frac{(\delta^2-\|q\|^2)q}{4\pi\|q\|(\|q\|^2+\delta^2)^2}
+ \quad(q\ne0).
+\end{equation}
+The implementation assigns zero force to coincident particles. For a time
+step $\tau$, shear amplitude $\sigma$ and diffusivity $\mu$, the update is
+\begin{align}
+ Y_i &= X_i^n+\tau\sigma f(X_i^n)e_x, \label{eq:shear}\\
+ X_i^{n+1} &= Y_i-\frac{\chi\tau}{N}\sum_{j\ne i}\nabla K_\delta(Y_i-Y_j)
+                +\sqrt{2\mu\tau}\,Z_i^n. \label{eq:solver}
+\end{align}
+Here $Z_i^n$ are independent standard Gaussian vectors, $N=10^5$,
+$\chi=16\pi$, $\delta=0.1$, and $T=0.02$. The interaction is evaluated
+\emph{after} advection. The primary reference takes four steps of
+$\tau=0.005$. Pair forces are accumulated in double precision, in blocks
+of 256 target particles, and terminal coordinates are stored in single
+precision. Each step requires $O(N^2)$ pair evaluations.
+
+The odd force in Eq.~\eqref{eq:solver} cancels in the particle mean. Writing
+$c^n=N^{-1}\sum_i X_i^n$ and using bars for averages over particles gives
+\begin{equation}
+ c_x^{n+1}-c_x^n=\tau\sigma\,\overline{f(X^n)}
+                    +\sqrt{2\mu\tau}\,\overline{Z_x^n}.
+ \label{eq:center}
+\end{equation}
+Thus even the mean axial displacement depends on transverse motion.
+The identity motivates a shear--diffusion interaction in the regression;
+it does not determine the sign of a fitted centroid error.
+
+\subsection{Generator and residual map}
+We follow the interval-velocity formulation of MeanFlow \cite{mf,twostep}.
+The artificial time direction runs from the initial particle $x_1$ at
+$t=1$ to its simulated endpoint $x_0$ at $t=0$. Training pairs use the
+same particle index. For $z_t=(1-t)x_0+t x_1$, $v=x_1-x_0$ and
+$p=(\log_{10}\sigma,\log_{10}\mu)$, the network $u_\theta(z_t,s,t,p)$
+has seven inputs, three hidden layers of width 64 with SELU activations,
+and three outputs. Its training loss is
+\begin{equation}
+ \E\left\|u_\theta-\operatorname{sg}\!
+ \left[v-(t-s)\left(\partial_t u_\theta+
+                  D_z u_\theta\,v\right)\right]\right\|^2 ,
+ \label{eq:mf}
+\end{equation}
+where $\operatorname{sg}$ stops differentiation of the target. The directional
+derivative holds $s$ and $p$ fixed. Two independent normal variates of
+mean $-0.4$ and variance one are transformed by the logistic function and
+sorted to obtain $s\le t$; half the batch is set to $s=t$. Adam uses a
+learning rate of $10^{-3}$ and mixed-condition batches of 4096 particles.
+The training schedule uses three warm-up updates and $1.44\times10^6$
+replays of the captured update.
+
+At inference, an interval $(s,t)$ maps $x$ to
+$x-(t-s)u_\theta(x,s,t,p)$. We use either $1\to0$ (MF) or
+$1\to1/2\to0$ (MF twice). Neither schedule fits parameters at test time.
+The alternative, denoted MF + DP, applies a separately trained near-identity
+map $D$ to one MF output. It has two width-64 residual blocks with layer
+normalization and SiLU activations and a zero-initialized output head.
+For predicted particles $q_i$ and target particles $x_i$ its objective is
+\begin{equation}
+ \frac1M\sum_{i=1}^M \left(
+ \|D(q_i,p)-x_{\pi(i)}\|^2+\|D(q_i,p)-q_i\|^2\right).
+\end{equation}
+Every ten updates, a new condition and batch of $M=2000$ particles are
+sampled and a minimum-cost assignment $\pi$ is computed on the CPU from
+the current outputs. Both batch and assignment are held fixed in between.
+Each corrector uses 90,000 Adam updates at $10^{-4}$. We train one variant
+in physical coordinates and another on separately centered, unit-radius
+predictions and targets. The latter is normalized again before restoring
+the fitted moments. These comparisons keep the generator fixed.
+
+\begin{figure}[tbp]
+\centering
+\art{.86}{01}
+\caption{Projected probability densities at $(\sigma,\mu)=(160,1)$ and
+$T=0.02$ for a pilot checkpoint (seed 88), separate from the factorial
+experiment. Each column integrates out one coordinate and uses common axes
+and a common linear color scale across rows. Counts are divided by
+$10^5(0.05)^2$; there is no smoothing. The last row changes the location
+and size of the second row without changing its normalized shape.
+\plotnote}\label{fig:project}
+\end{figure}
+
+\section{Calibration and a fixed-shape benchmark}
+\subsection{A four-output fit to training moments}
+For a probability measure $P$ with finite second moment, define
+$c_P=\int x\,dP$ and
+$r_P=(\int\|x-c_P\|^2\,dP)^{1/2}$. The radius is a total root-mean-square
+(RMS) distance, not a standard deviation for each coordinate. In the
+absence of shear and interactions the initial second moment is
+$3R_0^2/5$, and independent Brownian increments add $6\mu T$. This gives
+a reference radius $b$ and dimensionless variables
+\begin{equation}
+ b=\sqrt{3R_0^2/5+6\mu T},\qquad S=\sigma T/R_0,\qquad
+ \eta=6\mu T/b^2,\qquad
+ \phi=(1,S,S^2,\eta,S\eta,S^2\eta)^\top .
+\end{equation}
+The free radius is a baseline, not a moment closure for the interacting
+system. The bounded variable $\eta$ expresses the fraction of the free
+second moment due to diffusion. At fixed $\eta$, the fitted centroid
+is quadratic in $S$. At fixed $S$ it is only linear in $\eta$.
+
+For the 45 training conditions, stack $\phi^\top$ in $\Phi$ and
+$(c_P^\top,\log(r_P/b))$ for each simulated terminal cloud in $L$.
+With $J=\operatorname{diag}(0,1,1,1,1,1)$, solve
+\begin{equation}
+  (\Phi^\top\Phi+10^{-3}J)B=\Phi^\top L,\qquad
+  (\tilde c^\top,\ell)=\phi^\top B,\qquad \tilde r=b\exp(\ell).
+  \label{eq:fit}
+\end{equation}
+The intercept is unpenalized. The same 24 coefficients serve all network
+seeds. For a nondegenerate predicted cloud $Q$ the output is
+\begin{equation}
+ \mathcal C(q_i)=\tilde c+\frac{\tilde r}{r_Q}(q_i-c_Q).
+ \label{eq:restore}
+\end{equation}
+Moments are computed over the entire cloud, not over inference batches.
+The operation costs $O(N)$ and needs no target particles at test time.
+The centroid-only and radius-only controls retain $r_Q$ and $c_Q$,
+respectively. Figure~\ref{fig:project} illustrates the restricted family
+of changes in three projections. These are marginals, not sections through
+the origin.
+
+\subsection{What can translation and isotropic scaling achieve?}
+For two nondegenerate measures $P,Q$, write $c=c_P$, $m=c_Q$,
+$r=r_P$, $a=r_Q$. Let $U=(X-c)/r$, $V=(Y-m)/a$ for $X\sim P,Y\sim Q$,
+and let $h$ be the squared quadratic Wasserstein distance between the
+laws of $U$ and $V$. In one dimension, the decomposition into location,
+scale and shape can be written using quantile correlations \cite{irpino}.
+For the scalar radius used here a direct coupling argument works in
+any dimension. By the definition of quadratic transport \cite{ot},
+\begin{align}
+ W_2^2(P,Q)
+ &=\inf_{\pi\in\Pi(P,Q)}\int\|x-y\|^2\,d\pi(x,y) \nonumber\\
+ &=\|c-m\|^2+r^2+a^2-2ra\sup\E[U^\top V] \nonumber\\
+ &=\|c-m\|^2+(r-a)^2+ra h . \label{eq:decomp}
+\end{align}
+The affine normalizations are invertible, so every coupling of normalized
+variables corresponds to one of the original variables. Both normalized
+second moments equal one, giving $h=2-2\sup\E[U^\top V]$. Independence
+is an admissible coupling and gives $0\le h\le2$.
+
+For a fixed law of $V$, minimize Eq.~\eqref{eq:decomp} over the location
+and a nonnegative radius. Completing the square yields
+\begin{align}
+ m_*&=c,\qquad a_*=r(1-h/2),\qquad W_*^2=r^2(h-h^2/4),
+ \label{eq:oracle}\\
+ W_{\rm cal}^2-W_*^2
+ &=\|c-m_{\rm cal}\|^2+(a_{\rm cal}-a_*)^2 .
+ \label{eq:gap}
+\end{align}
+The endpoint $a_*=0$ is included by continuity. Even the exact reference
+radius need not minimize transport cost: shrinking the predicted cloud
+reduces the shape term when $h>0$. Matching the reference moments instead
+of using $a_*$ incurs an additional $r^2h^2/4$.
+
+Equations~\eqref{eq:decomp} and \eqref{eq:gap} answer different questions.
+The former partitions total squared error; the latter partitions the
+remaining opportunity for moment correction. The optimum uses reference
+information and is a diagnostic, not a prediction or a lower bound for a
+method that can change shape. When measuring subsamples, $m_{\rm cal}$
+and $a_{\rm cal}$ are the moments of the actual calibrated subsample.
+They need not equal the full-cloud regression outputs. Rebinning can change
+normalized shape, so we use Eq.~\eqref{eq:gap} only on particles.
+
+\section{Evaluation design}
+\subsection{From exploratory tests to a regional comparison}
+The training set contains 45 pairs selected from $\sigma=10,20,\ldots,200$
+and $\mu\in\{10^{-1+0.2j}:j=0,\ldots,8\}\cup\{10\}$. Its upper bounds
+are $150$ and $10^{0.6}\simeq3.981$. The training index list is given in
+Appendix~\ref{sec:train}. We use the bounding rectangle, not the convex
+hull, to assign regions. The other 155 grid pairs were used for exploration.
+An earlier three-seed test at $\sigma=30,80,130,170,200$ crossed with
+$\mu=5,6.3,7.94$ used a shared initial cloud. Its mean distance fell from
+0.210981 to 0.191257, a 9.35\% reduction below the planned 20\% target.
+This historical aggregate is reported for context. A further 24 conditions
+helped formulate the regional comparison and are excluded from its test.
+
+Before scoring the new design we fixed the checkpoints, the primary
+contrast and the following Cartesian product:
+\begin{align*}
+ \sigma&\in\{35,85,135,165,185,215\},\\
+ \mu&\in\{0.35,1.15,3.35,5.3,8.3,14.2\}.
+\end{align*}
+The first three levels of each coordinate are inside its training range.
+This gives nine conditions per region: interior, shear only, diffusion
+only and joint extrapolation. Two independent draws of initial particles
+and driving noises per condition give 72 simulations. Each method uses the
+corresponding initial cloud. The MF seeds are 88--92. Comparisons with
+DP restrict \emph{all} methods to seeds 88--90. No network or regression
+was tuned on the 36 conditions.
+
+\subsection{Scoring and decision rule}
+For each condition and simulation replicate, all predictions and the
+reference share the axis-aligned range of their pooled coordinates,
+padded by $10^{-6}$ times the span at either end. Each axis has 16 equal
+bins. Each occupied cell carries its empirical mass at its center.
+We denote the square root of the minimum transport cost with squared
+Euclidean ground cost by $\wh$. This is discrete optimal transport on
+histograms, not exact transport on the original $10^5$ points. The bin
+width depends on the set of methods, so all paired comparisons use the
+same edges within an experiment.
+
+Let $\bar W_{k,A}$ denote the mean distance for method $k$ in region $A$.
+We first average replicates within each condition and seed, then give
+conditions and seeds equal weight. With $0$ denoting MF and $C$ calibrated
+MF, define
+\begin{equation}
+ G_A=1-\frac{\bar W_{C,A}}{\bar W_{0,A}},\qquad
+ I_A=\bar W_{0,A}-\bar W_{C,A},\qquad
+ D=G_{\rm shear}-G_{\rm joint}.
+\end{equation}
+The primary comparison requires positive $D$ in each replicate, positive
+pooled $D$ and $I_{\rm shear}-I_{\rm joint}$, and a mean seed-specific
+$D$ exceeding twice its sample standard error across five paired seeds.
+This is a descriptive decision rule. The five networks share training
+data, the conditions form a fixed grid, and replicate scores are paired
+across methods. We do not treat all scores as independent observations
+or interpret the rule as a population significance test.
+
+\subsection{Coupled references and particle transport}
+For the 18 high-shear conditions we repeat the scoring with the first
+three seeds and $\tau/2=0.0025$. For each coarse standard normal vector
+$Z$ we draw an independent $B'\sim\mathcal N(0,I_3)$ and use the two
+vectors $(Z+B')/\sqrt2$ and $(Z-B')/\sqrt2$ for the half steps. Their
+Brownian increments sum to the coarse increment. We verify the coarse
+replay against the archived cloud before using the fine reference.
+Predictions remain unchanged. The two references and all included
+predictions share bin edges in this comparison.
+
+For particle transport, draw two independent index sets without replacement,
+one for the reference and one for the predictions, each of size 5000.
+Reuse them across methods and time steps. Repeat three times for each
+condition, simulation and seed. Solve the unregularized equal-weight
+transport problem for the normalized shapes and for the calibrated
+particles. Recover the direct distance by Eq.~\eqref{eq:decomp} and
+check the calibrated distance against the independent solve. The resulting
+648 particle comparisons contain paired observations, not 648 independent
+simulations. Finite-sample transport error remains \cite{empirical}. Neither
+this follow-up nor the regression ablations constitute another independent
+test of the regional hypothesis.
+
+\section{Results}
+\subsection{Shear extrapolation benefits more than joint extrapolation}
+Calibration reduces the mean $\wh$ from 0.27761 to 0.22147 across the
+27 exterior conditions (Table~\ref{tab:region}). The gain is 30.99\% for
+shear alone and 11.17\% for joint extrapolation. The pooled contrast is
+19.81 percentage points, computed before rounding the two gains. The
+corresponding difference of absolute improvements is 0.02360. The two
+simulation replicates give 19.25 and 20.38 percentage points. Averaging
+the five seed-specific contrasts instead gives 19.10 percentage points,
+against twice the standard error of 7.87 points. The difference between
+19.81 and 19.10 arises because taking a ratio and averaging do not commute.
+The regional rule is met. The pooled 20.23\% on this different design
+does not change the outcome of the earlier 15-condition test.
+
+\begin{table}[tbp]
+\centering
+\caption{Mean $\wh$ with one MF evaluation, five training seeds and two
+simulations per condition. The two middle controls replace only the
+indicated moment. Gain compares replacement of both moments with MF.
+Each region contains nine conditions; the last row pools the three
+exterior regions.}\label{tab:region}
+\begin{tabular}{lrrrrr}
+\toprule
+Region & MF & Centroid only & Radius only & Both & Gain (\%)\\
+\midrule
+\tablerows{regional.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\art{.97}{02}
+\caption{Mean $\wh$ versus shear at the six diffusivities of the new
+factorial design. Markers denote tested conditions; lines connect means
+over two simulations and five seeds. Shading indicates $\sigma>150$.
+The bottom row also exceeds the training range in diffusivity.
+Numbers in parentheses count evaluations of the same MF network. All
+panels use identical axes. \plotnote}\label{fig:sweep}
+\end{figure}
+
+Figure~\ref{fig:sweep} shows why the size of the contrast depends on the
+shear range. At $\sigma=165$, the difference in \emph{absolute}
+improvements is $-0.00860$ despite a positive relative contrast. At 185
+and 215 the absolute differences are 0.01969 and 0.05970. Omitting 215
+leaves a contrast of 14.50 percentage points and an absolute difference
+of 0.00555. Both signs persist in all nine leave-one-level-out checks
+that remove one high shear level or one diffusivity level. These checks
+probe sensitivity to the selected levels, not to untested flow fields.
+
+\subsection{Which moment matters?}
+Replacing the centroid alone reduces the shear-only mean from 0.20044 to
+0.14668, whereas replacing the radius alone raises it to 0.20483.
+The ordering reverses under diffusion extrapolation. At joint conditions
+the centroid-only prediction is worse than MF on average, and the
+radius-only score of 0.29391 is lower than the combined score of 0.30613.
+Figure~\ref{fig:maps} also shows that the joint correction is not uniformly
+beneficial: at $(135,5.3)$ and $(165,5.3)$ the mean errors increase by
+0.00055 and 0.00117, respectively. Selecting a correction separately for
+each region after seeing these results would require a new test.
+
+\begin{figure}[tbp]
+\centering
+\art{1}{03}
+\caption{Percentage reduction in $\wh$ relative to one MF evaluation,
+using the ratio of means within each condition. Negative values denote
+deterioration. Numbers are rounded to whole percentages; the common
+diverging scale is centered at zero. Black rules separate tested levels
+inside and outside each training range. Axis positions are categorical.
+\plotnote}\label{fig:maps}
+\end{figure}
+
+To separate the roles of the features and the free radius, we cross
+$\phi$ with a second six-term basis $(1,u,v,u^2,uv,v^2)$, where
+$u=\log_{10}\sigma$ and $v=\log_{10}\mu$, and fit either $\log r$ or
+$\log(r/b)$. All fits use Eq.~\eqref{eq:fit}'s penalty and training
+conditions. Table~\ref{tab:basis} uses fresh common edges for this set of
+methods. The physical basis lowers the shear-only centroid RMSE from
+0.27557 to 0.01133. With this basis fixed, using the free-radius offset
+lowers the diffusion-only radius RMSE from 0.16991 to 0.01365. The
+offset alone cannot repair poor centroid extrapolation. Conversely, the
+physical basis alone gives a diffusion-only distance of 0.29665, larger
+than the uncorrected 0.28775.
+
+\begin{table}[tbp]
+\centering
+\caption{Crossed regression controls. Entries are mean $\wh$ on a grid
+shared within this ablation; its exterior MF baseline is 0.27742.
+The final two rows retain the physical centroid and replace only the
+radius model. ``Log'' denotes the quadratic basis in log parameters.}
+\label{tab:basis}
+\begin{tabular}{lllrrrr}
+\toprule
+Centroid & Radius & Response & Shear only & Diffusion only & Joint & Exterior\\
+\midrule
+\tablerows{basis.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the physical centroid held fixed, the log-basis residual radius is
+slightly better in the joint region (0.30107 versus 0.30578), although
+it is worse for shear alone. The physical regression has the lowest pooled
+exterior score among the six fits, not the lowest score in every region.
+The comparison matches coefficient counts, but the basis scaling and
+therefore the effective ridge shrinkage differ.
+
+\subsection{A finer reference nearly removes the joint gain}
+The four paired comparisons in Fig.~\ref{fig:sensitivity} preserve the
+ordering of the two high-shear regions. For coarse references, switching
+from histograms to particles changes the shear-only gain from 33.76\% to
+25.01\% and the joint gain from 10.74\% to 6.22\%. With the finer
+reference these pairs become 26.94\% and 21.56\% for shear alone, and
+4.80\% and 0.32\% for joint extrapolation. For the last comparison the
+three seeds give $-9.06\%$, $2.78\%$ and $6.48\%$. A positive regional
+contrast thus coexists with little evidence for a useful gain in the joint
+region. The diffusion-only region was not included in this refinement.
+
+\begin{figure}[tbp]
+\centering
+\art{.97}{04}
+\caption{Reduction in distance relative to MF for 18 high-shear
+conditions. Open symbols are training seeds; diamonds use pooled mean
+distances. Coarse and fine steps are 0.005 and 0.0025. Bins denote
+$16^3$ histograms; particle scores use three paired draws of 5000 points.
+The vertical rule marks no change. \plotnote}\label{fig:sensitivity}
+\end{figure}
+
+\subsection{The remaining opportunity for translation and rescaling}
+For shear alone at the finer step, the mean particle distance decreases
+from 0.18215 to 0.14287, close to the fixed-shape optimum of 0.13804
+(Fig.~\ref{fig:gap}). The correction recovers 89.1\% of the difference
+between the direct and optimal mean distances. For joint extrapolation,
+the corresponding values are 0.28961, 0.28869 and 0.21930. Only 1.3\%
+of the available reduction is realized. Thus the small joint gain cannot
+be explained solely by a lack of room to improve the moments.
+
+\begin{figure}[tbp]
+\centering
+\art{.99}{05}
+\caption{Particle comparison at fixed normalized shape. (a) Arithmetic
+means of distances. Symbols are offset vertically for readability.
+(b) Mean excess squared distance from Eq.~\eqref{eq:gap}; each bar is
+the sum of centroid and radius contributions. Percentages give the
+centroid fraction of this excess, not of total squared error. Each row
+averages 162 paired draws. \plotnote}\label{fig:gap}
+\end{figure}
+
+To identify the source of the gap, we first square distances within each
+draw and then average their difference. Equation~\eqref{eq:gap} holds to
+a maximum absolute residual of $3.5\times10^{-9}$ across the 648 draws.
+In the joint region the mean squared centroid discrepancy rises from
+0.01908 to 0.03810 under refinement, while the squared discrepancy from
+the optimal radius falls from 0.00544 to 0.00382. At the finer step,
+the centroid term therefore accounts for $0.03810/0.04192$, or 90.9\%,
+of the remaining gap. Its share of the total mean squared calibrated
+distance is only 41.6\%. The two denominators distinguish a priority for
+improving calibration from the dominant errors of the whole surrogate.
+This partition of the gap is an exploratory analysis of the paired scores.
+
+\subsection{What does a second network evaluation buy?}
+With five seeds, applying MF twice decreases the exterior mean from
+0.27761 to 0.25990 without calibration and from 0.22147 to 0.20966
+when calibration follows the last evaluation. For comparison with
+trained correctors, Table~\ref{tab:cost} restricts the same experiment
+to three paired seeds. The two-evaluation MF schedule followed by
+calibration gives 0.20851. A physical DP followed by calibration and
+a unit-space DP followed by normalization give 0.21027 and 0.21077.
+Each alternative wins on only one of three seeds in the exterior mean.
+However, physical DP followed by calibration gives a slightly smaller
+shear-only mean than calibrated MF twice (0.13086 versus 0.13213).
+These data do not establish equivalence or a uniform ranking.
+
+\begin{table}[tbp]
+\centering
+\caption{Exterior mean $\wh$ on 27 conditions and matched seeds 88--90.
+Calls count network evaluations. Latency is measured separately for
+$10^5$ particles at $(100,10)$; memory is peak additional GPU allocation
+above the loaded baseline. Calibration is applied after the last network
+call.}\label{tab:cost}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Calls & $\wh$ & Time (ms) & Memory (MiB)\\
+\midrule
+\tablerows{budget.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The timing experiment uses an RTX 4090, loaded weights, CPU input and
+CPU output. It includes device transfers, synchronization and any
+full-cloud reductions. We average three seed-specific medians, each from
+30 runs after three warm-ups. Calibrating a single MF pass adds 2.13~ms;
+using the same network twice after accounting for calibration adds only
+another 0.70~ms. The 72 coarse simulations averaged 19.49~s per run.
+These are online costs at a single particle count. They exclude generating
+the training data, fitting the networks and evaluating transport. They
+do not determine a break-even number of queries.
+
+\section{Discussion and conclusions}
+The regional contrast survived changing both the reference step and the
+representation of the measures. The magnitude of the improvement did
+not. In particular, a coarse histogram gain of about 11\% in the joint
+region would be a poor guide to performance against finer particle
+references. Histogram binning and particle subsampling change different
+parts of the measurement. Their difference cannot be attributed to
+binning alone. Likewise, two coupled step sizes reveal sensitivity to the
+reference discretization but do not establish temporal convergence.
+
+Equation~\eqref{eq:center} suggests a specific follow-up. Record the signed
+axial residual and the transverse average of $f$ at every step, and fit the
+centroid using their accumulated contribution. The present squared errors
+cannot tell whether the map overshoots or undershoots the axial displacement,
+nor whether the discrepancy lies mainly along the flow. A test against
+additional time steps and newly drawn joint conditions would separate
+this explanation from a bias inherited from the coarse training labels.
+For shear alone, improving the normalized shape is a more plausible next
+target because little distance remains above the fixed-shape optimum.
+
+These findings concern a single initial law, final time, interaction
+strength, regularization and laminar field. A change of initial radius
+or flow profile alters the model inputs that are effectively held constant
+here. The regression does not enforce conservation beyond the equal
+particle masses, and the exponential radius can extrapolate poorly far
+outside the fitted range. We therefore recommend testing moment correction
+as a baseline for a frozen particle map, with separate reporting for
+single-parameter and joint extrapolation. A pooled mean alone would have
+hidden the regime in which the correction nearly ceased to help.
+
+\appendix
+\section{Training conditions and reproducibility}\label{sec:train}
+Index the training shear by $i=\sigma/10-1$ and the diffusivity by
+$j=(\log_{10}\mu+1)/0.2$. In increasing order $i=0,\ldots,14$, the
+following strings list the selected diffusivity indices, one digit per
+condition:
+\begin{center}
+\input{training.tex}
+\end{center}
+The frozen evaluation plan records the training keys, checkpoint hashes,
+initial and noise seeds, and the decision rule. The primary score file
+contains $36\times2\times(7\times5+4\times3)=3384$ records. The
+high-shear follow-up contains $18\times2\times3\times2=216$
+histogram pairs and three times as many particle pairs. Figure~\ref{fig:project}
+uses archived two-dimensional bin counts from an earlier model with the
+same training keys, not the weights used for the scores. All remaining
+figures use the reported evaluation records.
+
+\section{Exploratory controls and limits of transfer}
+The following comparisons informed the design and were not pooled with
+the 36-condition test. In a preliminary 40-condition Latin hypercube
+design with 160 held-out pairs and three training seeds, mixed-condition
+logarithmic inputs gave a mean histogram distance of 0.10298. Standardizing
+the log inputs, drawing a single condition per batch, or standardizing
+dimensionless inputs $(S,\sqrt{2\mu T}/R_0)$ gave 0.11172, 0.11845
+and 0.12868, respectively.
+This motivated keeping logarithmic inputs and changing the output moments
+instead. It does not imply that standardization is generally harmful.
+
+With the 45-condition training set, rescoring all methods on common edges
+gave MF and calibrated MF means of 0.13978 and 0.11218 on the 155 held-out
+pairs and 0.19206 and 0.16867 on the subsequent 24 pairs, using five seeds.
+For a separate width-112 generator with 26,547 parameters and three seeds,
+the 155-pair means were 0.16757 and 0.12845. Widening the generator is
+not a parameter-matched control for adding a 24-coefficient regression.
+On eight selected pairs, calibrated MF twice had the lowest pooled mean
+among the four MF schedules with and without calibration at each of
+$12^3$, $16^3$ and $24^3$ bins and on 5000-particle subsamples. This
+ordering did not hold for every follow-up: on the eight-condition coupled
+check the exterior particle gain from calibrating MF twice changed from
+$+3.46\%$ to $-0.51\%$ when the reference step was halved.
+
+Two further three-seed tests examined larger departures from training
+(Fig.~\ref{fig:far}).
+The first crossed $\{30,80,130\}$ with $\{0.05,12.6,15.8,20\}$ and
+$\{250,300\}$ with $\{1,10\}$. Across these 16 conditions the mean fell
+from 0.46152 to 0.28338. This large relative change leaves a substantial
+absolute error. The second used $\{80,180\}\times\{1,10\}$ at both
+$R_0=0.7$ and $1.3$. Updating $S$, $b$ and $\eta$ and multiplying the
+predicted centroid by the ratio of test to training radii gave 0.49099,
+compared with 0.50295 for fixed calibration inputs and 0.78604 for MF.
+The small margin over fixed calibration does not establish scale invariance.
+
+\begin{figure}[tbp]
+\centering
+\art{.97}{06}
+\caption{Exploratory tests, excluded from the regional comparison.
+(a) Mean distances for three low-diffusion, nine high-diffusion and four
+high-shear conditions. (b) Each radius uses four conditions. Red squares
+use the test radius and open triangles retain the training radius in the
+calibration formula. Triangles are offset vertically to show small
+differences. Both panels average three seeds and use different horizontal
+scales. \plotnote}\label{fig:far}
+\end{figure}
+
+\section*{Data and code availability}
+The code and score files are organized in the project repository:
+\begin{center}
+\url{https://github.com/YangZhenyu23/KS-two-step-diffusion}
+\end{center}
+Under \texttt{results/fullscale}, the directories \texttt{round2\_v1}
+and \texttt{round3\_v1} contain the main evaluation records. The
+directories \texttt{wave1\_review} and \texttt{overnight\_v1} hold the
+exploratory summaries. The \texttt{jcp} directory contains projection
+counts and the squared-error audit. Running
+\path{scripts/jcp_figures.py} reproduces the figures and tables.
+Individual particle archives and the
+complete set of trained weights are not distributed with the score files.
+The records suffice to repeat the aggregate analysis, but not to recompute
+all transport problems from coordinates without regenerating the clouds
+and models.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+Grok Build with an OpenAI GPT model was used to assist with literature
+searches, English drafting and revision, derivations, numerical checks
+and writing the Python plotting code. The figures were computed from
+archived numerical data using NumPy and Matplotlib. No generative image
+model was used.
+% Add the authors' review and responsibility statement only after their review.
+
+\begin{thebibliography}{9}
+\bibitem{dp} Z. Wang, J. Xin, Z. Zhang, DeepParticle: Learning invariant
+measure by a deep neural network minimizing Wasserstein distance on data
+generated from an interacting particle method, J. Comput. Phys. 464 (2022)
+111309. \href{https://doi.org/10.1016/j.jcp.2022.111309}{doi:10.1016/j.jcp.2022.111309}.
+\bibitem{ksdp} Z. Wang, J. Xin, Z. Zhang, A DeepParticle method for
+learning and generating aggregation patterns in multi-dimensional
+Keller--Segel chemotaxis systems, Physica D 460 (2024) 134082.
+\href{https://doi.org/10.1016/j.physd.2024.134082}{doi:10.1016/j.physd.2024.134082}.
+\bibitem{bdp} T. Zhang, Z. Wang, J. Xin, Z. Zhang, A bidirectional
+DeepParticle method for efficiently solving low-dimensional transport map
+problems, J. Comput. Phys. (2026) 114983.
+\href{https://doi.org/10.1016/j.jcp.2026.114983}{doi:10.1016/j.jcp.2026.114983}.
+\bibitem{mf} Z. Geng, M. Deng, X. Bai, J.Z. Kolter, K. He, Mean flows
+for one-step generative modeling, Adv. Neural Inf. Process. Syst. 38
+(2025). \href{https://arxiv.org/abs/2505.13447}{arXiv:2505.13447}.
+\bibitem{twostep} Z. Shen, Z. Wang, J. Xin, Z. Zhang, Two-Step Diffusion:
+Fast sampling and reliable prediction for 3D Keller--Segel and KPP equations
+in fluid flows, preprint (2026).
+\href{https://arxiv.org/abs/2601.20024}{arXiv:2601.20024}.
+\bibitem{irpino} A. Irpino, R. Verde, Basic statistics for distributional
+symbolic variables: a new metric-based approach, Adv. Data Anal. Classif.
+9 (2015) 143--175.
+\href{https://doi.org/10.1007/s11634-014-0176-4}{doi:10.1007/s11634-014-0176-4}.
+\bibitem{ot} G. Peyr\'e, M. Cuturi, Computational optimal transport,
+Found. Trends Mach. Learn. 11 (2019) 355--607.
+\bibitem{empirical} N. Fournier, A. Guillin, On the rate of convergence
+in Wasserstein distance of the empirical measure, Probab. Theory Relat.
+Fields 162 (2015) 707--738.
+\end{thebibliography}
+\end{document}
