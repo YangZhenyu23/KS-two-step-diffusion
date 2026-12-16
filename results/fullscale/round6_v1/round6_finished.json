@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "protocol": "163a0d480f30d206ceda8e77db6a6a5342ec248ef2ac4789e6b34987693e51af",
+  "session_hours": 2.8103581858762645,
+  "decision": {
+    "multifidelity": {
+      "b16_improves_over_b4_in_joint_16step": true,
+      "b16_restores_positive_joint_16step_gain": true
+    },
+    "attractive": {
+      "exterior_calibrated_consistent": true,
+      "beats_log_ridge_consistent": true,
+      "regional_contrast_positive": true
+    }
+  },
+  "files": {
+    "plan.json": "16da284835ad06258f6cef4a3f0d7a57d89ea8973ad541d6af840bc424f041c3",
+    "training_moments.csv": "4f32870437a7898ca2f296997c30f6ce363dfcc60627b505c8075e2e83e0fe58",
+    "canonical_projections.json": "aaac8c195e11d0e3c53a56c2474830f16e603a406559b5056e89bbfadc43df21",
+    "multifidelity/summary.json": "0120e55aa63e69c20067ee71345713be1e7c9d3ae6f1f266a2ed900ef3d8e9f5",
+    "multifidelity/detail.csv": "7d635320370ad2409e4ae3a5d5c4852470ed2dab9d3260a665aac193d1fbaede",
+    "attractive/training.json": "b48c083be2cd7bed5efa3c3f7ba1528740c6fd81a9ff56a3de0e1a4936399519",
+    "attractive/summary.json": "cfbf0c650e3133b235c2f9968153bfe720a3dc0da71e1970ea7d8e1ca49a2649",
+    "attractive/detail.csv": "604da7da1cc38eb7288e5bda5d7899b5614515024d9bfdccd4b63b1ffa725eeb"
+  }
+}

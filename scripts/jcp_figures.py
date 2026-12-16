@@ -39,59 +39,94 @@ def save(fig, number):
 
 
 def projections():
-    p = load("jcp/pilot_histograms.json")
-    assert (p["sigma"], p["mu"]) == (200, 1)
-    # One column per method, one row per projection. The two x projections
-    # share abscissae. Equal physical aspect ratios are retained in all planes.
-    fig = plt.figure(figsize=(7.15, 5.5))
-    lefts = [.092, .302, .512, .722]
-    for i, (left, name) in enumerate(zip(lefts, p["rows"])):
-        cx = left + .097
-        fig.text(cx, .972, "IPM reference" if i == 0 else name,
-                 ha="center", fontsize=10, weight="bold")
-        fig.text(cx, .936, r"$W_{2,16}=%.4f$" % p["scores"][i]["w2"],
-                 ha="center", fontsize=9)
-    peak = max(np.max(h) for row in p["counts"] for h in row)/(p["n"]*.05**2)
-    for edge in p["edges"]:
-        np.testing.assert_allclose(np.diff(edge), .05)
-    vmax = np.ceil(peak*10)/10
-    for j, (x, y) in enumerate([(0, 1), (0, 2), (1, 2)]):
-        u, v = (np.array(p["edges"][k]) for k in (x, y))
-        counts = np.array([row[j] for row in p["counts"]])
-        assert np.all(counts.sum((1, 2)) == p["n"])
-        z = counts / (p["n"] * np.outer(np.diff(u), np.diff(v)))
-        bottom = [.750, .576, .355][j]
-        fig.text(.036, bottom+.082, ["(a)  $x$–$y$", "(b)  $x$–$z$", "(c)  $y$–$z$"][j],
-                 rotation=90, ha="center", va="center")
-        for i, left in enumerate(lefts):
-            ax = fig.add_axes([left, bottom, .194, .168])
-            # Rasterize only the flat cell colors; a vector mesh shows white seams
-            # in several PDF viewers. Axes, tick labels and lettering stay vector.
-            im = ax.pcolormesh(u, v, z[i].T, cmap="magma_r", vmin=0, vmax=vmax,
+    cp = load("round6_v1/canonical_projections_compact.json")
+    r31, r35 = cp["r2_31"], cp["r2_35"]
+    assert (r31["sigma"], r31["mu"]) == (215.0, 1.15)
+    assert (r35["sigma"], r35["mu"]) == (215.0, 14.2)
+
+    fig = plt.figure(figsize=(7.2, 5.25))
+    cols = [0, 1, 3, 4]
+    headers = ["16-step IPM", "MF", r"Calibrated ($B_4$)", r"Calibrated ($B_{16}$)"]
+    lefts = [.082, .290, .498, .706]
+    width = .196
+    for left, title in zip(lefts, headers):
+        fig.text(left + width / 2, .968, title, ha="center", fontsize=9.8, weight="bold")
+
+    case_specs = [
+        (r31, .742, .174, (-0.15, 5.35), (-1.45, 1.45), [0, 1, 2, 3, 4, 5], [-1, 0, 1],
+         r"(a)  Shear only $(\sigma,\mu)=(215,\,1.15)$"),
+        (r35, .474, .198, (-1.55, 6.05), (-2.45, 2.45), [-1, 1, 3, 5], [-2, 0, 2],
+         r"(b)  Joint corner $(\sigma,\mu)=(215,\,14.2)$"),
+    ]
+    for rec, bottom, height, xlim, ylim, xticks, yticks, row_label in case_specs:
+        u, v = np.array(rec["edges"][0]), np.array(rec["edges"][1])
+        np.testing.assert_allclose(np.diff(u), .05, atol=1e-5)
+        np.testing.assert_allclose(np.diff(v), .05, atol=1e-5)
+        area = rec["n"] * np.outer(np.diff(u), np.diff(v))
+        mats = [np.array(rec["counts"][idx][0]) / area for idx in cols]
+        for idx in cols:
+            assert int(np.sum(rec["counts"][idx][0])) == rec["n"]
+        peak = max(float(m.max()) for m in mats)
+        vmax = .50 if peak > .42 else .40
+        fig.text(.082, bottom + height + .018, row_label, ha="left", va="bottom",
+                 fontsize=9.3, weight="bold")
+        for col_i, (left, idx, z) in enumerate(zip(lefts, cols, mats)):
+            ax = fig.add_axes([left, bottom, width, height])
+            im = ax.pcolormesh(u, v, z.T, cmap="magma_r", vmin=0, vmax=vmax,
                                rasterized=True, antialiased=False)
             ax.set_aspect("equal")
-            ax.set_xticks([1, 2, 3, 4, 5] if x == 0 else [-1, 0, 1])
-            ax.set_yticks([-1, 0, 1])
-            ax.tick_params(labelbottom=j != 0, labelleft=i == 0, pad=1.5, length=2, direction="in")
+            ax.set_xlim(*xlim)
+            ax.set_ylim(*ylim)
+            ax.set_xticks(xticks)
+            ax.set_yticks(yticks)
+            ax.tick_params(labelleft=(col_i == 0), pad=1.8, length=2.2, direction="in", labelsize=8.4)
+            if col_i == 0:
+                ax.set_ylabel("$y$", labelpad=1)
+            ax.set_xlabel("$x$", labelpad=0, fontsize=8.6)
+            w2_val = rec["scores"][idx]["w2_vs_16step"]
+            badge = "ref." if idx == 0 else rf"$W_{{2,16}}={w2_val:.4f}$"
+            ax.text(.97, .93, badge, transform=ax.transAxes, ha="right", va="top",
+                    fontsize=8.0, bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=.78))
             for spine in ax.spines.values():
                 spine.set_visible(True)
                 spine.set_linewidth(.45)
-    cb = fig.colorbar(im, cax=fig.add_axes([.936, .381, .012, .512]),
-                      ticks=np.arange(0, vmax+.01, .1))
-    cb.set_label("Projected density", labelpad=3)
-    for k, (x, tag) in enumerate([(.092, "(d)  Axial"), (.56, "(e)  Transverse")]):
-        ax = fig.add_axes([x, .067, .356, .155])
-        edges = np.array(p["edges"][k])
-        for row, color, ls, lw in [(0, INK, "-", .9), (1, BLUE, "--", 1.3), (3, RED, "-.", 1.3)]:
-            mass = np.array(p["counts"][row][0]).sum(axis=1-k)/p["n"]
-            ax.plot((edges[:-1]+edges[1:])/2, mass/np.diff(edges), ls, lw=lw,
-                    color=color, label="IPM reference" if row == 0 else p["rows"][row])
-        ax.set_xlabel(["$x$", "$y$"][k], labelpad=0)
-        ax.set_ylabel(r"$p(x)$" if k == 0 else r"$p(y)$", labelpad=1)
-        ax.text(.02, .96, tag, va="top", transform=ax.transAxes, fontsize=9)
+        cax = fig.add_axes([.916, bottom + .012, .012, height - .024])
+        cb_ticks = [0, .25, .50] if vmax == .50 else [0, .20, .40]
+        cb = fig.colorbar(im, cax=cax, ticks=cb_ticks, format="%.2f")
+        cb.ax.tick_params(labelsize=8.0, length=2, pad=1.5)
+        cb.set_label(r"$p(x,y)$", labelpad=2, fontsize=8.6)
+
+    marg_specs = [
+        (r31, .082, (-0.15, 5.35), r"(c)  Axial marginal, $(215,\,1.15)$"),
+        (r35, .544, (-1.55, 6.05), r"(d)  Axial marginal, $(215,\,14.2)$"),
+    ]
+    curves = [
+        ("16-step IPM", 0, INK, "-", 1.25),
+        ("4-step IPM", "coarse", "#7A8694", ":", 1.25),
+        ("MF", 1, "#27816A", "--", 1.2),
+        (r"Calibrated ($B_4$)", 3, RED, "-.", 1.25),
+        (r"Calibrated ($B_{16}$)", 4, BLUE, "-", 1.2),
+    ]
+    for k, (rec, left, xlim, title) in enumerate(marg_specs):
+        ax = fig.add_axes([left, .074, .392, .225])
+        edges = np.array(rec["edges"][0])
+        centers = .5 * (edges[:-1] + edges[1:])
+        widths = np.diff(edges)
+        for label, src, color, ls, lw in curves:
+            if src == "coarse":
+                mass = np.array(rec["coarse_reference"]["axial_counts"]) / rec["n"]
+            else:
+                mass = np.array(rec["counts"][src][0]).sum(axis=1) / rec["n"]
+            ax.plot(centers, mass / widths, ls, lw=lw, color=color, label=label)
+        ax.set_xlim(*xlim)
         ax.set_ylim(bottom=0)
+        ax.set_xlabel("$x$", labelpad=1)
+        if k == 0:
+            ax.set_ylabel(r"$p(x)$", labelpad=2)
+        ax.set_title(title, loc="left", fontsize=9.2, pad=3)
+        ax.grid(axis="y", lw=.35, alpha=.3)
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center",
-               bbox_to_anchor=(.5, .235), ncol=3, fontsize=9)
+               bbox_to_anchor=(.5, .342), ncol=5, fontsize=8.5, columnspacing=1.1, handlelength=1.9)
     save(fig, 1)
 
 
@@ -158,8 +193,17 @@ def check_archive_hashes(folder, finished_name):
     done = load(f"{folder}/{finished_name}")
     assert done["complete"]
     for rel, expected in done["files"].items():
-        raw = (DATA / folder / rel).read_bytes()
-        assert sha256(raw).hexdigest() == expected, (folder, rel)
+        path = DATA / folder / rel
+        if path.is_file():
+            raw = path.read_bytes()
+            assert sha256(raw).hexdigest() == expected, (folder, rel)
+        elif rel.endswith(".json"):
+            compact_rel = f"{folder}/{rel[:-5]}_compact.json"
+            parsed = load(compact_rel)
+            reconstructed = json.dumps(parsed, indent=2).encode("utf8")
+            assert sha256(reconstructed).hexdigest() == expected, (folder, rel)
+        else:
+            raise FileNotFoundError(path)
     return done
 
 
@@ -541,6 +585,118 @@ def conditioning_controls(raw):
                 contrasts=results, regional_quadratic_vs_full=regional_moments, decision=decision)
 
 
+def round6_controls(r4_df):
+    """Verify Round 6 multi-fidelity 16-step refit and 3-seed attractive-KS benchmark."""
+    done = check_archive_hashes("round6_v1", "round6_finished.json")
+    assert done["protocol"] == "163a0d480f30d206ceda8e77db6a6a5342ec248ef2ac4789e6b34987693e51af"
+    tm = load("round6_v1/training_moments.csv")
+    assert len(tm) == 45 and (tm.dx_16_minus_4 < 0).all()
+
+    mf_df = load("round6_v1/multifidelity/detail.csv")
+    mf_sum = load("round6_v1/multifidelity/summary.json")
+    assert len(mf_df) == 1296
+
+    # Cross-check 16-step particle draws against Round 4 bit-for-bit on direct & cal_b4.
+    key_cols = ["key", "rep", "seed", "dt", "draw"]
+    p4 = r4_df[r4_df.metric == "particle"].set_index(key_cols).sort_index()
+    p6 = mf_df[mf_df.metric == "particle"].set_index(key_cols).sort_index()
+    assert p4.index.equals(p6.index)
+    np.testing.assert_allclose(p6.direct.to_numpy(), p4.direct.to_numpy(), rtol=0, atol=1e-12)
+    np.testing.assert_allclose(p6.cal_b4.to_numpy(), p4.calibrated.to_numpy(), rtol=0, atol=1e-6)
+    np.testing.assert_allclose(p6.optimal.to_numpy(), p4.optimal.to_numpy(), rtol=0, atol=1e-12)
+
+    q_part = mf_df[(mf_df.metric == "particle") & (mf_df.dt == "quarter")]
+    q_hist = mf_df[(mf_df.metric == "hist16") & (mf_df.dt == "quarter")]
+    assert len(q_part) == 324 and len(q_hist) == 108
+    for arm in ("cal_b4", "cal_b16", "cal_b16_quad"):
+        res = (q_part[f"{arm}_gap"] - q_part[f"{arm}_center_sq"] - q_part[f"{arm}_scale_opt_sq"]).abs().max()
+        assert float(res) < 1e-8
+
+    mf_rows = []
+    arm_specs = [
+        ("direct", "Uncalibrated MF"),
+        ("cal_b4", r"4-step fit ($B_4$)"),
+        ("cal_b16", r"16-step fit ($B_{16}$)"),
+        ("cal_b16_quad", r"16-step $S^2\eta$-only"),
+    ]
+    orc = mf_sum["oracle_16step"]
+    for arm, label in arm_specs:
+        if arm == "cal_b16_quad":
+            mf_rows.append(r"\midrule")
+        sh_h = float(q_hist[q_hist.region == "sigma_extrap"][arm].mean())
+        co_h = float(q_hist[q_hist.region == "corner"][arm].mean())
+        sh_p = float(q_part[q_part.region == "sigma_extrap"][arm].mean())
+        co_p = float(q_part[q_part.region == "corner"][arm].mean())
+        if arm == "direct":
+            np.testing.assert_allclose([sh_p, co_p], [orc["sigma_extrap"]["direct"], orc["corner"]["direct"]],
+                                       rtol=0, atol=1e-12)
+            mf_rows.append(f"{label} & {sh_h:.5f} & {co_h:.5f} & {sh_p:.5f} & {co_p:.5f} & --- & --- & $0.0$"+r" \\")
+        else:
+            co_orc = orc["corner"][arm]
+            np.testing.assert_allclose([sh_p, co_p], [orc["sigma_extrap"][arm]["w2"], co_orc["w2"]],
+                                       rtol=0, atol=1e-12)
+            rec = 100.0 * co_orc["recovered_fraction"]
+            mf_rows.append(
+                f"{label} & {sh_h:.5f} & {co_h:.5f} & {sh_p:.5f} & {co_p:.5f} & "
+                f"{co_orc['center_sq']:.5f} & {co_orc['scale_opt_sq']:.5f} & ${rec:+.1f}$"+r" \\"
+            )
+    (OUT / "multifidelity.tex").write_text("\n".join(mf_rows) + "\n", encoding="ascii")
+
+    # Verify 3-seed attractive-KS detail CSV against summary JSON.
+    att_df = load("round6_v1/attractive/detail.csv")
+    att_sum = load("round6_v1/attractive/summary.json")
+    assert len(att_df) == 576 and not att_df.duplicated(["key", "rep", "seed", "model"]).any()
+    att_rows = []
+    for name, region in zip(NAMES + ["All exterior"], REGIONS + [None]):
+        sub = att_df[att_df.region == region] if region else att_df[att_df.region != REGIONS[0]]
+        by_seed = sub.groupby(["seed", "model"]).w2.mean().unstack()
+        assert list(by_seed.index) == [88, 89, 90]
+        means = by_seed.mean()
+        cols = [means[k] for k in ("direct", "log_ridge", "center_only", "radius_only",
+                                   "calibrated", "calibrated_two")]
+        diff = by_seed.direct - by_seed.calibrated
+        gain = 100.0 * (1.0 - means.calibrated / means.direct)
+        two_se = float(2.0 * diff.std(ddof=1) / np.sqrt(3))
+        z_key = region if region else "external"
+        ref_c = att_sum["contrasts"]["calibrated_vs_direct"][z_key]
+        np.testing.assert_allclose(
+            [means.direct, means.calibrated, gain / 100.0, two_se],
+            [ref_c["baseline"], ref_c["candidate"], ref_c["gain"], ref_c["paired_2se"]],
+            rtol=0, atol=1e-12,
+        )
+        att_rows.append(
+            name + " & " + " & ".join(f"{v:.5f}" for v in cols)
+            + f" & {gain:.2f} & {two_se:.5f} & {int((diff > 0).sum())}/3" + r" \\"
+        )
+    (OUT / "attractive.tex").write_text("\n".join(att_rows) + "\n", encoding="ascii")
+
+    return dict(
+        protocol=done["protocol"],
+        decision=done["decision"],
+        training_16_minus_4=dict(
+            all_negative_dx=bool((tm.dx_16_minus_4 < 0).all()),
+            mean_dx=float(tm.dx_16_minus_4.mean()),
+            min_dx=float(tm.dx_16_minus_4.min()),
+            mean_dr=float(tm.dr_16_minus_4.mean()),
+        ),
+        multifidelity_16step=dict(
+            particle_b16_vs_direct=mf_sum["contrasts"]["quarter_particle"]["cal_b16_vs_direct"]["pooled"],
+            particle_b16_vs_b4_corner=mf_sum["contrasts"]["quarter_particle"]["cal_b16_vs_cal_b4"]["corner_paired"],
+            hist16_b16_vs_direct=mf_sum["contrasts"]["quarter_hist16"]["cal_b16_vs_direct"]["pooled"],
+            oracle=orc,
+            axial_dx_16step=mf_sum["axial_dx"]["quarter"],
+        ),
+        attractive=dict(
+            calibrated_vs_direct_external=att_sum["contrasts"]["calibrated_vs_direct"]["external"],
+            calibrated_two_vs_direct_external=att_sum["contrasts"]["calibrated_two_vs_direct"]["external"],
+            calibrated_vs_log_ridge_external=att_sum["contrasts"]["calibrated_vs_log_ridge"]["external"],
+            regional_D_pooled=att_sum["regional"]["pooled"]["D"],
+            regional_D_seed_mean=att_sum["regional"]["mean"],
+            regional_D_2se=att_sum["regional"]["paired_2se"],
+        ),
+    )
+
+
 def tables(d):
     plan = load("round2_v1/plan.json")
     train = plan["training"]
@@ -639,11 +795,13 @@ def main():
     diagnostics = tables(d)
     exploratory()
     paired = refinement(s4, s3)
+    r6_audit = round6_controls(s4)
     audit = dict(contrast=contrast, sensitivity=sensitivity(s4),
-                 refinement=paired, oracle=oracle(s4), diagnostics=diagnostics, sha256_lf=sources)
+                 refinement=paired, oracle=oracle(s4), round6=r6_audit,
+                 diagnostics=diagnostics, sha256_lf=sources)
     (DATA/"jcp/audit.json").write_text(json.dumps(audit, indent=2, allow_nan=False)+"\n",
                                       encoding="utf8")
-    print("Verified", len(d), "primary scores;", len(s4), "3-step rows; 2160 round5 rows.")
+    print("Verified", len(d), "primary scores;", len(s4), "3-step rows; 2160 round5 rows; 1872 round6 rows.")
 
 
 if __name__ == "__main__":

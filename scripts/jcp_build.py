@@ -18,7 +18,8 @@ def main():
     assert max(map(len, highlights)) <= 85
     figures = [f"figures/fig{i:02}.pdf" for i in range(1, 7)]
     inputs = ["manuscript.tex", "training.tex", "regional.tex", "basis.tex", "budget.tex",
-              "coefficients.tex", "referencescale.tex", "conditioning.tex"]
+              "coefficients.tex", "referencescale.tex", "conditioning.tex",
+              "multifidelity.tex", "attractive.tex"]
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         bundle = folder/"jcp-source.zip"

@@ -1,5 +1,5 @@
 - Conditional MeanFlow maps 3D particle transport across shear and diffusivity.
-- Physics-informed moment calibration cuts shear-extrapolation error by 30.99%.
+- Dimensionless moment calibration cuts shear error 30.99% (36.34% attractive).
 - Shear-diffusion products aid output moment fits (+16.12%) but hurt inputs.
-- Coupled 16-step Brownian refinement flips joint gain (+6.22% to -2.10%).
 - Exact fixed-shape W2 theory attributes 94.2% of the 16-step gap to drift.
+- Zero-retraining 16-step moment refit restores +7.74% joint particle W2 gain.

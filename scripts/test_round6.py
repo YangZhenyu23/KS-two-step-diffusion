@@ -129,15 +129,17 @@ class Round6Tests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "round6_v1"
-            out = pull_round6.verify_and_extract(build_tar(all_files), dest)
+            raw_dir = Path(tmp) / "raw_round6"
+            out = pull_round6.verify_and_extract(build_tar(all_files), dest, raw_dir)
             self.assertEqual(out["protocol"], "p" * 64)
             for rel, raw in all_files.items():
                 self.assertEqual((dest / rel).read_bytes(), raw)
+                self.assertEqual((raw_dir / rel).read_bytes(), raw)
 
             bad = dict(all_files)
             bad["plan.json"] = b"tampered"
             with self.assertRaises(ValueError):
-                pull_round6.verify_and_extract(build_tar(bad), dest)
+                pull_round6.verify_and_extract(build_tar(bad), dest, None)
 
 
 if __name__ == "__main__":

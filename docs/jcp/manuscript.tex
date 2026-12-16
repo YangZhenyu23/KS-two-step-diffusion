@@ -29,35 +29,35 @@
 % \address{Department / Programme, The University of Hong Kong, Pokfulam, Hong Kong}
 \begin{abstract}
 Amortized generative transport maps bypass repeated $O(N^2)$ pairwise force
-evaluations in interacting particle simulations, yet their accuracy deteriorates
-rapidly when physical parameters leave the training domain. Using a
-three-dimensional laminar-shear Keller--Segel particle benchmark with
-regularized far-field repulsion, we train a single conditional MeanFlow
-generator across 45 shear--diffusivity pairs and couple it with an $O(N)$,
-24-coefficient ridge calibration that predicts terminal centroids and
-free-diffusion radius residuals from dimensionless convective--diffusive
-invariants. Across 36 held-out factorial conditions with two independent
-simulations each and five training seeds, calibration reduces mean histogram
+evaluations in interacting particle simulations, yet their accuracy degrades
+sharply when physical parameters leave the training domain. On a
+three-dimensional laminar-shear Keller--Segel particle benchmark, we pair a
+single conditional MeanFlow generator trained across 45 shear--diffusivity
+conditions with an $O(N)$, 24-coefficient ridge calibration anchored to
+dimensionless convective--diffusive invariants and the analytical
+free-diffusion radius scale. Across 36 unseen confirmation conditions (72
+independent simulations, five seeds), calibration reduces mean histogram
 Wasserstein error by 30.99\% under shear-only extrapolation and by 11.17\%
-under joint shear--diffusion extrapolation, while two-call calibrated MeanFlow
-matches or outperforms separately trained optimal-transport correctors at lower
-latency and memory. Matched three-seed controls separate parameter
-observability from architectural feature placement: conditioning on diffusivity
-cuts uncalibrated error by 45.36\%, whereas nonlinear shear--diffusion products
-reduce exterior error by 16.12\% in the output moment layer yet worsen it by
-11.10\% when injected directly into the network input. Crucially, refining the
-reference solver from four to sixteen coupled Brownian steps at fixed
-predictions preserves a 19.47\% particle-level shear gain but flips joint
-extrapolation from $+6.22\%$ to $-2.10\%$---even while the pooled two-region
-average remains deceptively positive ($+6.00\%$). An exact fixed-shape
-Wasserstein decomposition proves that earlier transverse diffusive expulsion
-shifts refined reference centroids upstream, making coarse-fitted centroid
-overshoot 94.2\% of the sixteen-step calibration gap even as radius error
-shrinks.
+under joint extrapolation, while zero-training midpoint MeanFlow reuse matches
+or outperforms separately trained optimal-transport correctors at lower latency
+and memory. Matched three-seed controls separate parameter observability from
+feature placement: conditioning on diffusivity cuts uncalibrated error by
+45.36\%, whereas shear--diffusion products lower exterior error by 16.12\% in
+the output moment layer yet raise it by 11.10\% at the network input. Refining
+the reference solver from four to sixteen coupled Brownian steps preserves a
+19.47\% particle-level shear gain but flips joint extrapolation from $+6.22\%$
+to $-2.10\%$---even while the pooled average remains $+6.00\%$. An exact
+fixed-shape Wasserstein decomposition attributes 94.2\% of the sixteen-step gap
+to upstream reference centroid retreat. Refitting only the 24 moment
+coefficients on sixteen-step training clouds ($B_{16}$) with the four-step
+neural generator frozen cuts joint squared centroid error by 47.2\% and
+restores a $+7.74\%$ particle ($+12.86\%$ histogram) gain. Retraining under
+classical far-field chemotactic attraction confirms 15.17\% one-call (20.02\%
+two-call) exterior gains, outperforming log-polynomial ridge by 19.96\%.
 \end{abstract}
 \begin{keyword}
 Keller--Segel system \sep Interacting particle method \sep MeanFlow \sep
-Optimal transport \sep Parameter extrapolation \sep Moment calibration
+Optimal transport \sep Parameter extrapolation \sep Multi-fidelity moment calibration
 \end{keyword}
 \end{frontmatter}
 
@@ -130,33 +130,37 @@ from irreducible normalized-shape mismatch, revealing in particular that
 matching the true reference radius is strictly suboptimal in $W_2$ whenever
 normalized shapes differ.
 
-To preserve exact comparability with upstream two-step baselines, we conduct
-our study on the three-dimensional laminar-shear particle benchmark of Shen et
-al.\ \cite[Sec.~4.1]{twostep}. As established explicitly in
-Section~\ref{sec:ipm} and contrasted via paired trajectory replays against
-classical attractive chemotaxis, the upstream sign convention produces a
-regularized pair force that is attractive below the cutoff scale $\delta$ and
-repulsive beyond it. This smooth, blow-up-free regime provides a clean
-laboratory in which neural transport approximation, moment-level extrapolation
-and numerical time-splitting error can be separated with mathematical precision.
+To preserve exact comparability with upstream two-step baselines, our primary
+experiments adopt the three-dimensional laminar-shear particle benchmark of
+Shen et al.\ \cite[Sec.~4.1]{twostep}, whose regularized nonlocal drift is
+attractive below the cutoff scale $\delta$ and repulsive beyond it
+(Section~\ref{sec:ipm}). Rather than treating this sign convention merely as a
+caveat, we pair our primary benchmark with a full three-seed retrained control
+under classical far-field chemotactic attraction ($\chi\mapsto-\chi$), proving
+that both the directional moment mechanics and the calibration gains generalize
+across opposite nonlocal force regimes.
 
-Evaluated on a prespecified $6\times 6$ factorial test grid strictly isolated
-from exploratory development, our investigation resolves three linked questions:
+Evaluated on prespecified factorial test grids strictly isolated from
+exploratory development, our investigation resolves four linked questions:
 \begin{enumerate}
-\item \emph{Regional extrapolation versus numerical reference fidelity:} Does
+\item \emph{Regional extrapolation and numerical reference fidelity:} Does
 physics-informed moment calibration improve single-axis extrapolation more
 strongly than joint shear--diffusion extrapolation, and does an apparent joint
 improvement measured against coarse four-step references survive coupled
 Brownian-bridge refinement to eight and sixteen steps?
-\item \emph{Exact fixed-shape error attribution:} Across step refinements, how
-much of the gap to the fixed-shape Wasserstein optimum arises from centroid
-drift versus scalar radius miscalibration, and what physical mechanism in the
-reference integrator drives that shift?
+\item \emph{Fixed-shape attribution and multi-fidelity repair:} How much of the
+sixteen-step calibration gap stems from centroid drift versus radial scale, and
+can refitting only the 24 moment coefficients on sixteen-step training clouds
+---without retraining the four-step neural generator---separate coarse
+training-label splitting bias from polynomial basis truncation?
 \item \emph{Parameter observability versus feature placement:} Under matched
 architectures and training budgets, how much accuracy derives from conditioning
 on diffusivity at all, and why do explicit shear--diffusion product terms
 sharply improve the low-dimensional output moment fit yet degrade extrapolation
 when fed directly into the neural velocity field?
+\item \emph{Transfer to classical attractive chemotaxis:} Do the physical basis
+advantage, midpoint two-call efficiency and shear-versus-joint hierarchy persist
+when the nonlocal drift is reversed to inward far-field attraction?
 \end{enumerate}
 
 \section{Governing particle dynamics and generative surrogates}\label{sec:ipm}
@@ -258,11 +262,12 @@ that the axial centroid shifts downstream by $+0.0993$ (histogram distance
 $\wh=0.2325$ between the two terminal distributions). At $(185,8.3)$, stronger
 Brownian dispersion moderates but does not erase this signature, contracting
 the terminal radius from $1.5019$ to $1.4506$ and shifting the centroid
-downstream by $+0.0608$ ($\wh=0.2259$). All surrogate training and primary
-evaluations below retain the upstream sign of Shen et al.\ \cite{twostep} to
-guarantee strict architectural comparability.
+downstream by $+0.0608$ ($\wh=0.2259$). Sections~\ref{sec:res-region}--\ref{sec:res-cond}
+retain the upstream sign $\chi=+16\pi$ for exact architectural comparability
+with \cite{twostep}, while Section~\ref{sec:res-attractive} trains and evaluates
+a full three-seed surrogate suite under classical attraction $\chi=-16\pi$.
 
-Matching \cite{twostep}, we set $N=10^5$, $\chi=16\pi$, $\delta=0.1$ and
+Matching \cite{twostep}, we set $N=10^5$, $|\chi|=16\pi$, $\delta=0.1$ and
 horizon $T=0.02$, accumulating pairwise forces in double precision across
 blocks of 256 target particles and archiving terminal coordinates in single
 precision. The baseline reference uses four steps ($\tau=0.005$), defining the
@@ -271,7 +276,7 @@ $P_{\sigma,\mu}^{N,\tau}=N^{-1}\sum_{i=1}^N\delta_{X_i^{T/\tau}}$; whereas
 \cite{twostep} varied $\sigma$ alone at $\mu=1$, our design spans both
 $(\sigma,\mu)$. Because $g_\delta(-q)=-g_\delta(q)$ cancels pairwise across
 every unordered interaction, internal forces vanish identically from the sample
-centroid $c^n=N^{-1}\sum_{i=1}^N X_i^n$:
+centroid $c^n=N^{-1}\sum_{i=1}^N X_i^n$ regardless of the sign of $\chi$:
 \begin{equation}
  c_x^{n+1}-c_x^n=\tau\sigma\,\overline{f(X^n)}
                     +\sqrt{2\mu\tau}\,\overline{Z_x^n},
@@ -341,15 +346,18 @@ to calibrated moments online) are trained atop frozen MF generators.
 
 \begin{figure}[tbp]
 \centering
-\art{.92}{01}
-\caption{Terminal densities at $(\sigma,\mu)=(200,1)$ and
-$T=0.02$ for an illustrative pilot checkpoint (seed 88), excluded from the
-factorial confirmation aggregates. Columns compare the four-step IPM reference
-with three surrogate predictions. Rows (a--c) show orthogonal two-dimensional
-projections on a shared density scale (counts divided by $10^5(0.05)^2$);
-column headers report three-dimensional $16^3$ histogram distances $\wh$.
-Panels (d,e) show unsmoothed one-dimensional marginals from (a), omitting
-MF + DP for clarity. \plotnote}\label{fig:project}
+\art{.96}{01}
+\caption{Terminal particle densities at $T=0.02$ for the frozen confirmation
+generator (seed 88, replicate 0) at two extreme high-shear test conditions:
+(a,c) shear-only extrapolation $(\sigma,\mu)=(215,1.15)$ and (b,d) joint
+extrapolation $(\sigma,\mu)=(215,14.2)$. Rows (a,b) compare $x$--$y$ projected
+densities (counts divided by $10^5(0.05)^2$, equal physical aspect ratio) across
+the sixteen-step IPM reference, one-call MF, four-step-fitted moment
+calibration ($B_4$) and sixteen-step multi-fidelity calibration ($B_{16}$),
+annotated with shared-grid three-dimensional distances $\wh$ to the sixteen-step
+reference. Panels (c,d) overlay unsmoothed streamwise marginals $p(x)$,
+including the coupled four-step IPM reference (dotted) to visualize upstream
+centroid retreat under step refinement. \plotnote}\label{fig:project}
 \end{figure}
 
 \section{Physics-informed moment calibration and fixed-shape Wasserstein theory}
@@ -391,9 +399,10 @@ expectations yields the exact interaction-free moment laws
 showing linear convective drift in $S$ and quadratic Taylor-like shear
 dispersion $(R_0 S)^2\operatorname{Var}(A)$ atop $b^2$, with both $\E A$ and
 $\operatorname{Var}(A)$ controlled smoothly by transverse diffusion through
-$\eta$. Restoring nonlocal pair forces ($\chi>0$) couples streamwise stretching
-back into transverse separations and breaks analytic closure, motivating a
-compact polynomial basis in $(S,\eta)$ anchored to the free-diffusion scale $b$.
+$\eta$. Restoring nonlocal pair forces ($\chi\ne0$) couples streamwise
+stretching back into transverse separations and breaks analytic closure,
+motivating a compact polynomial basis in $(S,\eta)$ anchored to the
+free-diffusion scale $b$.
 
 \subsection{Low-dimensional output ridge calibration versus covariance transport}
 Allowing the intercept, linear-shear and quadratic-shear responses to vary
@@ -413,20 +422,30 @@ definite and determines $B\in\R^{6\times4}$ uniquely. Regressing the dimensionle
 log-residual $\ell=\log(r_P/b)$ rather than $\log r_P$ enforces strict
 positivity while embedding the exact square-root diffusive asymptote $r_P\sim b$
 whenever shear dispersion is modest. These 24 scalar coefficients are fitted
-once to the 45 training clouds and shared across every neural seed. Online, any
-nondegenerate predicted cloud $Q=\{q_i\}_{i=1}^N$ is centered, normalized to
-unit RMS radius, and mapped to $(\tilde c,\tilde r)$ in $O(N)$ arithmetic
+once to the 45 training clouds ($B_4$ on four-step labels, or $B_{16}$ in our
+multi-fidelity sixteen-step refit) and shared across every neural seed. Online,
+any nondegenerate predicted cloud $Q=\{q_i\}_{i=1}^N$ is centered, normalized
+to unit RMS radius, and mapped to $(\tilde c,\tilde r)$ in $O(N)$ arithmetic
 without target data:
 \begin{equation}
  \mathcal C(q_i)=\tilde c+\frac{\tilde r}{r_Q}(q_i-c_Q),
  \label{eq:restore}
 \end{equation}
 while centroid-only and radius-only ablations retain $r_Q$ or $c_Q$,
-respectively. On the illustrative $(\sigma,\mu)=(200,1)$ cloud of
-Fig.~\ref{fig:project}, Eq.~\eqref{eq:restore} advances the predicted axial
-centroid from $2.545$ to $2.660$ (reference $2.677$) and expands the RMS radius
-from $1.105$ to $1.170$ (reference $1.151$), visibly bringing the streamwise
-marginal into alignment in Fig.~\ref{fig:project}d.
+respectively. Figure~\ref{fig:project} illustrates both the power and the
+boundary of Eq.~\eqref{eq:restore} on the frozen seed-88 confirmation network.
+Under shear-only extrapolation at $(215,1.15)$ (Fig.~\ref{fig:project}a,c), raw
+MeanFlow lags upstream ($c_x=2.669$, $r=1.109$ versus sixteen-step reference
+$2.845$, $1.208$; MF + DP barely moves to $2.674$, $\wh=0.2744$), whereas
+Eq.~\eqref{eq:restore} advances the arrowhead plume onto the reference
+($c_x=2.849$, $r=1.226$, $\wh=0.1804$ under $B_4$; $c_x=2.818$, $\wh=0.1827$
+under $B_{16}$). Under extreme joint extrapolation at $(215,14.2)$
+(Fig.~\ref{fig:project}b,d), refining the reference from four to sixteen steps
+pulls the true axial centroid upstream from $2.357$ to $2.225$ (reference-to-reference
+$\wh=0.2941$), leaving four-step-fitted $B_4$ displaced downstream ($c_x=2.596$,
+$\wh=0.5587$) while $B_{16}$ pulls the calibrated cloud back toward the refined
+target ($c_x=2.507$, $\wh=0.5245$) and exposes a localized leading-edge caustic
+in the raw generator far outside training support.
 
 A natural question is why Eq.~\eqref{eq:restore} rescales isotropically rather
 than applying an anisotropic $3\times 3$ covariance transport \cite{gelbrich,bures}
@@ -533,10 +552,10 @@ moments $(m_{\rm cal},a_{\rm cal})$.
 \section{Leak-free experimental protocol}
 \subsection{Strict separation of exploratory screening and confirmation}
 To prevent test-set leakage or post-hoc model selection, every dataset in our
-study was partitioned into exploratory development sets and a frozen $6\times 6$
-factorial confirmation benchmark (Table~\ref{tab:design}). No architecture,
+study was partitioned into exploratory development sets and frozen factorial
+confirmation benchmarks (Table~\ref{tab:design}). No architecture,
 hyperparameter, training schedule or regression basis was modified after
-generating the 36 confirmation conditions.
+generating the confirmation conditions.
 
 \begin{table}[tbp]
 \centering\small
@@ -562,7 +581,9 @@ Factorial regional test & 36 & 2 & 5/3 & C & H\\
 Crossed regression ablation, same 36 & 36 & 2 & 5 & C & H, moments\\
 Diffusivity and product controls, same 36 & 36 & 2 & 3 & C & H, moments\\
 Coupled high-shear refinement, subset of 36 & 18 & 2 & 3 & C, F, Q & H, P\\
-Attractive-sign replay, subset of 18 & 2 & 2 & --- & Q & H, moments\\
+Multi-fidelity 16-step moment refit & 45 fit, 18 test & 2 & 3 & C, F, Q & H, P\\
+Attractive-sign trajectory replay & 2 & 2 & --- & Q & H, moments\\
+Classical attractive-KS benchmark ($\chi=-16\pi$) & 45 fit, 16 test & 2 & 3 & C & H, moments\\
 \midrule
 Far-extrapolation boundary & 16 & 1 & 3 & C & H\\
 Initial-radius zero-shot transfer & 8 & 1 & 3 & C & H\\
@@ -656,7 +677,7 @@ testing full MF against masked $\mu$, the full six-term moment regression
 against omitting both products, and the product-input network against
 \emph{both} the square-input network and baseline 7-input MF.
 
-\subsection{Multilevel Brownian-bridge reference refinement}
+\subsection{Multilevel Brownian-bridge refinement, multi-fidelity refitting and attractive-KS transfer}
 Across the 18 high-shear confirmation cells ($\sigma\in\{165,185,215\}$,
 spanning all nine shear-only and nine joint extrapolation pairs with two
 replicates each), we hold the frozen four-step predictions (seeds 88--90) fixed
@@ -667,13 +688,30 @@ normal increment $Z$ is dyadically split using an independent draw
 $B'\sim\mathcal N(0,I_3)$ into orthogonal half-step variates $(Z\pm B')/\sqrt2$
 whose diffusive displacements sum identically to $\sqrt{\tau}Z$; a second
 dyadic split yields the sixteen-step trajectory, after verifying bit-consistent
-four-step replays against archived clouds. All three step resolutions and both
-surrogate arms are scored simultaneously on one unified $16^3$ voxel grid per
-cell and replicate, alongside three paired random subsamples of 5000 reference
-and 5000 predicted particles evaluated via exact equal-weight linear assignment
+four-step replays against archived clouds. All three step resolutions and
+surrogate arms are scored simultaneously on unified $16^3$ voxel grids per cell
+and replicate, alongside three paired random subsamples of 5000 reference and
+5000 predicted particles evaluated via exact equal-weight linear assignment
 (324 paired solves per step size, 972 total; empirical particle transport
 retains its known finite-sample offset \cite{empirical} while satisfying
 Eq.~\eqref{eq:decomp} within $2\times10^{-5}$ single-precision tolerance).
+
+To separate coarse training-label discretization bias from polynomial basis
+truncation without retraining any neural network, we apply the identical two-stage
+Brownian-bridge refinement to all 45 training clouds, refit only the 24 ridge
+coefficients ($B_{16}$, alongside a diagnostic $S^2\eta$-only refit) on the
+resulting sixteen-step training moments, and score the rescaled four-step
+MeanFlow clouds against the bit-verified sixteen-step test references using the
+exact same particle subsamples and Proposition~\ref{prop:shape}. Finally, to
+test generalization to classical inward chemotaxis ($\chi=-16\pi$ in
+Eq.~\eqref{eq:solver}, matching attractive Eq.~\eqref{eq:ks} beyond
+$\delta=0.1$), we simulate 45 four-step attractive training clouds on the same
+training coordinates, train three fresh MeanFlow seeds (88--90) under the
+identical $1.44\times10^6$-step protocol, fit Eq.~\eqref{eq:fit} and an
+equal-capacity quadratic log-ridge baseline to those attractive training
+moments, and evaluate across a balanced $4\times 4$ confirmation subgrid
+$\sigma\in\{85,135,185,215\}\times\mu\in\{1.15,3.35,8.3,14.2\}$ (four cells and
+two independent simulation replicates per region, 576 paired evaluations).
 
 For historical context, Table~\ref{tab:ref} records reference-to-reference
 $\wh$ scales measured on the earlier 24-condition exploratory screen
@@ -700,7 +738,7 @@ Comparison & Interior & Shear only & Diffusion only & Joint\\
 \end{table}
 
 \section{Results}
-\subsection{Asymmetric regional gains and seed-variance compression}
+\subsection{Asymmetric regional gains and seed-variance compression}\label{sec:res-region}
 On the four-step confirmation benchmark, dimensionless moment calibration
 delivers substantial accuracy gains whenever a single physical parameter leaves
 the training domain, but exhibits markedly weaker leverage when shear and
@@ -916,8 +954,8 @@ $89.1\%$ at four and eight steps). Under joint extrapolation, remarkably, the
 fixed-shape floor $W_*$ actually \emph{improves} slightly as the reference is
 refined ($0.22316$, $0.21930$ and $0.21855$ at four, eight and sixteen steps;
 substituting exact reference moments gives $0.21912$ at sixteen steps). Thus
-the normalized particle geometry learned by MeanFlow remains highly compatible
-with the fine-step target; it is the calibrated moment trajectory itself that
+the normalized particle geometry learned by MeanFlow remains compatible with
+the fine-step target; it is the calibrated moment trajectory itself that
 diverges ($0.26497$, $0.28869$ and $0.30463$), recovering $29.6\%$, $1.3\%$ and
 ultimately $-7.9\%$ of the available fixed-shape gain.
 
@@ -975,11 +1013,64 @@ same-index particle RMS displacements ($0.13495$ to $0.06719$ jointly;
 $0.05913$ to $0.02959$ for shear alone; reference $\wh$ dropping from $0.17698$
 to $0.12397$ and from $0.08240$ to $0.05914$) halve almost exactly with $\tau$,
 confirming textbook first-order operator-splitting convergence. Because the
-moment regression was fitted on four-step clouds and already overshoots the
-coarse joint centroid by $+0.10912$ (against $-0.00690$ for uncalibrated MF),
-this upstream retreat of the true numerical target stretches calibrated axial
-overshoot to $+0.16758$ at eight steps and $+0.19596$ at sixteen steps (versus
-$+0.05156$ and $+0.07994$ for MF), overturning the coarse-grid gain.
+moment regression $B_4$ was fitted on four-step clouds and already overshoots
+the coarse joint centroid by $+0.10912$ (against $-0.00690$ for uncalibrated
+MF), this upstream retreat of the true numerical target stretches calibrated
+axial overshoot to $+0.16758$ at eight steps and $+0.19596$ at sixteen steps
+(versus $+0.05156$ and $+0.07994$ for MF), overturning the coarse-grid gain.
+
+\subsection{Multi-fidelity moment refitting separates label bias from basis truncation}
+Refitting only the 24 regression coefficients on coupled sixteen-step training
+clouds ($B_{16}$)---while holding all three four-step MeanFlow networks
+completely frozen---cleanly resolves how much of that sixteen-step reversal
+stems from coarse training-label splitting bias versus polynomial extrapolation
+(Table~\ref{tab:multifidelity}). Across all 45 training conditions without
+exception, refining from four to sixteen steps shifts the training axial
+centroid upstream (mean $\Delta c_x=-0.00949$, reaching $-0.04014$ at high shear
+and diffusivity, with mean radius change $+0.00151$). Transferring those
+refined training moments into $B_{16}$ slashes sixteen-step joint squared
+centroid error by $47.2\%$, from $0.05000$ down to $0.02639$ (cutting mean
+axial overshoot from $+0.19596$ to $+0.12929$), and flips fixed-shape recovery
+from $-7.9\%$ back to $+28.9\%$.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{Multi-fidelity sixteen-step moment refitting atop frozen four-step
+MeanFlow generators across the 18 high-shear confirmation conditions (seeds
+88--90, two replicates; 16-step fixed-shape floors $W_*=0.13893$ for shear-only
+and $0.21855$ for joint). Final three columns partition the sixteen-step joint
+excess gap $W_{\rm cal}^2-W_*^2$ via Eq.~\eqref{eq:gap} and report percentage
+of possible fixed-shape reduction recovered; the bottom row shows the post-hoc
+$S^2\eta$-only refit.}
+\label{tab:multifidelity}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Calibration arm & Shear $\wh$ & Joint $\wh$ & Shear $W_2$ & Joint $W_2$ & $\|c-m_{\rm cal}\|^2$ & $(a_{\rm cal}-a_*)^2$ & Rec.\ (\%)\\
+\midrule
+\tablerows{multifidelity.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a result, $B_{16}$ improves sixteen-step joint particle $W_2$ over $B_4$ by
+$9.64\%$ ($0.30463$ to $0.27527$, paired $\Delta=+0.02936$ against
+$2\mathrm{SE}=0.00186$, winning unanimously across all three seeds and both
+simulation replicates) and restores a net $+7.74\%$ particle $W_2$ reduction
+over uncalibrated MeanFlow ($0.29835$ to $0.27527$), while preserving the full
+$+19.47\%$ shear-only particle gain ($0.14458$, $86.1\%$ of $W_*$). On the
+shared-edge sixteen-step histogram grid, $B_{16}$ simultaneously elevates
+shear-only $\wh$ reduction from $22.20\%$ to $26.45\%$ ($0.19288$ to $0.14186$)
+and boosts joint $\wh$ reduction more than fivefold from $2.47\%$ to $12.86\%$
+($0.36537$ to $0.31839$, $\Delta=+0.04698>2\mathrm{SE}=0.03607$, unanimous
+across seeds and replicates). Furthermore, the diagnostic sixteen-step
+$S^2\eta$-only row in Table~\ref{tab:multifidelity} halves the remaining
+joint squared centroid error a second time ($0.02639$ to $0.01429$, axial
+overshoot $+0.07941$, particle $W_2=0.25408$, $+14.84\%$ over MF and $55.5\%$
+fixed-shape recovery). Thus the sixteen-step joint centroid discrepancy splits
+nearly evenly between two distinct sources: $47.2\%$ is coarse four-step
+training-label bias---eliminated at zero neural training cost by multi-fidelity
+moment refitting---while the remaining $52.8\%$ reflects polynomial interaction
+extrapolation beyond $\mu\le 3.981$.
 
 \subsection{Efficiency of midpoint MeanFlow reuse versus trained OT correctors}
 Doubling the online compute budget to two neural evaluations sharpens exterior
@@ -1022,7 +1113,7 @@ Method & Calls & $\wh$ & SD & Time (ms) & Memory (MiB)\\
 \end{tabular}
 \end{table}
 
-\subsection{Where physical structure belongs: observability versus feature placement}
+\subsection{Where physical structure belongs: observability versus feature placement}\label{sec:res-cond}
 Evaluating the 2,160 paired case records across our three controlled
 conditioning blocks establishes a sharp architectural division of labor between
 the neural flow field and the low-dimensional moment layer
@@ -1078,6 +1169,55 @@ fails on one seed and falls below $2\mathrm{SE}$, demonstrating that explicit
 convective--diffusive cross-terms belong in a constrained output moment prior
 rather than the neural input layer.
 
+\subsection{Generalization to classical attractive Keller--Segel chemotaxis}\label{sec:res-attractive}
+Reversing the nonlocal force sign to classical far-field attraction
+($\chi=-16\pi$, inward drift beyond $\delta=0.1$) across 45 freshly simulated
+training clouds, three newly trained MeanFlow generators (seeds 88--90) and 32
+balanced four-region confirmation clouds confirms that our calibration
+framework does not rely on far-field repulsion (Table~\ref{tab:attractive}).
+First, the fitted physical regression matrix adapts directly to inward
+chemotaxis: because aggregative pull concentrates particles toward the
+high-speed centerline, the zero-diffusion linear shear slope rises from
+$0.68440$ (repulsive) to $0.71049$---exceeding the frozen-ball geometric
+average $0.69288$---while the log-radius residual intercept flips from
+$+0.06101$ to $-0.08345$, capturing chemotactic radial contraction below free
+diffusion $b$.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Regional $\wh$ scores under classical far-field chemotactic attraction
+($\chi=-16\pi$, three retrained MeanFlow seeds 88--90, four conditions and two
+replicates per region). Gain, $2\mathrm{SE}$ and seed wins compare one-call
+Calibrated MF against uncorrected MF; Log ridge and two-call Calibrated MF
+twice share the identical voxel grids.}
+\label{tab:attractive}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Region & MF & Log ridge & Centroid & Radius & Calibrated & Cal.\ twice & Gain (\%) & $2\mathrm{SE}$ & Wins\\
+\midrule
+\tablerows{attractive.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Second, across all 12 exterior attractive conditions, one-call physical moment
+calibration lowers mean $\wh$ by $15.17\%$ ($0.36868$ to $0.31275$, paired
+$\Delta=+0.05593>2\mathrm{SE}=0.01817$, winning on all three seeds and both
+simulation replicates) and outperforms equal-capacity quadratic log-ridge
+($0.39073$) by $19.96\%$ ($\Delta=+0.07797>2\mathrm{SE}=0.02290$, unanimous
+across seeds and replicates). Combining midpoint MeanFlow reuse with moment
+calibration (\emph{Cal.\ twice}) lowers exterior error by $20.02\%$ ($0.29489$,
+unanimous across seeds and replicates), reaching $39.51\%$ under shear-only
+extrapolation, $20.23\%$ under diffusion-only extrapolation and $21.29\%$ in
+the interior. Third, the exact same directional orthogonality and regional
+hierarchy recur: centroid replacement drives shear-only gains ($+36.34\%$ full,
+$+32.86\%$ centroid-only, cutting centroid RMSE fifteenfold from $0.22141$ to
+$0.01473$), diffusive radius rescaling drives diffusion-only gains ($+11.48\%$
+full, $+17.48\%$ radius-only, cutting radius RMSE more than eightfold from
+$0.16670$ to $0.01992$), and the shear-versus-joint contrast reaches $D=34.38$
+percentage points (seed-paired mean $35.16$ points against $2\mathrm{SE}=6.49$
+points, unanimous across seeds and replicates).
+
 \section{Discussion and conclusions}
 \subsection{Architectural placement of physical inductive bias in sparse-parameter surrogates}
 Why do identical dimensionless interaction terms $(S\eta,S^2\eta)$ stabilize
@@ -1097,35 +1237,43 @@ pairs), confining explicit polynomial physics to a low-variance, 24-parameter
 output layer anchored to analytical free diffusion is markedly more robust than
 expanding high-dimensional network conditioning.
 
-\subsection{Coarse-solver splitting bias and multi-fidelity surrogate evaluation}
-A central methodological lesson of our study is that evaluating parameter
+\subsection{Multi-fidelity moment calibration cures coarse-solver splitting mirages}
+A central methodological finding of our study is that evaluating parameter
 extrapolation solely against training-resolution particle simulations can create
-mirage improvements. Even at four steps, calibrated joint-regime centroid RMSE
-exceeds that of raw MeanFlow ($0.13466$ versus $0.10184$), an axial overshoot
-initially outweighed in $\wh$ by a threefold reduction in radius RMSE ($0.17543$
-to $0.05549$). Multilevel Brownian-bridge refinement exposes how first-order
-operator splitting compounds this vulnerability: advancing pure shear over a
-coarse step $\tau=0.005$ detains particles inside the fast centerline before
-their first diffusive kick, biasing four-step training and test centroids
-systematically downstream. Refining the target to sixteen steps shifts the
-joint reference centroid upstream by $-0.08684$ on average ($-0.05846$ plus
-$-0.02838$), magnifying the positive axial overshoot inherited by the
-coarse-fitted regression until centroid error constitutes $94.2\%$ of the
-removable fixed-shape Wasserstein gap---even while pooled exterior scores
-remain positive. Because our coupled audit holds both the four-step neural map
-and the four-step moment matrix fixed, it naturally motivates a multi-fidelity
-calibration paradigm: keeping the expensive coarse-trained neural generator
-frozen while refitting only the 24 moment coefficients on fine-step training
-clouds to separate label discretization bias from polynomial basis truncation.
+mirage improvements---and that decoupling neural shape learning from fine-step
+moment estimation offers an inexpensive remedy. Even at four steps, calibrated
+joint-regime centroid RMSE exceeds that of raw MeanFlow ($0.13466$ versus
+$0.10184$), an axial overshoot initially outweighed in $\wh$ by a threefold
+reduction in radius RMSE ($0.17543$ to $0.05549$). Multilevel Brownian-bridge
+refinement exposes how first-order operator splitting compounds this
+vulnerability: advancing pure shear over a coarse step $\tau=0.005$ detains
+particles inside the fast centerline before their first diffusive kick, biasing
+four-step training and test centroids systematically downstream. Refining the
+target to sixteen steps shifts the joint reference centroid upstream by
+$-0.08684$ on average ($-0.05846$ plus $-0.02838$), magnifying the positive
+axial overshoot of four-step-fitted $B_4$ until centroid error constitutes
+$94.2\%$ of the removable fixed-shape Wasserstein gap---even while pooled
+exterior scores remain deceptively positive ($+6.00\%$).
+
+Crucially, because the normalized particle shape learned by the four-step
+MeanFlow generator remains accurate against sixteen-step references ($W_*$
+improving slightly to $0.21855$), one need not retrain the neural network on
+expensive fine-step trajectories. Simulating only the 45 training clouds at
+sixteen steps and refitting the 24 scalar coefficients ($B_{16}$) in
+milliseconds eliminates $47.2\%$ of the joint squared centroid error, restores a
+$+7.74\%$ particle ($+12.86\%$ histogram) joint extrapolation gain, and
+cleanly separates numerical label discretization bias from the residual
+polynomial extrapolation error of the six-term basis.
 
 \subsection{Scope boundaries and practical guidelines}
-Several domain boundaries frame our conclusions. First, our primary confirmation
-grid examines one axisymmetric Gaussian shear flow, a uniform-ball initial
-condition, fixed horizon $T=0.02$, cutoff $\delta=0.1$, and the
-far-field-repulsive kernel sign inherited from \cite{twostep}; strongly
-chemotactic regimes that nucleate multi-peaked density spikes would violate
-fixed-shape equivalence and require nonlinear, shape-deforming transport beyond
-four-parameter location--scale calibration. Second, coupled refinements across
+Several domain boundaries frame our conclusions. First, although our experiments
+verify consistent calibration gains across both far-field-repulsive
+($\chi=+16\pi$) and classical far-field-attractive ($\chi=-16\pi$) nonlocal
+drifts at $T=0.02$ and $\delta=0.1$, both regimes produce smooth, single-lobed
+sheared clouds over this horizon; strongly supercritical chemotactic regimes
+that nucleate multi-peaked blow-up spikes would break fixed-shape equivalence
+and require shape-deforming transport beyond four-parameter location--scale
+calibration. Second, coupled refinements across
 $\tau\in\{0.005,0.0025,0.00125\}$ diagnose sensitivity to time-splitting
 discretization of the regularized $N$-particle SDE rather than continuum
 $\delta\to0,N\to\infty$ PDE convergence, and quantitative offsets between $16^3$
@@ -1136,22 +1284,25 @@ calibration or dropping $S\eta$ in the joint corner---must be validated on
 fresh, unseen parameter designs prior to deployment.
 
 For computational physicists designing fast generative particle surrogates
-across multi-parameter transport regimes, our findings distill into three
+across multi-parameter transport regimes, our findings distill into four
 actionable principles:
 \begin{enumerate}
-\item \emph{Prioritize physics-anchored moment calibration and midpoint reuse:}
-Pair log-parameter MeanFlow generators (using one or two midpoint calls) with
-an $O(N)$ dimensionless moment calibration anchored to analytical free-diffusion
+\item \emph{Pair midpoint MeanFlow reuse with physics-anchored moment priors:}
+Combine log-parameter MeanFlow maps (using one or two midpoint calls) with an
+$O(N)$ dimensionless moment calibration anchored to analytical free-diffusion
 scales before investing in expensive OT-trained residual corrector networks.
+\item \emph{Adopt multi-fidelity moment calibration:} Train the high-capacity
+generative flow network once on inexpensive coarse-step particle clouds, then
+refit only the low-dimensional output moment regression on fine-step training
+simulations to remove operator-splitting drift without neural retraining.
 \item \emph{Audit errors against the fixed-shape Wasserstein floor:} Apply
-Proposition~\ref{prop:shape} on unbinned particle subsamples to determine
-whether residual discrepancy lies in low-dimensional moments or normalized
-particle geometry---remembering that $a_*=r(1-h/2)<r$ rather than exact radius
-matching defines the $W_2$-optimal isotropic scale.
+Proposition~\ref{prop:shape} on unbinned particle subsamples to separate
+removable moment error from normalized shape distortion---recalling that
+$a_*=r(1-h/2)<r$ rather than exact radius matching is $W_2$-optimal.
 \item \emph{Disaggregate joint extrapolation under coupled step refinement:}
 Report single-axis and simultaneous multi-parameter extrapolation separately
-against step-refined coupled references, as pooled exterior averages and coarse
-training-resolution targets can obscure systematic joint-regime reversals.
+against step-refined coupled references, since pooled exterior averages and
+coarse targets can conceal systematic joint-regime reversals.
 \end{enumerate}
 
 \appendix
@@ -1172,11 +1323,12 @@ three-resolution coupled high-shear archive contains
 $18\times2\times3\times3\times4=1296$ records (324 three-step shared-edge
 histograms and 972 paired 5000-particle fixed-shape decompositions) alongside
 36 full-cloud signed reference-shift records and four attractive-sign replays;
-and the parameter-observability and feature-placement archive contains
-$432+1080+648=2160$ case records. The illustrative $(\sigma,\mu)=(200,1)$
-density plot in Fig.~\ref{fig:project} uses an earlier local seed-88 pilot
-checkpoint trained on the same 45 cells and is excluded from all confirmation
-aggregates.
+the parameter-observability and feature-placement archive contains
+$432+1080+648=2160$ case records; and the multi-fidelity and classical
+attractive-KS archive contains $1296+576=1872$ case records plus 45 coupled
+sixteen-step training-moment records and the frozen seed-88 confirmation
+projections at $(215,1.15)$ and $(215,14.2)$ (replicate 0) rendered in
+Fig.~\ref{fig:project}.
 
 \section{Exploratory controls and limits of transfer}\label{sec:exploratory}
 Four preliminary control studies shaped our frozen confirmation protocol without
@@ -1250,9 +1402,12 @@ eight- and sixteen-step histogram and particle records, 36 coupled signed
 reference-shift records, and the two-particle and sixteen-step force-sign
 verifications; \texttt{round5\_v1} archives all 2,160 case-level conditioning
 records (\texttt{information}, \texttt{moments} and \texttt{encoding} detail
-CSVs with SHA256 manifests); \texttt{followup\_v1}, \texttt{wave1\_review} and
-\texttt{overnight\_v1} contain the anisotropic covariance and exploratory
-controls; and \texttt{jcp} holds the Fig.~\ref{fig:project} bin counts and full
+CSVs with SHA256 manifests); \texttt{round6\_v1} archives all 1,296
+multi-fidelity sixteen-step records, 45 coupled sixteen-step training-moment
+shifts, lossless compact confirmation projections for Fig.~\ref{fig:project},
+and all 576 three-seed classical attractive-KS records; \texttt{followup\_v1},
+\texttt{wave1\_review} and \texttt{overnight\_v1} contain the anisotropic
+covariance and exploratory controls; and \texttt{jcp} holds the complete
 verification audit (\texttt{audit.json}). Executing
 \path{scripts/jcp_figures.py} verifies all SHA256 digests and deterministically
 regenerates every table and figure without requiring raw $10^5$-particle

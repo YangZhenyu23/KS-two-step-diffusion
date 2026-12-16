@@ -17,6 +17,9 @@
 
 ### 新增
 
+- **第六轮云端结果归档并写入 JCP 稿**（`results/fullscale/round6_v1/`、`scripts/{pull_round6,jcp_figures,jcp_build}.py`、`docs/jcp/`、`docs/RESEARCH_PLAN.md`）：从新端口 42095 拉回协议 `163a0d48…` 的全部 9 份文件（2.81 小时，五项预设判据全部通过），逐份核对 SHA256。8.6 MB 的 `canonical_projections.json` 原样存入不入库的 `cloud-archive/round6_v1/`，仓库内保存无损紧凑版（1.2 MB，还原后哈希一致）。图 1 改用冻结 seed 88 权重在 $(215,1.15)$ 与 $(215,14.2)$ 的投影及 4/16 步轴向边际；新增表 6（多保真重拟合）和表 9（经典吸引型 KS）。冻结 4 步网络仅重拟合 $B_{16}$，16 步双外推质心平方误差降 47.2%，粒子收益由 −2.10% 恢复为 +7.74%（直方图 +12.86%）；$\chi=-16\pi$ 三种子重训后外推一步校准降 15.17%、两步降 20.02%，优于对数岭回归 19.96%。摘要、引言、讨论、亮点与投稿信同步更新；23 页 PDF 零警告编译。
+### 新增
+
 - **第六轮云端轻量结果拉取与 SHA256 校验脚本**（`scripts/pull_round6.py`、`scripts/test_round6.py`）：通过交互式 OpenSSH（`StrictHostKeyChecking=yes`，不读取或存储密码，支持 `--port` 指定端口）仅拉取 `round6_v1` 的 9 份轻量 JSON/CSV 文件并逐一核对单文件 `< 5 MB` 限制与 `round6_finished.json` 中的 SHA256 清单后落盘至 `results/fullscale/round6_v1/`。
 
 - **第六轮多保真十六步矩重拟合、冻结确认投影与经典吸引型 KS 对照计划及代码**（`docs/RESEARCH_PLAN.md`、`scripts/cloud_round6.py`、`scripts/test_round6.py`、`fullscale/train.py`、`scripts/launch_research.py`、`scripts/queue_bitahub.sh`）：新增 `--round6` 云端队列入口与 `train_two_param(..., data_dir=...)` 可选数据目录参数。（A）保持 4 步 MeanFlow 权重冻结，用嵌套高斯桥生成 45 个训练格 16 步参考云重拟合 24 参数物理回归 $B_{16}$，在 36 套高剪切三档参考（逐套核验 `quarter_sha256`）上分离粗标签分裂偏差与多项式基截断误差；（B）用冻结 `mf88`/`dp88` 导出 $(215,1.15)$ 与 $(215,14.2)$ 双工况投影直方图与边际；（C）反转核符号（$\chi\mapsto-\chi$，经典远场吸引）在 45 训练格 + 32 套四区平衡测试云上训练三种子 MeanFlow 并检验物理矩校准泛化。52 项本地 CPU 测试全部通过。
