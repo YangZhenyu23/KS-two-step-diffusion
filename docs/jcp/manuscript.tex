@@ -37,16 +37,17 @@ MeanFlow map. On 36 new parameter pairs, with two simulations per pair
 and five training seeds, calibration reduces the mean histogram
 Wasserstein distance by 30.99\% when only shear exceeds the training
 range and by 11.17\% when both shear and diffusivity do. On the 18
-high-shear pairs, a three-seed comparison using particle subsamples
-gives reductions of 25.01\% and 6.22\% at the training time step.
-Halving the reference step changes these reductions to 21.56\% and
-0.32\%. We compute the optimal translation and isotropic scaling for
-each empirical shape. Against the finer reference, calibration recovers
-89.1\% of the available reduction in mean distance for shear alone but
-only 1.3\% for joint extrapolation. In the latter region, centroid error
-accounts for 90.9\% of the excess squared distance above the optimum
-and 41.6\% of total squared error. The distinction identifies where
-improving the moment predictor could still reduce transport error.
+high-shear pairs, we hold predictions fixed and refine the reference
+along coupled Brownian paths. With four, eight and sixteen time steps,
+the mean particle distance on subsamples falls by 25.01\%, 21.56\%
+and 19.47\% for shear alone. For joint extrapolation, reductions of
+6.22\% and 0.32\% give way to a 2.10\% increase. To distinguish errors
+in the fitted moments from limits of the predicted shape, we compute
+the optimal translation and isotropic scaling of each empirical shape.
+At eight steps, centroid error accounts for 90.9\% of the excess
+squared distance above this optimum in the joint region, but only
+41.6\% of total squared error. The regional ordering persists under
+refinement even when the correction increases error in one region.
 \end{abstract}
 \begin{keyword}
 Keller--Segel system \sep Interacting particles \sep MeanFlow \sep
@@ -104,12 +105,13 @@ tail relative to the center. This restriction makes it possible to compute
 the best attainable error for each empirical shape and to measure how far
 the fitted correction falls short.
 
-We test whether the relative gain is larger for shear extrapolation
-alone than for simultaneous extrapolation. We then vary the reference
-time step at fixed predictions and compute an empirical optimum for
-each normalized shape. If calibration nearly attains that optimum,
-another moment fit has little room to help. A large gap instead
-justifies examining the centroid and radius predictors separately.
+We distinguish two questions. Does calibration help more for shear
+alone than for joint extrapolation? Does it help at all in the joint
+region when the reference time step decreases? The first comparison
+uses new parameter pairs. For the second, we keep the predictions fixed
+and refine only the reference. An empirical optimum for each normalized
+shape then distinguishes a poor moment fit from a shape that cannot be
+improved much by translation and rescaling.
 
 \section{Particle dynamics and frozen maps}
 \subsection{The numerical target}
@@ -147,6 +149,11 @@ The force is attractive for $0<d<\delta$, zero at $d=\delta$, and
 repulsive for $d>\delta$. In particular, the far-field sign differs
 from attraction along the gradient of a positive Newtonian potential.
 Changing the sign would change both the training and reference dynamics.
+As an implementation check, we advanced two particles without shear
+or noise for one step of length $10^{-5}$. At separations $0.05$,
+$0.1$ and $0.2$, the updates agreed with the radial velocities
+$-96$, $0$ and $24$ in Eq.~\eqref{eq:radial} for $\chi=16\pi$.
+All surrogate comparisons retain the original sign.
 
 Here $Z_i^n$ are independent standard Gaussian vectors, $N=10^5$,
 $\chi=16\pi$, $\delta=0.1$, and $T=0.02$. The interaction is evaluated
@@ -359,8 +366,8 @@ regional contrast on new simulations.
 
 \begin{table}[tbp]
 \centering\small
-\caption{Experimental designs. $C$ and $F$ denote reference steps
-0.005 and 0.0025; H and P denote histogram and subsampled particle
+\caption{Experimental designs. C, F and Q denote reference steps
+0.005, 0.0025 and 0.00125. H and P denote histogram and subsampled particle
 transport. Repeats count simulation draws per condition, not training
 seeds. A slash in the seed column separates MF and DP comparisons.
 The 18- and 8-condition subsets reuse the indicated designs.}
@@ -379,6 +386,7 @@ Coupled subset of 24 & 8 & 1 & 3 & C, F & H, P\\
 Regional test & 36 & 2 & 5/3 & C & H\\
 Regression ablation, same 36 & 36 & 2 & 5 & C & H, moments\\
 High-shear subset of 36 & 18 & 2 & 3 & C, F & H, P\\
+Same high-shear subset & 18 & 2 & 3 & Q & P (pooled)\\
 \midrule
 Far extrapolation & 16 & 1 & 3 & C & H\\
 Initial radius transfer & 8 & 1 & 3 & C & H\\
@@ -449,16 +457,17 @@ mean error on the same seed. The reported spreads condition on the
 shared training simulations and fitted regression.
 
 \subsection{Coupled references and particle transport}
-For the 18 high-shear conditions we repeat the scoring with the first
-three seeds and $\tau/2=0.0025$. For each coarse standard normal vector
+For the 18 high-shear conditions we score the same predictions from
+seeds 88--90 against references with 4, 8 and 16 steps to $T=0.02$.
+For each coarse standard normal vector
 $Z$ we draw an independent $B'\sim\mathcal N(0,I_3)$ and use the two
 vectors $(Z+B')/\sqrt2$ and $(Z-B')/\sqrt2$ for the half steps. Their
-Brownian increments sum to the coarse increment. This uses the same
-path-coupling principle as time refinement in stochastic simulation
-\cite{higham,giles}. We verify the coarse
-replay against the archived cloud before using the fine reference.
-Predictions remain unchanged. The two references and all included
-predictions share bin edges in this comparison.
+Brownian increments sum to the coarse increment. We apply the same
+split to each half step with fresh independent Gaussian vectors
+\cite{higham,giles}. We checked the four-step replay against the
+archived cloud before the first refinement. The histogram comparison
+reported here uses the original common edges for the four- and
+eight-step references and the included predictions.
 
 For particle transport, draw two independent index sets without replacement,
 one for the reference and one for the predictions, each of size 5000.
@@ -466,11 +475,14 @@ Reuse them across methods and time steps. Repeat three times for each
 condition, simulation and seed. Solve the unregularized equal-weight
 transport problem for the normalized shapes and for the calibrated
 particles. Recover the direct distance by Eq.~\eqref{eq:decomp} and
-check the calibrated distance against the independent solve. The resulting
-648 particle comparisons contain paired observations, not 648 independent
-simulations. Finite-sample transport error remains \cite{empirical}. Neither
-this follow-up nor the regression ablations constitute another independent
-test of the regional hypothesis.
+check the calibrated distance against the independent solve. Each step
+size gives 324 paired comparisons, with 162 per region. The draws share
+simulations and retain finite-sample transport error \cite{empirical}.
+The second refinement reuses the first two sets of particle scores.
+Its prespecified check requires $G_{\rm shear}>0$ and $D>0$ both
+overall and in each simulation replicate. Only the pooled sixteen-step
+scores are available for this analysis, so we assess the pooled
+inequalities alone. Neither refinement is an independent regional test.
 
 \subsection{Reference-to-reference comparisons}
 Two exploratory checks indicate the scale of variation in the numerical
@@ -664,37 +676,50 @@ The quadratic term survives. Extrapolating to large diffusivity and
 large shear simultaneously can therefore change the radius ratio even
 when a zero-shear calculation would predict a value close to one.
 
-\subsection{A finer reference nearly removes the joint gain}
-The four paired comparisons in Fig.~\ref{fig:sensitivity} preserve the
-ordering of the two high-shear regions. To isolate the change of protocol,
-we first restrict the original histogram scores to seeds 88--90 without
-changing the bin edges. The gains are then 33.87\% for shear alone and
-10.98\% for joint extrapolation. Rebuilding common edges for the two
-references and the reduced set of predictions gives 33.76\% and 10.74\%.
-For coarse references, switching
-from histograms to particles changes the shear-only gain from 33.76\% to
-25.01\% and the joint gain from 10.74\% to 6.22\%. With the finer
-reference these pairs become 26.94\% and 21.56\% for shear alone, and
-4.80\% and 0.32\% for joint extrapolation. For the last comparison the
-three seeds give $-9.06\%$, $2.78\%$ and $6.48\%$. A positive regional
-contrast thus coexists with little evidence for a useful gain in the joint
-region. The diffusion-only region was not included in this refinement.
+\subsection{Refinement reverses the mean gain under joint extrapolation}
+The particle comparison gives a positive shear-only gain at all three
+resolutions, but the joint gain changes sign (Fig.~\ref{fig:sensitivity}a,b).
+At four, eight and sixteen steps, the shear-only gains are 25.01\%,
+21.56\% and 19.47\%, respectively. The joint gains are 6.22\%, 0.32\%
+and $-2.10\%$. Even at eight steps the three joint gains by seed range
+from $-9.06\%$ to $6.48\%$. The sign change concerns the mean, not
+necessarily each seed or simulation replicate.
+
+At sixteen steps, calibration lowers the shear-only mean particle
+distance from 0.17953 to 0.14458 but raises the joint mean from
+0.29835 to 0.30463. The two absolute improvements are therefore
+$+0.03495$ and $-0.00628$. Pooling both regions gives a reduction
+from 0.23894 to 0.22461 (6.00\%). The contrast $D$ changes little
+between eight and sixteen steps (21.24 to 21.57 percentage points):
+both regional gains decline by about two percentage points. Neither
+the positive pooled gain nor the positive contrast implies that both
+regions benefit.
+
+The choice of distance also matters. Restricting the primary histogram
+scores to seeds 88--90 gives gains of 33.87\% and 10.98\%. Rebuilding
+the common edges for the four- and eight-step comparison changes the
+four-step gains to 33.76\% and 10.74\%. At eight steps the histogram
+gains are 26.94\% and 4.80\%, both above the corresponding particle
+gains. The diffusion-only region was not included in this analysis.
 
 \begin{figure}[tbp]
 \centering
 \art{.97}{04}
-\caption{Reduction in distance relative to MF for 18 high-shear
-conditions. Open symbols are training seeds; diamonds use pooled mean
-distances. Coarse and fine steps are 0.005 and 0.0025. Bins denote
-$16^3$ histograms; particle scores use three paired draws of 5000 points.
-The vertical rule marks no change. Labels in (b) give the difference
-$D$ between (a) and (b) in percentage points. \plotnote}\label{fig:sensitivity}
+\caption{Calibration gain relative to MF for (a) shear alone and
+(b) joint extrapolation, each with nine conditions and two simulations
+per condition. Open symbols denote training seeds. Diamonds and adjacent
+percentages use pooled means. Symbols are offset vertically for clarity.
+Only pooled results are reported for
+16 steps. Shaded rows use three paired draws of 5000 particles;
+unshaded rows use $16^3$ histograms. Values left of zero indicate
+higher error after calibration. The last column gives (a) minus (b)
+in percentage points. \plotnote}\label{fig:sensitivity}
 \end{figure}
 
 \subsection{The remaining opportunity for translation and rescaling}
-For shear alone at the finer step, the mean particle distance decreases
+For shear alone at eight steps, the mean particle distance decreases
 from 0.18215 to 0.14287, close to the fixed-shape optimum of 0.13804
-(Fig.~\ref{fig:gap}). The correction recovers 89.1\% of the difference
+(Fig.~\ref{fig:gap}a). The correction recovers 89.1\% of the difference
 between the direct and optimal mean distances. For joint extrapolation,
 the corresponding values are 0.28961, 0.28869 and 0.21930. Only 1.3\%
 of the available reduction is realized. Thus the small joint gain cannot
@@ -706,7 +731,7 @@ be explained solely by a lack of room to improve the moments.
 \caption{Particle comparison at fixed normalized shape. (a) Arithmetic
 means of distances. True moments use the reference centroid and radius;
 the optimum uses $a_*$. Percentages report the fraction of the possible
-reduction in mean distance recovered at the fine step. Symbols are
+reduction in mean distance recovered at eight steps. Symbols are
 offset vertically for readability.
 (b) Mean excess squared distance from Eq.~\eqref{eq:gap}; each bar is
 the sum of centroid and radius contributions. Percentages give the
@@ -716,10 +741,11 @@ averages 162 paired draws. \plotnote}\label{fig:gap}
 
 To identify the source of the gap, we first square distances within each
 draw and then average their difference. Equation~\eqref{eq:gap} holds to
-a maximum absolute residual of $3.5\times10^{-9}$ across the 648 draws.
+a maximum absolute residual of $3.5\times10^{-9}$ across the 648
+four- and eight-step comparisons (Fig.~\ref{fig:gap}b).
 In the joint region the mean squared centroid discrepancy rises from
-0.01908 to 0.03810 under refinement, while the squared discrepancy from
-the optimal radius falls from 0.00544 to 0.00382. At the finer step,
+0.01908 to 0.03810 from four to eight steps, while the squared discrepancy
+from the optimal radius falls from 0.00544 to 0.00382. At eight steps,
 the centroid term therefore accounts for $0.03810/0.04192$, or 90.9\%,
 of the remaining gap. Its share of the total mean squared calibrated
 distance is only 41.6\%. The two denominators distinguish a priority for
@@ -729,9 +755,9 @@ instead of 0.21930 in this region. The distinction matters for defining
 the optimum but is small compared with the error of the fitted correction.
 
 \paragraph{How far must the reference centroid have moved?}
-The same prediction subsample is scored against both references. Denote
-its calibrated centroid by $m$ and the two reference subsample centroids
-by $c_C,c_F$. A diagnostic available even without signed coordinates is
+The same prediction subsample is scored against the four- and eight-step
+references. Write $m$ for its calibrated centroid and $c_C,c_F$ for
+the reference centroids. Even without signed coordinates,
 \begin{equation}
  \|c_F-c_C\|\ \ge\
  \big|\,\|c_F-m\|-\|c_C-m\|\,\big|.
@@ -742,9 +768,27 @@ of 0.05919 on the RMS reference centroid displacement for joint
 extrapolation and 0.01411 for shear alone. The centroid residual grew in
 all 162 paired joint draws and in 91 of 162 shear-only draws. The
 three conditions at $\mu=14.2$ contributed 75.8\% of the joint
-fine-step sum of squared centroid errors. These exploratory diagnostics
+eight-step sum of squared centroid errors. These exploratory diagnostics
 locate the sensitivity within the design; they give neither the direction
 of motion nor an estimate of the time-continuous centroid.
+
+\paragraph{What can the pooled distances tell us at sixteen steps?}
+Let $F$ and $Q$ denote paired empirical reference measures at eight and
+sixteen steps and $P_k$ the unchanged prediction for method $k$ on
+each draw. Averaging the reverse triangle inequality gives
+\begin{equation}
+ \overline{W_2(F,Q)}
+ \ \ge\ \max_{k\in\{0,C\}}
+ \left|\overline{W_2(P_k,Q)}-\overline{W_2(P_k,F)}\right|.
+ \label{eq:reference-bound}
+\end{equation}
+In the joint region, the calibrated distance increases by 0.01594,
+compared with 0.00874 for MF. The larger change gives a lower bound
+of about 0.01594 on the mean distance between reference subsamples.
+For shear alone the analogous bound is 0.00261, from MF. These bounds
+concern the entire empirical distribution. They cannot attribute the
+sixteen-step reversal to centroid error or rank the actual reference
+distances in the two regions.
 
 \subsection{What does a second network evaluation buy?}
 With five seeds, applying MF twice decreases the exterior mean from
@@ -805,25 +849,27 @@ is $\tau\sigma=1.075$ and the RMS Brownian increment is
 $\sqrt{6\mu\tau}\simeq0.653$, compared with an initial radius of one.
 The shear substep at fixed transverse position is exact. The concern
 is how often the method updates that position before evaluating the
-next shear velocity. Four coarse steps and eight fine steps sample
+next shear velocity. Four, eight and sixteen steps sample
 different transverse positions even along coupled Brownian paths.
 Equation~\eqref{eq:motion} quantifies a change in the target seen by
 the frozen predictor. It does not partition the error relative to a
 continuum solution between the training labels and the regression.
 
-Equation~\eqref{eq:center} suggests a specific follow-up. Record the signed
-axial residual and the transverse average of $f$ at every step. Compare
-the accumulated drift at $\tau=0.005,0.0025,0.00125$ on new joint
-conditions, first holding the fit fixed, then refitting the moments to
-finer training labels. That comparison could separate the effects of
-changing the target and changing the regression data.
-For shear alone, improving the normalized shape is a more plausible next
-target because little distance remains above the fixed-shape optimum.
+For a full cloud, the coupled noise terms in Eq.~\eqref{eq:center}
+sum to the same displacement at each resolution. A change in the
+terminal axial centroid therefore measures a change in the accumulated
+shear drift, up to rounding. The pooled distances do not give its
+direction. A separate experiment could refit the moment regression
+on refined training labels while keeping the map and evaluation
+references fixed. This would test whether matching the resolution of
+the labels and references reduces joint error. For shear alone the
+eight-step optimum leaves little room for a better moment fit.
 
 \subsection{Limitations and scope}
-The regional ordering persists under both reference steps and both
-representations of the measures. Two step sizes do not determine a
-convergence rate, and the difference between binned and subsampled scores
+The regional ordering persists at all three resolutions for particle
+scores and at both reported resolutions for histograms. Distances
+from a fixed surrogate to three numerical targets do not measure
+convergence to a continuum solution. The difference between binned and subsampled scores
 includes both quantization and sampling effects. The grid and the seed
 counts limit inference about other parameter distributions. A rule
 that selects radius-only calibration in the joint region would need
@@ -836,7 +882,7 @@ particle masses, and the exponential radius can extrapolate poorly far
 outside the fitted range. We therefore recommend testing moment correction
 as a baseline for a frozen particle map, with separate reporting for
 single-parameter and joint extrapolation. A pooled mean alone would have
-hidden the regime in which the correction nearly ceased to help.
+hidden the increase in joint error at sixteen steps.
 
 \appendix
 \setcounter{figure}{0}
@@ -853,8 +899,10 @@ condition:
 The frozen evaluation plan records the training keys, checkpoint hashes,
 initial and noise seeds, and the decision rule. The primary score file
 contains $36\times2\times(7\times5+4\times3)=3384$ records. The
-high-shear follow-up contains $18\times2\times3\times2=216$
-histogram pairs and three times as many particle pairs. The original
+first high-shear comparison contains $18\times2\times3\times2=216$
+histogram pairs and three times as many particle pairs. The sixteen-step
+extension adds 324 particle comparisons with the same sampled indices.
+It adds no new parameter pairs or trained maps. The original
 grid example in Fig.~\ref{fig:project} uses an earlier checkpoint with
 the same training conditions. The local checkpoint hashes do not match
 those in the frozen plan. We use its projections and scores only to
@@ -915,16 +963,19 @@ The code and score files are organized in the project repository:
 \url{https://github.com/YangZhenyu23/KS-two-step-diffusion}
 \end{center}
 Under \texttt{results/fullscale}, the directories \texttt{round2\_v1}
-and \texttt{round3\_v1} contain the main evaluation records. The
+and \texttt{round3\_v1} contain the main evaluation records.
+For the sixteen-step extension, \texttt{round4\_v1} contains the
+pooled particle scores and protocol identifier from the run at commit
+\texttt{7427e67}, not the individual draws. The
 directories \texttt{wave1\_review} and \texttt{overnight\_v1} hold the
 exploratory summaries. The \texttt{jcp} directory contains projection
 counts and the squared-error audit. Running
 \path{scripts/jcp_figures.py} reproduces the figures and tables.
 Individual particle archives and the
 complete set of trained weights are not distributed with the score files.
-The records suffice to repeat the aggregate analysis, but not to recompute
-all transport problems from coordinates without regenerating the clouds
-and models.
+The sixteen-step means permit checks of the gains and
+Eq.~\eqref{eq:reference-bound}, but not of the replicate-level rule.
+Recomputing all transport problems requires the clouds and models.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 Grok Build with an OpenAI GPT model was used to assist with literature

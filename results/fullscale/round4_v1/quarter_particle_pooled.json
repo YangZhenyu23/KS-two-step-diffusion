@@ -1,0 +1,31 @@
+{
+  "source": "KS_DECISION: round4",
+  "commit": "7427e676908890b8e2a887e935330555aeab7e96",
+  "protocol": "69adadb221a9135d0444db9da397864476f62ae3feeaea24362fcd6eec686a5f",
+  "completed_cases": 36,
+  "reference_steps": 16,
+  "dt": 0.00125,
+  "scope": "paired.quarter_particle.pooled",
+  "pooled": {
+    "sigma_extrap": {
+      "baseline": 0.17953274165887131,
+      "candidate": 0.1445826574559675,
+      "gain": 0.19467248079635635,
+      "delta": 0.034950084202903825
+    },
+    "corner": {
+      "baseline": 0.2983497333321942,
+      "candidate": 0.30462906501508863,
+      "gain": -0.021046882170002723,
+      "delta": -0.006279331682894407
+    },
+    "combined": {
+      "baseline": 0.2389412374955328,
+      "candidate": 0.22460586123552803,
+      "gain": 0.05999540477090226,
+      "delta": 0.014335376260004778
+    },
+    "D": 0.21571936296635907,
+    "absolute": 0.04122941588579823
+  }
+}

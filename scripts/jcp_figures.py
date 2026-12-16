@@ -151,32 +151,82 @@ def maps(df):
     save(fig, 3)
 
 
-def sensitivity(d):
-    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(7.1, 2.75))
-    fig.subplots_adjust(wspace=.14, left=.21, top=.73)
+def refinement(d):
+    """Check the logged 16-step aggregates without inventing seed-level scores."""
+    run = load("round4_v1/quarter_particle_pooled.json")
+    assert run["scope"] == "paired.quarter_particle.pooled"
+    assert (run["reference_steps"], run["dt"], run["completed_cases"]) == (16, .00125, 36)
+    assert run["protocol"] == "69adadb221a9135d0444db9da397864476f62ae3feeaea24362fcd6eec686a5f"
+    zones = REGIONS[1::2]
+    levels = {}
+    for dt in ("coarse", "fine", "quarter"):
+        group = {}
+        for reg in zones:
+            if dt == "quarter":
+                obs = run["pooled"][reg]
+                raw, cal = obs["baseline"], obs["candidate"]
+            else:
+                part = d[(d.metric == "particle") & (d.dt == dt) & (d.region == reg)]
+                assert len(part) == 162 and part.key.nunique() == 9
+                raw, cal = part.direct.mean(), part.calibrated.mean()
+            group[reg] = dict(baseline=raw, candidate=cal)
+        group["combined"] = {k:np.mean([group[z][k] for z in zones]) for k in ("baseline", "candidate")}
+        for pair in group.values():
+            raw, cal = pair["baseline"], pair["candidate"]
+            assert raw > 0 and cal >= 0
+            pair.update(gain=1-cal/raw, delta=raw-cal)
+        group["D"] = group["sigma_extrap"]["gain"]-group["corner"]["gain"]
+        group["absolute"] = group["sigma_extrap"]["delta"]-group["corner"]["delta"]
+        levels[dt] = group
+    for k, value in levels["quarter"].items():
+        logged = run["pooled"][k]
+        if isinstance(value, dict):
+            logged, value = [logged[f] for f in value], list(value.values())
+        np.testing.assert_allclose(value, logged, rtol=0, atol=1e-12)
+    # At a fixed prediction, |mean W(P,F) - mean W(P,Q)| <= mean W(F,Q).
+    bounds = {reg:max(abs(levels["quarter"][reg][k]-levels["fine"][reg][k])
+                      for k in ("baseline", "candidate")) for reg in zones}
+    return dict(particle=levels, mean_reference_w2_lower_bound_8_to_16=bounds)
+
+
+def sensitivity(d, pooled16):
+    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(7.45, 3.25))
+    fig.subplots_adjust(wspace=.14, left=.20, top=.77, bottom=.16, right=.89)
+    rows = [("coarse", "hist16", 4), ("fine", "hist16", 8),
+            ("coarse", "particle", 4), ("fine", "particle", 8), ("quarter", "particle", 16)]
     stats = []
     for ax, reg, name in zip(axes, REGIONS[1::2], ["(a) Shear only", "(b) Joint"]):
+        ax.axhspan(-.5, 2.5, color="#F1F5F8")
         ax.axvline(0, color=INK, lw=.8)
-        for y, (dt, metric) in enumerate([("fine", "particle"), ("fine", "hist16"),
-                                         ("coarse", "particle"), ("coarse", "hist16")]):
-            z = d[(d.region == reg) & (d.dt == dt) & (d.metric == metric)]
-            s = z.groupby("seed")[["direct", "calibrated"]].mean()
-            gains = 100*(1-s.calibrated/s.direct)
-            pooled = 100*(1-s.calibrated.mean()/s.direct.mean())
-            stats.append(dict(region=reg, dt=dt, metric=metric, gain_pct=pooled,
-                              seed_pct=gains.to_dict()))
-            ax.hlines(y, -12, 48, color="#D9DEE4", lw=.65)
-            for k, (seed, val) in enumerate(gains.items()):
-                ax.plot(val, y+.16*(k-1), ["o", "s", "^"][k], color=BLUE, mfc="white",
-                        ms=5, label=f"Seed {seed}" if y == 0 else None)
-            ax.plot(pooled, y, "D", ms=5, c=RED, label="Pooled" if y == 0 else None)
+        ax.text(.99, 1.04, "Pooled", ha="right", transform=ax.transAxes, fontsize=8)
+        if reg == "corner":
+            ax.text(1.07, 1.04, "$D$ (pp)", transform=ax.transAxes, fontsize=8)
+        for i, (dt, metric, _) in enumerate(rows):
+            y = 4-i
+            if dt == "quarter":
+                pooled = 100*pooled16[reg]["gain"]
+                gains = None
+            else:
+                z = d[(d.region == reg) & (d.dt == dt) & (d.metric == metric)]
+                s = z.groupby("seed")[["direct", "calibrated"]].mean()
+                gains = (100*(1-s.calibrated/s.direct)).to_dict()
+                pooled = 100*(1-s.calibrated.mean()/s.direct.mean())
+            stats.append(dict(region=reg, dt=dt, metric=metric, gain_pct=pooled, seed_pct=gains))
+            ax.hlines(y, -12, 43, color="#D9DEE4", lw=.65)
+            for k, (seed, val) in enumerate((gains or {}).items()):
+                ax.plot(val, y+(-.33, .11, .33)[k], ["o", "s", "^"][k], color=BLUE, mfc="white",
+                        ms=4.5, label=f"Seed {seed}" if i == 0 else None)
+            ax.plot(pooled, y-.11 if gains else y, "D", ms=4.5, c=RED,
+                    label="Pooled" if i == 0 else None)
+            ax.text(.99, y, f"{pooled:.2f}%", transform=ax.get_yaxis_transform(), ha="right",
+                    va="center", fontsize=8, color=RED)
             if reg == "corner":
-                ax.text(49, y+.035, f"{stats[y]['gain_pct']-pooled:+.1f} pp", ha="right",
-                        va="bottom", fontsize=8)
+                ax.text(1.21, y, f"{stats[i]['gain_pct']-pooled:.2f}", ha="right",
+                        transform=ax.get_yaxis_transform(), va="center", fontsize=8)
         ax.set_title(name, loc="left")
-        ax.set(xlim=(-13, 50), ylim=(-.45, 3.45), xlabel="Error reduction (%)")
-        ax.set_yticks(range(4), [r"Fine, particle $W_2$", r"Fine, $W_{2,16}$",
-                                 r"Coarse, particle $W_2$", r"Coarse, $W_{2,16}$"])
+        ax.set(xlim=(-13, 64), xticks=range(-10, 41, 10), ylim=(-.5, 4.5), xlabel="Error reduction (%)")
+        ax.set_yticks(range(4, -1, -1), [f"{steps} steps, "+(r"$W_{2,16}$" if m == "hist16"
+                                         else r"particle $W_2$") for _, m, steps in rows])
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=4)
     save(fig, 4)
     return stats
@@ -211,7 +261,7 @@ def oracle(d):
                                     ("true_moments", "True moments", "x", "#27816A", .11),
                                     ("optimal", "Optimum", "^", BLUE, -.16)]:
         l.plot(a[k], y+dy, code, color=color, label=lab, ms=5)
-    l.set_yticks(y, ["Shear, coarse", "Shear, fine", "Joint, coarse", "Joint, fine"])
+    l.set_yticks(y, ["Shear, 4 steps", "Shear, 8 steps", "Joint, 4 steps", "Joint, 8 steps"])
     l.set(xlim=(.12, .31), xticks=[.15,.20,.25,.30], ylim=(-.55, 3.85), xlabel=r"Mean particle $W_2$")
     l.set_title("(a) Fixed-shape comparison", loc="left")
     for i, x, align in [(1, .306, "right"), (3, .123, "left")]:
@@ -364,8 +414,9 @@ def main():
     maps(d)
     diagnostics = tables(d)
     exploratory()
-    audit = dict(contrast=contrast, sensitivity=sensitivity(s), oracle=oracle(s), diagnostics=diagnostics,
-                 sha256_lf=sources)
+    paired = refinement(s)
+    audit = dict(contrast=contrast, sensitivity=sensitivity(s, paired["particle"]["quarter"]),
+                 refinement=paired, oracle=oracle(s), diagnostics=diagnostics, sha256_lf=sources)
     (DATA/"jcp/audit.json").write_text(json.dumps(audit, indent=2, allow_nan=False)+"\n",
                                       encoding="utf8")
     print("Verified", len(d), "primary scores;", len(s), "sensitivity rows.", audit["oracle"])

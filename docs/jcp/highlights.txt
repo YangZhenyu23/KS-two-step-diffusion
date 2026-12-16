@@ -1,4 +1,4 @@
 - A 24-coefficient fit calibrates a frozen three-dimensional particle map.
 - A fixed-shape optimum separates centroid and radius errors from shape limits.
-- Fine-step particle error falls by 21.56% for shear alone and 0.32% jointly.
-- Centroid error explains 90.9% of the fine-step joint gap in squared distance.
+- At 16 steps, particle error falls 19.47% for shear alone but rises 2.10% jointly.
+- At 8 steps, centroid error accounts for 90.9% of the joint squared gap.
