@@ -32,6 +32,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
+# ---- 从 Bitahub 拉回的完整结果，含粒子云和权重，不入库 ----
+cloud-archive/
+
 # ---- 临时与日志 ----
 *.log
 *.tmp
