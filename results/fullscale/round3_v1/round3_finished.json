@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "protocol": "569dc3552d22540c21cf8e6f8bfa5e75def578ff616dc9be18bf3a7e66bde618",
+  "stages": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "direction_consistent": true,
+  "session_hours": 1.5021275922495665
+}

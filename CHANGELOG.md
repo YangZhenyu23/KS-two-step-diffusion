@@ -17,6 +17,8 @@
 
 ### 新增
 
+- **第二轮实测结果归档（`results/fullscale/round2_v1/`，20 文件，2.83 MB）**：从云端备份包解压 18 份指标 JSON 及 `factorial36/detail.csv`、`coupled8/detail.csv`。新 36 点外推 27 格一步物理矩校准降 20.23%（仅剪切 −30.99%、仅扩散 −23.57%、角点 −11.17%、内插 −8.12%），物理回归胜过等参普通岭回归 29.71%，分区主差 \(D=19.10\) 个百分点（过 2SE）。真实权重端到端耗时：`calibrated` 3.25–3.55 ms、`calibrated_two` 3.95–4.25 ms，均快于 `dp_then_calibrated`（5.30–5.58 ms）与 `unit_dp_renorm`（6.75–6.78 ms）。
+
 - **第三轮论文验证队列（`--round3`）**：备份第二轮指标，核验 3,384 条记录并逐档分析；交叉检验物理特征与半径先验，共用耦合粗细参考与精确粒子 OT 评估形状误差下限。接入云端锁、按点续跑和 CPU 预检。只执行 T1–T4，不重训、不触发 T5。
 
 - **第二轮连续外推实验（`python scripts/launch_research.py --round2`）**：新增 `cloud_round2.py`、`round2_metrics.py` 和 CPU 预检，接入 Bitahub 独占后台队列。冻结已有 MF 和配对 DP，复核 155 格、双重复 24 点，做质心/尺度与同容量普通岭回归消融、耦合步长与精确 OT、真实权重端到端计时、36 个新点 × 2 次独立模拟及分区预定判据。按点校验续跑，协议见 `docs/RESEARCH_PLAN.md`；本条登记代码，不表示云端已完成。

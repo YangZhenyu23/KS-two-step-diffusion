@@ -1,0 +1,596 @@
+{
+  "design": [
+    {
+      "key": "r2_00",
+      "sigma": 35.0,
+      "mu": 0.35,
+      "region": "interpolation",
+      "initial": [
+        2000001,
+        2000002
+      ],
+      "noise": [
+        3000001,
+        3000002
+      ]
+    },
+    {
+      "key": "r2_01",
+      "sigma": 35.0,
+      "mu": 1.15,
+      "region": "interpolation",
+      "initial": [
+        2000003,
+        2000004
+      ],
+      "noise": [
+        3000003,
+        3000004
+      ]
+    },
+    {
+      "key": "r2_02",
+      "sigma": 35.0,
+      "mu": 3.35,
+      "region": "interpolation",
+      "initial": [
+        2000005,
+        2000006
+      ],
+      "noise": [
+        3000005,
+        3000006
+      ]
+    },
+    {
+      "key": "r2_03",
+      "sigma": 35.0,
+      "mu": 5.3,
+      "region": "mu_extrap",
+      "initial": [
+        2000007,
+        2000008
+      ],
+      "noise": [
+        3000007,
+        3000008
+      ]
+    },
+    {
+      "key": "r2_04",
+      "sigma": 35.0,
+      "mu": 8.3,
+      "region": "mu_extrap",
+      "initial": [
+        2000009,
+        2000010
+      ],
+      "noise": [
+        3000009,
+        3000010
+      ]
+    },
+    {
+      "key": "r2_05",
+      "sigma": 35.0,
+      "mu": 14.2,
+      "region": "mu_extrap",
+      "initial": [
+        2000011,
+        2000012
+      ],
+      "noise": [
+        3000011,
+        3000012
+      ]
+    },
+    {
+      "key": "r2_06",
+      "sigma": 85.0,
+      "mu": 0.35,
+      "region": "interpolation",
+      "initial": [
+        2000013,
+        2000014
+      ],
+      "noise": [
+        3000013,
+        3000014
+      ]
+    },
+    {
+      "key": "r2_07",
+      "sigma": 85.0,
+      "mu": 1.15,
+      "region": "interpolation",
+      "initial": [
+        2000015,
+        2000016
+      ],
+      "noise": [
+        3000015,
+        3000016
+      ]
+    },
+    {
+      "key": "r2_08",
+      "sigma": 85.0,
+      "mu": 3.35,
+      "region": "interpolation",
+      "initial": [
+        2000017,
+        2000018
+      ],
+      "noise": [
+        3000017,
+        3000018
+      ]
+    },
+    {
+      "key": "r2_09",
+      "sigma": 85.0,
+      "mu": 5.3,
+      "region": "mu_extrap",
+      "initial": [
+        2000019,
+        2000020
+      ],
+      "noise": [
+        3000019,
+        3000020
+      ]
+    },
+    {
+      "key": "r2_10",
+      "sigma": 85.0,
+      "mu": 8.3,
+      "region": "mu_extrap",
+      "initial": [
+        2000021,
+        2000022
+      ],
+      "noise": [
+        3000021,
+        3000022
+      ]
+    },
+    {
+      "key": "r2_11",
+      "sigma": 85.0,
+      "mu": 14.2,
+      "region": "mu_extrap",
+      "initial": [
+        2000023,
+        2000024
+      ],
+      "noise": [
+        3000023,
+        3000024
+      ]
+    },
+    {
+      "key": "r2_12",
+      "sigma": 135.0,
+      "mu": 0.35,
+      "region": "interpolation",
+      "initial": [
+        2000025,
+        2000026
+      ],
+      "noise": [
+        3000025,
+        3000026
+      ]
+    },
+    {
+      "key": "r2_13",
+      "sigma": 135.0,
+      "mu": 1.15,
+      "region": "interpolation",
+      "initial": [
+        2000027,
+        2000028
+      ],
+      "noise": [
+        3000027,
+        3000028
+      ]
+    },
+    {
+      "key": "r2_14",
+      "sigma": 135.0,
+      "mu": 3.35,
+      "region": "interpolation",
+      "initial": [
+        2000029,
+        2000030
+      ],
+      "noise": [
+        3000029,
+        3000030
+      ]
+    },
+    {
+      "key": "r2_15",
+      "sigma": 135.0,
+      "mu": 5.3,
+      "region": "mu_extrap",
+      "initial": [
+        2000031,
+        2000032
+      ],
+      "noise": [
+        3000031,
+        3000032
+      ]
+    },
+    {
+      "key": "r2_16",
+      "sigma": 135.0,
+      "mu": 8.3,
+      "region": "mu_extrap",
+      "initial": [
+        2000033,
+        2000034
+      ],
+      "noise": [
+        3000033,
+        3000034
+      ]
+    },
+    {
+      "key": "r2_17",
+      "sigma": 135.0,
+      "mu": 14.2,
+      "region": "mu_extrap",
+      "initial": [
+        2000035,
+        2000036
+      ],
+      "noise": [
+        3000035,
+        3000036
+      ]
+    },
+    {
+      "key": "r2_18",
+      "sigma": 165.0,
+      "mu": 0.35,
+      "region": "sigma_extrap",
+      "initial": [
+        2000037,
+        2000038
+      ],
+      "noise": [
+        3000037,
+        3000038
+      ]
+    },
+    {
+      "key": "r2_19",
+      "sigma": 165.0,
+      "mu": 1.15,
+      "region": "sigma_extrap",
+      "initial": [
+        2000039,
+        2000040
+      ],
+      "noise": [
+        3000039,
+        3000040
+      ]
+    },
+    {
+      "key": "r2_20",
+      "sigma": 165.0,
+      "mu": 3.35,
+      "region": "sigma_extrap",
+      "initial": [
+        2000041,
+        2000042
+      ],
+      "noise": [
+        3000041,
+        3000042
+      ]
+    },
+    {
+      "key": "r2_21",
+      "sigma": 165.0,
+      "mu": 5.3,
+      "region": "corner",
+      "initial": [
+        2000043,
+        2000044
+      ],
+      "noise": [
+        3000043,
+        3000044
+      ]
+    },
+    {
+      "key": "r2_22",
+      "sigma": 165.0,
+      "mu": 8.3,
+      "region": "corner",
+      "initial": [
+        2000045,
+        2000046
+      ],
+      "noise": [
+        3000045,
+        3000046
+      ]
+    },
+    {
+      "key": "r2_23",
+      "sigma": 165.0,
+      "mu": 14.2,
+      "region": "corner",
+      "initial": [
+        2000047,
+        2000048
+      ],
+      "noise": [
+        3000047,
+        3000048
+      ]
+    },
+    {
+      "key": "r2_24",
+      "sigma": 185.0,
+      "mu": 0.35,
+      "region": "sigma_extrap",
+      "initial": [
+        2000049,
+        2000050
+      ],
+      "noise": [
+        3000049,
+        3000050
+      ]
+    },
+    {
+      "key": "r2_25",
+      "sigma": 185.0,
+      "mu": 1.15,
+      "region": "sigma_extrap",
+      "initial": [
+        2000051,
+        2000052
+      ],
+      "noise": [
+        3000051,
+        3000052
+      ]
+    },
+    {
+      "key": "r2_26",
+      "sigma": 185.0,
+      "mu": 3.35,
+      "region": "sigma_extrap",
+      "initial": [
+        2000053,
+        2000054
+      ],
+      "noise": [
+        3000053,
+        3000054
+      ]
+    },
+    {
+      "key": "r2_27",
+      "sigma": 185.0,
+      "mu": 5.3,
+      "region": "corner",
+      "initial": [
+        2000055,
+        2000056
+      ],
+      "noise": [
+        3000055,
+        3000056
+      ]
+    },
+    {
+      "key": "r2_28",
+      "sigma": 185.0,
+      "mu": 8.3,
+      "region": "corner",
+      "initial": [
+        2000057,
+        2000058
+      ],
+      "noise": [
+        3000057,
+        3000058
+      ]
+    },
+    {
+      "key": "r2_29",
+      "sigma": 185.0,
+      "mu": 14.2,
+      "region": "corner",
+      "initial": [
+        2000059,
+        2000060
+      ],
+      "noise": [
+        3000059,
+        3000060
+      ]
+    },
+    {
+      "key": "r2_30",
+      "sigma": 215.0,
+      "mu": 0.35,
+      "region": "sigma_extrap",
+      "initial": [
+        2000061,
+        2000062
+      ],
+      "noise": [
+        3000061,
+        3000062
+      ]
+    },
+    {
+      "key": "r2_31",
+      "sigma": 215.0,
+      "mu": 1.15,
+      "region": "sigma_extrap",
+      "initial": [
+        2000063,
+        2000064
+      ],
+      "noise": [
+        3000063,
+        3000064
+      ]
+    },
+    {
+      "key": "r2_32",
+      "sigma": 215.0,
+      "mu": 3.35,
+      "region": "sigma_extrap",
+      "initial": [
+        2000065,
+        2000066
+      ],
+      "noise": [
+        3000065,
+        3000066
+      ]
+    },
+    {
+      "key": "r2_33",
+      "sigma": 215.0,
+      "mu": 5.3,
+      "region": "corner",
+      "initial": [
+        2000067,
+        2000068
+      ],
+      "noise": [
+        3000067,
+        3000068
+      ]
+    },
+    {
+      "key": "r2_34",
+      "sigma": 215.0,
+      "mu": 8.3,
+      "region": "corner",
+      "initial": [
+        2000069,
+        2000070
+      ],
+      "noise": [
+        3000069,
+        3000070
+      ]
+    },
+    {
+      "key": "r2_35",
+      "sigma": 215.0,
+      "mu": 14.2,
+      "region": "corner",
+      "initial": [
+        2000071,
+        2000072
+      ],
+      "noise": [
+        3000071,
+        3000072
+      ]
+    }
+  ],
+  "training": [
+    "s00_m00",
+    "s00_m04",
+    "s00_m06",
+    "s01_m03",
+    "s01_m05",
+    "s01_m07",
+    "s02_m01",
+    "s02_m06",
+    "s02_m08",
+    "s03_m00",
+    "s03_m04",
+    "s03_m08",
+    "s04_m02",
+    "s04_m04",
+    "s04_m05",
+    "s05_m01",
+    "s05_m05",
+    "s05_m07",
+    "s06_m05",
+    "s06_m06",
+    "s06_m08",
+    "s07_m03",
+    "s07_m04",
+    "s07_m07",
+    "s08_m01",
+    "s08_m03",
+    "s08_m07",
+    "s09_m00",
+    "s09_m04",
+    "s09_m07",
+    "s10_m02",
+    "s10_m05",
+    "s10_m08",
+    "s11_m01",
+    "s11_m02",
+    "s11_m03",
+    "s12_m02",
+    "s12_m03",
+    "s12_m06",
+    "s13_m00",
+    "s13_m02",
+    "s13_m06",
+    "s14_m00",
+    "s14_m01",
+    "s14_m08"
+  ],
+  "hashes": {
+    "shape88": "569e4be9474027a6deeb2feed172e1266666b83340b99af68cdad03a5e79cc9d",
+    "mf88": "af706f82f8c2a869b6d7a30d3d6789ddfc0c8a6c53f2294d74834aa3ba7c432c",
+    "dp88": "1ecbe4d1a64c77c7f84a0efb50a5eb41a9385ad1b77be4e706d602c00dd82ff1",
+    "unit88": "7deb18142d3bbf5caa9dab15cfbedae033ac2515719b1f5711e4d056c9e27d5c",
+    "mf89": "2762d133e4594cb1c15cf7b62085412bf9a6abddf2efc6f65778d3889bd9672d",
+    "dp89": "8d05b7fa4841a0eb31b6e9e97c6dfff9ad205a1d0155d2a01d42eea602424eb5",
+    "unit89": "21ce559425204d197e851a49759e529d257b59417e515b25ad52fb67a63edd1b",
+    "mf90": "93d0770a703762a179aa3225af19cd055fc0a64f93a365f81f0a5dc763a8a050",
+    "dp90": "7052fa4ae31c84c4930ec90d6da049bbd29531340751aef88e55ae3a13a66dbf",
+    "unit90": "f1e3c10d909b7e4e5cccb4e961bffb43b40edfdf2bf798337bce9fc8a36d60b8",
+    "mf91": "6aacfd02677e794b0eecec766943028813896441993dc4ee3e341d4576709c5d",
+    "mf92": "b23028ef7f49eb97f70b691cb20a2e802406444883df770fc9eb0fcff170a8cb"
+  },
+  "previous": "7a1274f1f5a44283a4c6acff55f4bea546844edc9f34177e9b88c834c6867638",
+  "version": "8c608218d00c439c3b562fdec769164cfe45a22c",
+  "primary": "G_sigma - G_corner; direct vs calibrated; both reps positive, mean seed D > 2SE, pooled relative and absolute contrasts positive",
+  "bins": 16,
+  "seeds": [
+    88,
+    89,
+    90,
+    91,
+    92
+  ],
+  "dp_seeds": [
+    88,
+    89,
+    90
+  ],
+  "exact_arms": [
+    "direct",
+    "direct_two",
+    "calibrated",
+    "calibrated_two",
+    "log_ridge",
+    "dp_then_calibrated",
+    "unit_dp_renorm"
+  ],
+  "m": 5000,
+  "draws": 3
+}

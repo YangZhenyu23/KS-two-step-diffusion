@@ -1,0 +1,162 @@
+{
+  "calibrated_vs_direct": {
+    "interpolation": {
+      "coarse": 0.10085304957979802,
+      "coarse_particle": 0.02879652200481375,
+      "fine": 0.07169560959048005,
+      "fine_particle": 0.02407811863837317
+    },
+    "sigma_extrap": {
+      "coarse": 0.3157284245358617,
+      "coarse_particle": 0.14634126157217398,
+      "fine": 0.24630473487587368,
+      "fine_particle": 0.11167467167143319
+    },
+    "mu_extrap": {
+      "coarse": 0.11211750536998011,
+      "coarse_particle": 0.02790438116518945,
+      "fine": 0.11580070341071913,
+      "fine_particle": 0.0233910046268061
+    },
+    "corner": {
+      "coarse": -0.0030591702023208267,
+      "coarse_particle": -0.00957477509719551,
+      "fine": -0.06131256978809807,
+      "fine_particle": -0.0635186445793996
+    },
+    "external": {
+      "coarse": 0.11953354131701166,
+      "coarse_particle": 0.045386126663259585,
+      "fine": 0.07468660686654016,
+      "fine_particle": 0.011799720332439478
+    }
+  },
+  "calibrated_vs_log_ridge": {
+    "interpolation": {
+      "coarse": 0.21087278989204405,
+      "coarse_particle": 0.04630382597747296,
+      "fine": 0.16804877720292766,
+      "fine_particle": 0.028656391020599692
+    },
+    "sigma_extrap": {
+      "coarse": 0.5906874330338932,
+      "coarse_particle": 0.4839289061685115,
+      "fine": 0.5617007738173325,
+      "fine_particle": 0.4589642554175285
+    },
+    "mu_extrap": {
+      "coarse": 0.16437216346322703,
+      "coarse_particle": 0.04769246411283279,
+      "fine": 0.16486660335487024,
+      "fine_particle": 0.060192910417376067
+    },
+    "corner": {
+      "coarse": 0.02236736318212096,
+      "coarse_particle": -0.022352841394049472,
+      "fine": -0.15865293419825877,
+      "fine_particle": -0.14018403087678566
+    },
+    "external": {
+      "coarse": 0.27089779596152297,
+      "coarse_particle": 0.19004879387946538,
+      "fine": 0.2011328974349711,
+      "fine_particle": 0.1416880405897869
+    }
+  },
+  "calibrated_two_vs_direct_two": {
+    "interpolation": {
+      "coarse": 0.1303805765005578,
+      "coarse_particle": 0.017815063336679926,
+      "fine": 0.0953368901835453,
+      "fine_particle": 0.016286550634787678
+    },
+    "sigma_extrap": {
+      "coarse": 0.32706492095882966,
+      "coarse_particle": 0.1390253261811013,
+      "fine": 0.25056320137469945,
+      "fine_particle": 0.10590555508330846
+    },
+    "mu_extrap": {
+      "coarse": 0.1087395469314072,
+      "coarse_particle": 0.022532661371487572,
+      "fine": 0.10246792910232627,
+      "fine_particle": 0.015744156903969575
+    },
+    "corner": {
+      "coarse": -0.01793505075782509,
+      "coarse_particle": -0.027488009554654136,
+      "fine": -0.10695436798219515,
+      "fine_particle": -0.09713842814148643
+    },
+    "external": {
+      "coarse": 0.11557378463488133,
+      "coarse_particle": 0.034629975768550425,
+      "fine": 0.05352125502563443,
+      "fine_particle": -0.005127453884380406
+    }
+  },
+  "dp_then_calibrated_vs_calibrated_two": {
+    "interpolation": {
+      "coarse": -0.03036182237053886,
+      "coarse_particle": 0.00041236202972128044,
+      "fine": 0.012077931922561791,
+      "fine_particle": 0.0028272948974418233
+    },
+    "sigma_extrap": {
+      "coarse": -0.022254290409533972,
+      "coarse_particle": 0.001276700606729797,
+      "fine": -0.005025390762320114,
+      "fine_particle": 0.00019341453167798228
+    },
+    "mu_extrap": {
+      "coarse": -0.0031687565114271177,
+      "coarse_particle": -0.0054489989235577685,
+      "fine": 0.010747574355231215,
+      "fine_particle": -0.0016736000515307214
+    },
+    "corner": {
+      "coarse": -0.003570076999274585,
+      "coarse_particle": 0.0008348849692343396,
+      "fine": -0.0026782491505117356,
+      "fine_particle": 0.0019945771278835345
+    },
+    "external": {
+      "coarse": -0.007163128525245144,
+      "coarse_particle": -0.0012740884655462192,
+      "fine": 0.0014286869699200455,
+      "fine_particle": 0.00030753436809205503
+    }
+  },
+  "unit_dp_renorm_vs_calibrated_two": {
+    "interpolation": {
+      "coarse": -0.030636860230908836,
+      "coarse_particle": 0.0007443678453541436,
+      "fine": 0.01090342670396216,
+      "fine_particle": 0.0029494642918989067
+    },
+    "sigma_extrap": {
+      "coarse": -0.027676519319105974,
+      "coarse_particle": -0.002535754299226811,
+      "fine": -0.0166111484747955,
+      "fine_particle": -0.004482824783461403
+    },
+    "mu_extrap": {
+      "coarse": -0.0012278759024924035,
+      "coarse_particle": -0.005485921378096892,
+      "fine": 0.010338891988126098,
+      "fine_particle": -0.0020714669338102176
+    },
+    "corner": {
+      "coarse": -0.007011720604180649,
+      "coarse_particle": 0.0032986579327912713,
+      "fine": -0.008858105664596883,
+      "fine_particle": 0.0027132491587142926
+    },
+    "external": {
+      "coarse": -0.009159703874317637,
+      "coarse_particle": -0.0011945378836721865,
+      "fine": -0.0038193751293214007,
+      "fine_particle": -0.0005882899577460687
+    }
+  }
+}
