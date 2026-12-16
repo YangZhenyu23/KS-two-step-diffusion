@@ -44,14 +44,14 @@ separate parameter information from feature placement: supplying diffusivity
 rather than masking it reduces uncalibrated error by 45.36\%, whereas
 shear--diffusion products reduce exterior error by 16.12\% in the output
 moment fit yet raise it by 11.10\% when substituted for separate squares at
-the network input. Coupled Brownian-bridge refinements from four to sixteen
-time steps expose a crucial evaluation caveat. Holding predictions fixed,
-shear-only particle gains remain robust (25.01\% to 19.47\%), whereas joint
-extrapolation reverses from $+6.22\%$ to $-2.10\%$ as more frequent transverse
-diffusion updates shift the reference centroid upstream. An exact fixed-shape
-Wasserstein decomposition shows that centroid overshoot accounts for 94.2\%
-of the remaining sixteen-step moment-calibration gap (48.9\% of total squared
-error), even as radius error shrinks.
+the network input. With four-step predictions and the four-step moment fit held fixed,
+coupled refinement from four to sixteen steps leaves the shear-only particle
+gain robust (25.01\% to 19.47\%) but reverses the joint gain from $+6.22\%$
+to $-2.10\%$. The refined reference centroid moves upstream. The regression
+was not refitted on sixteen-step training clouds, so target movement and
+basis truncation are not yet separated. Centroid discrepancy accounts for
+94.2\% of the sixteen-step fixed-shape gap and 48.9\% of total squared
+error.
 \end{abstract}
 \begin{keyword}
 Keller--Segel system \sep Interacting particle method \sep MeanFlow \sep
@@ -1004,32 +1004,36 @@ generalization. When training conditions are sparse (45 pairs), enforcing
 dimensionless physical structure in a 24-parameter output calibration layer is
 both safer and more effective than expanding input feature engineering.
 
-\subsection{Disentangling coarse training-label bias from regression extrapolation}
+\subsection{What the signed reference shift does and does not identify}
 Even at the four-step training resolution, full-cloud joint centroid RMSE is
-larger after calibration than before ($0.13466$ versus $0.10184$), an axial
-overshoot initially masked in $\wh$ by a steep drop in radius RMSE ($0.17543$
-to $0.05549$). Our coupled four-, eight- and sixteen-step diagnostics reveal
-that first-order operator splitting in the reference solver compounds this
-tension: coarse four-step integration holds particles in the fast core too
-long before the first transverse diffusive update, biasing four-step axial
-centroids downstream across every high-shear condition. When the evaluation
-reference is refined to sixteen steps, the true numerical target retreats
-upstream by $-0.08684$ on average in the joint region ($-0.05846$ plus
-$-0.02838$), exposing and amplifying the positive axial bias inherited by the
-four-step-fitted moment regression until centroid error reaches $94.2\%$ of
-the fixed-shape calibration gap. Because this comparison holds both the
-four-step generator and the four-step regression fixed, a direct multi-fidelity
-follow-up---refitting only the 24 regression coefficients on sixteen-step
-training moments while keeping the expensive neural generator frozen---can
-cleanly separate coarse training-label bias from polynomial basis truncation.
+larger after calibration than before ($0.13466$ versus $0.10184$), while
+radius RMSE falls from $0.17543$ to $0.05549$. Equation~\eqref{eq:signed-shift}
+then shows how the numerical target itself moves. In the joint region the
+reference axial centroid retreats upstream by $-0.08684$ from four to sixteen
+steps. The four-step regression, whose joint axial residual is already
+$+0.10912$, therefore faces a target that has moved farther away, and the
+centroid share of the fixed-shape gap reaches $94.2\%$.
+
+This evidence identifies the change in the reference. It does not assign the
+loss of the joint gain to that change alone. The generator and all 24
+coefficients were obtained from four-step clouds, so a polynomial that cannot
+represent the joint region could produce the same reversal. Separating the
+two explanations requires one further comparison: freeze the MeanFlow weights,
+refit only the regression on sixteen-step training moments, and score both
+fits on the same sixteen-step references. That comparison is not among the
+results reported here. The two-point attractive replays in
+Section~\ref{sec:ipm} likewise describe the terminal clouds under the opposite
+force sign. They do not test whether translation and isotropic scaling remain
+accurate for an attractive law.
 
 \subsection{Limitations and practical recommendations}
 Our conclusions are bounded by the scope of the benchmark. First, the primary
 factorial grid tests one laminar Gaussian shear profile, a uniform ball
 initial law, fixed horizon $T=0.02$, regularization $\delta=0.1$, and the
-far-field-repulsive sign convention of \cite{twostep}; strongly attractive
-chemotactic regimes that form multi-peaked aggregates would require shape-altering
-transport beyond four-parameter translation and scalar scaling. Second,
+far-field-repulsive sign convention of \cite{twostep}. The attractive
+replays change the terminal radius and axial centroid, but they are not a
+test of the surrogate. Strongly aggregated attractive states could require
+transport beyond translation and one scalar radius. Second,
 fixed-surrogate comparisons across $\tau\in\{0.005,0.0025,0.00125\}$ diagnose
 sensitivity to numerical target discretization rather than proving continuum
 PDE convergence, and differences between $16^3$ histogram $\wh$ and 5000-point
