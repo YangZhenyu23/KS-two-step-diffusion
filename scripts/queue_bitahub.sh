@@ -5,7 +5,7 @@ cd /root/ks-work/KS-two-step-diffusion
 rev=${1:?required Git revision}
 stage=${2:-followup}
 case "$stage" in
-    followup|moments|confirm|overnight|round2|round3|round4) ;;
+    followup|moments|confirm|overnight|round2|round3|round4|round5) ;;
     *) exit 2 ;;
 esac
 [[ "$rev" =~ ^[0-9a-f]{40}$ ]]
@@ -38,14 +38,17 @@ nohup bash -c '
         results/fullscale/extrapolation/summary_s88.json
     echo "KS_SYNCED: $rev"
     "$py" -m unittest -v scripts.test_cloud_followup
-    if [[ "$stage" == round2 || "$stage" == round3 || "$stage" == round4 ]]; then
+    if [[ "$stage" == round2 || "$stage" == round3 || "$stage" == round4 || "$stage" == round5 ]]; then
         "$py" -m unittest -v scripts.test_round2
     fi
     if [[ "$stage" == round3 ]]; then
         "$py" -m unittest -v scripts.test_round3
     fi
-    if [[ "$stage" == round4 ]]; then
+    if [[ "$stage" == round4 || "$stage" == round5 ]]; then
         "$py" -m unittest -v scripts.test_round3 scripts.test_round4
+    fi
+    if [[ "$stage" == round5 ]]; then
+        "$py" -m unittest -v scripts.test_round5
     fi
     "$py" -u "scripts/cloud_${stage}.py" --execute
     echo "KS_COMPLETE: $stage analysis saved"

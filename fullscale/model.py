@@ -37,6 +37,21 @@ from torch import nn
 from .grid import FINAL_TIME, MU_GRID, R0, SIGMA_GRID
 
 
+FACTOR_MODES = ("factor_separate", "factor_cross")
+
+
+def factor_columns(logsigma, logmu, mode):
+    """Matched six-column encodings; only the final two columns differ."""
+    if mode not in FACTOR_MODES:
+        raise ValueError(f"unknown factor mode: {mode}")
+    shear = (10. ** logsigma) * (FINAL_TIME / R0)
+    variance = (10. ** logmu) * (6 * FINAL_TIME)
+    eta = variance / (.6 * R0**2 + variance)
+    extra = ((shear.square(), eta.square()) if mode == "factor_separate"
+             else (shear * eta, shear.square() * eta))
+    return logsigma, logmu, shear, eta, *extra
+
+
 class TwoParamMeanflow(nn.Module):
     def __init__(self, width: int = 64, hidden_layers: int = 3, dimension: int = 3,
                  conditioning: str = "log10"):
@@ -46,14 +61,19 @@ class TwoParamMeanflow(nn.Module):
         self.dimension = int(dimension)
         self.conditioning = conditioning
         self.condition_mode = f"{conditioning}_sigma_{conditioning}_mu"
-        layers: list[nn.Module] = [nn.Linear(dimension + 4, width), nn.SELU()]
+        self.input_features = dimension + (8 if conditioning in FACTOR_MODES else 4)
+        layers: list[nn.Module] = [nn.Linear(self.input_features, width), nn.SELU()]
         for _ in range(self.hidden_layers - 1):
             layers += [nn.Linear(width, width), nn.SELU()]
         layers.append(nn.Linear(width, dimension))
         self.net = nn.Sequential(*layers)
 
     def forward(self, z, r, t, logsigma, logmu):
-        return self.net(torch.cat((z, t, r, logsigma, logmu), dim=-1))
+        if self.conditioning == "sigma_mask":
+            logmu = torch.zeros_like(logmu)
+        columns = (factor_columns(logsigma, logmu, self.conditioning)
+                   if self.conditioning in FACTOR_MODES else (logsigma, logmu))
+        return self.net(torch.cat((z, t, r, *columns), dim=-1))
 
     def condition(self, sigma, mu, *, dtype=None, device=None):
         """Encode physical (sigma, mu) into the two condition columns."""
@@ -61,17 +81,27 @@ class TwoParamMeanflow(nn.Module):
                                 dtype=dtype, device=device)
 
     def architecture(self) -> dict:
+        inputs = ["z", "t", "r", "cond_sigma", "cond_mu"]
+        description = f"{self.conditioning}(sigma), {self.conditioning}(mu)"
+        if self.conditioning == "sigma_mask":
+            inputs[-1] = "zero"
+            description = "log10(sigma), 0"
+        elif self.conditioning in FACTOR_MODES:
+            inputs[3:] = ["log10_sigma", "log10_mu", "S", "eta"]
+            inputs += (["S^2", "eta^2"] if self.conditioning == "factor_separate"
+                       else ["S*eta", "S^2*eta"])
+            description = ", ".join(inputs[3:])
         return {
             "kind": "mf",
             "width": self.width,
             "hidden_layers": self.hidden_layers,
             "activation": "SELU",
             "dimension": self.dimension,
-            "conditioning": f"{self.conditioning}(sigma), {self.conditioning}(mu)",
+            "conditioning": description,
             "condition_mode": self.condition_mode,
             "conditioning_stats": CONDITION_STATS.get(self.conditioning),
-            "input_order": ["z", "t", "r", "cond_sigma", "cond_mu"],
-            "input_features": self.dimension + 4,
+            "input_order": inputs,
+            "input_features": self.input_features,
             "profile": "fullscale_two_param",
         }
 
@@ -188,7 +218,8 @@ def encode_condition(sigma, mu, mode: str = "log10", *, dtype=None, device=None)
     ``zscore_grid_v2`` grid population z-scores of both log parameters.
     ``physical_zscore`` grid population z-scores of S, G at fixed T and R0.
 
-    All modes keep two scalar inputs and the same one-step network.
+    All modes return two scalars; round-five ablations mask or expand them
+    inside the map, identically for training and sampling.
     """
     import torch as _torch
 
@@ -202,7 +233,7 @@ def encode_condition(sigma, mu, mode: str = "log10", *, dtype=None, device=None)
         stats = CONDITION_STATS[mode]
         return ((ls - stats["mean"][0]) / stats["sd"][0],
                 (lm - stats["mean"][1]) / stats["sd"][1])
-    if mode == "log10":
+    if mode in ("log10", "sigma_mask", *FACTOR_MODES):
         return ls, lm
     if mode == "log10_norm":
         return ((ls - _GRID_LOG_SIGMA_MEAN) / _GRID_LOG_SIGMA_SD,
