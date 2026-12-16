@@ -1,0 +1,368 @@
+\documentclass[a4paper]{ctexart}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{multirow}
+
+\graphicspath{{../results/fullscale/final_paper_figures/}}
+
+\captionsetup{font=small,labelfont=bf,width=0.94\textwidth}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{0.35em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize 物理矩校准与尺度--形状解耦：双参数 Keller--Segel 两步扩散外推}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\Wtwo}{W_2}
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+
+\title{\vspace{-1.1cm}\bfseries\Large 物理矩校准与尺度--形状解耦：\\
+双参数 Keller--Segel 粒子系统的两步扩散外推与机制边界}
+\author{杨振宇 \thanks{研究分支 \texttt{research/paper-floor-and-design}；全部数据与图表由仓库冻结产物直接复现。}}
+\date{2026年12月16日}
+
+\begin{document}
+\maketitle
+\vspace{-0.5cm}
+
+\begin{abstract}
+\noindent
+以粒子交互法求解三维 Keller--Segel 趋化--剪切--扩散系统时，每更换一组物理参数均需重复执行高开销的时间步进模拟。条件 MeanFlow 通过一次网络前向传播将初始粒子云直接映射至终态，结合 Deep Particle（DP）近恒等修正器可在训练参数凸包内将 143 格留出 $\Wtwo$ 误差压至物理重复性量级。然而在训练凸包之外，直接前向映射的误差迅速放大，且 DP 的修正收益由内插区的 $15.4\%$ 骤降至外推区的不足 $3\%$。针对这一外推失效问题，本文利用 2-Wasserstein 平方距离的精确质心--尺度--形状恒等式，提出一种不重训生成器的\textbf{无量纲物理矩校准}方法：仅利用原有的 45 个训练格点，以无量纲剪切数 $S=\sigma T/R_0$ 与扩散占比 $\eta=6\mu T/b^2$ 构成 6 维物理基，对粒子云质心及相对自由扩散球先验 $b=\sqrt{\frac{3}{5}R_0^2+6\mu T}$ 的对数半径残差 $\log(r/b)$ 执行岭回归（共 24 个标量系数），在推理端对冻结 MeanFlow 输出做中心化、单位 RMS 归一化与预测矩还原。
+
+我们在三轮冻结云端队列（五训练种子 88--92、每格 $10^5$ 粒子、CPU 精确最优传输）上完成系统验证。在全新 $6\times 6$ 正交 36 格双重复独立模拟（72 次模拟）中，一步物理矩校准使 27 个外推格的平均 $16^3$ 直方图 $\Wtwo$ 误差从 $0.27761$ 降至 $0.22147$（降低 $20.23\%$，5/5 种子胜出，配对 $2\SE=0.02201$），同网络两步校准（\texttt{calibrated\_two}）进一步降至 $0.20966$（降低 $24.48\%$）；而同为 $6\times 4$ 系数的普通 $\log_{10}$ 二次岭回归在外推区恶化至 $0.31507$（$+13.49\%$，0/5 胜），物理校准胜出 $29.71\%$。预先登记的区域分化假设获得支持：仅剪切外推改善 $30.99\%$，大于双参数角点区的 $11.17\%$，合并主差 $D=19.81$ 个百分点（五种子均值 $19.10\pm 7.87$ 个百分点，两套模拟分别为 $19.25$ 与 $20.38$ 个百分点），逐档剔除任一 $\sigma$ 或 $\mu$ 后 $D$ 与绝对改善差均保持为正（剔除最高杠杆档 $\sigma=215$ 后仍为 $D=+14.50$ 个百分点）。
+
+第三轮机制验证揭示了两条互补的物理作用路径。其一，$2\times 2$ 交叉消融表明：物理特征基将仅剪切区的质心 $\RMSE$ 由 $0.27557$ 压缩 24 倍至 $0.01133$，但去掉扩散球先验 $b$ 后，仅扩散区的半径 $\RMSE$ 退化至 $0.16991$（与未校准网络持平）；只有两者协同，才在 27 个外推格上取得最低误差（$0.22135$，5/5 种子胜过所有消融臂）。其二，在 18 个高剪切点上基于高斯桥耦合粗/细步长（$\Delta t=0.005$ 与 $0.0025$）及 $m=5000$ 粒子级精确最优传输的理论下限分解显示，物理校准在仅剪切区已分别获取冻结形状后处理天花板的 $90.0\%$（粗步长）与 $89.1\%$（细步长），残余平方误差的 $94.4\%$--$94.5\%$ 为生成器固有单位形状误差；而在双参数角点区仅获取 $29.6\%$（粗步长）与 $1.3\%$（细步长），受限于强剪切--强扩散耦合下的质心漂移（细步长质心平方项翻倍至 $0.03810$，占 $41.6\%$）与 $2.7$ 倍更高的形状平方误差。四种“步长 $\times$ 度量”组合中，合并校准收益与 $D$ 均保持为正，但细步长粒子口径下角点区绝对收益趋近于零（$+0.32\%$）。最后，在相同两次网络前向预算下，无论是物理空间 DP 还是标准化单位 RMS 空间重训的 \texttt{unit\_dp}，在 155 留出格、24 盲测格与 36 正交格上均未能胜过零额外训练的 \texttt{calibrated\_two}；真实权重端到端测时显示，\texttt{calibrated}（$3.35\ \mathrm{ms}$）与 \texttt{calibrated\_two}（$4.05\ \mathrm{ms}$，额外显存 $53.4\ \mathrm{MiB}$）相对单次 GPU 模拟（$19.50\ \mathrm{s}$）加速逾 $4800$ 倍，在精度、延迟与显存上全面支配 DP 方案（$5.40$--$6.76\ \mathrm{ms}$，$75.2\ \mathrm{MiB}$）。
+
+\medskip\noindent
+\textbf{关键词}：Keller--Segel 粒子系统；两步扩散；MeanFlow；Deep Particle；Wasserstein 误差分解；物理矩校准；参数外推
+\end{abstract}
+
+\section{引言}
+
+三维 Keller--Segel 粒子系统耦合了 $O(N^2)$ 非局部趋化吸引、非均匀剪切流与布朗扩散。在多参数扫描与反问题求解中，对每组物理参数重新执行大规模粒子模拟（$N=10^5$）计算开销高昂。Deep Particle（DP）\cite{wang2022deepparticle} 通过直接学习初始粒子云到终态经验测度的连续映射规避了逐时间步积分，但其训练需要反复求解精确最优传输（OT）匹配；结合 MeanFlow 恒等式\cite{geng2025meanflow} 的两步扩散框架将主映射转化为无 OT 匹配的\textbf{单次网络前向传播}，仅在第二阶段使用近恒等的 DP 修正器微调局部误差。
+
+我们在前期全规模基准上已证实，将条件向量从单参数 $\sigma$ 扩展至双物理参数 $(\sigma,\mu)$ 后，仅用 45 个分层格点训练的双参数 MeanFlow + DP 在 143 个留出格上达到 $\Wtwo = 0.1037 \pm 0.0027$（三种子），较单参数基线（$0.1993 \pm 0.0019$）降低 $47.9\%$，较最优无学习 $k$ 近邻插值（$0.2467$）降低 $58.6\%$，在粒子级口径下接近独立模拟重复性底噪（$1.04\times$）。然而，一旦查询点落入训练参数凸包之外（$\sigma>150$ 或 $\mu>3.98$），直接前向网络误差放大 $1.65$--$3.76$ 倍，且 DP 的相对改善率从内插区的 $15.4\%$ 骤降至外推区的 $1.2\%$--$2.7\%$，在仅扩散外推区甚至在全部三个种子上出现轻微恶化。
+
+在保持\textbf{训练数据冻结（45 格）、推理仅一至两次前向传播、测试参考云严禁泄露}的约束下，本文围绕三个可否证的科学问题展开递进式研究：
+\begin{enumerate}
+  \item \textbf{误差机制与后处理边界（Q1）}：冻结 MeanFlow 在参数外推区的平方 2-Wasserstein 误差中，质心平移、总体尺度与标准化形状各占多少份额？固定预测单位形状后，纯矩后处理的理论误差下限在哪里？
+  \item \textbf{物理先验的必要性与解耦机制（Q2）}：仅利用 45 个训练格点拟合无量纲物理矩回归（无需重训生成器），能否在不同外推区域稳定降低物理空间 $\Wtwo$？其收益究竟来自无量纲特征基还是来自自由扩散解析半径先验，且为何在单轴高剪切外推与双参数耦合角点区呈现显著差异？
+  \item \textbf{相同推理预算下 DP 的真实增量（Q3）}：扣除物理矩校准与一次额外前向传播的收益后，耗时数小时并依赖 CPU 精确 OT 训练的物理空间 DP 或单位尺度空间 DP，在精度与真实端到端延迟上是否仍具备边际价值？
+\end{enumerate}
+
+本文在三阶段冻结云端实验协议下回答上述问题：第一，提出并实测验证基于精确 $\Wtwo^2$ 分解的 24 参数无量纲物理矩校准器，在全新 36 格独立正交网格上将 27 格外推误差降低 $20.23\%$（两步 $24.48\%$），并经 T1 逐档留出与 T4 四口径耦合检验确认仅剪切外推显著强于角点区；第二，通过 T2 $2\times 2$ 交叉消融与 T3 粒子级精确 OT 下限分解，将“物理基修正剪切质心”与“自由扩散先验修正高扩散尺度”两条机制彻底剥离，揭示角点残余差距来自强剪切--强扩散耦合下的质心过冲与时间离散偏差；第三，完整记录六项负结果与适用边界，给出面向计算物理代理建模的选型准则。
+
+\section{物理模型与两步扩散方法}
+
+\subsection{三维 Keller--Segel 剪切--扩散粒子系统}
+
+沿用与上游基准一致的三维交互粒子随机微分方程：
+\begin{equation}
+  dX_j = -\frac{\chi}{N}\sum_{i\neq j}\nabla K_\delta(X_j - X_i)\,dt
+  \;+\; \sigma\, g(X_j)\,dt
+  \;+\; \sqrt{2\mu}\,dW_j, \qquad j=1,\dots,N,
+\end{equation}
+其中正则化趋化核 $K_\delta(z) = |z|/\bigl(4\pi(|z|^2+\delta^2)\bigr)$，轴向高斯剪切流场 $g(x)=(e^{-y^2-z^2},0,0)^\top$，固定参数 $\chi=16\pi$、$\delta=0.1$、$T=0.02$，标准粗步长欧拉--丸山积分取 $\Delta t=0.005$（4 步），每格粒子数 $N=10^5$，初始粒子云均匀采样自三维实心球 $X_j(0)\sim\mathrm{Unif}(B(0,R_0))$（默认 $R_0=1$）。
+
+令 $x=R_0\xi$、$t=T\tau$，终态分布族由四个无量纲数决定：
+\begin{equation}
+  S = \frac{\sigma T}{R_0}, \qquad G = \frac{\sqrt{2\mu T}}{R_0}, \qquad C = \frac{\chi T}{R_0^3}, \qquad \tilde{\delta} = \frac{\delta}{R_0}.
+\end{equation}
+初始均匀球体（均方根半径 $r_0=\sqrt{3/5}\,R_0$）在三维自由布朗扩散下的精确二阶矩半径为：
+\begin{equation}
+  b(\mu; R_0, T) = \sqrt{\frac{3}{5}R_0^2 + 6\mu T}.
+\end{equation}
+解析量 $b$ 不含任何拟合参数，构成下文物理尺度先验的核心基准。
+
+\subsection{条件 MeanFlow、Deep Particle 与前置输入消融（P1--P3）}
+
+MeanFlow 参数化条件平均速度场 $u_\theta(z,r,t,c)$，其中 $z=(1-t)x_0+tx_1$（$x_0$ 为终态、$x_1$ 为初值），条件向量 $c=(\log_{10}\sigma,\log_{10}\mu)$。网络为 3 隐藏层、宽度 64、SELU 激活的 MLP（共 $9{,}027$ 个参数），训练最小化 MeanFlow 恒等式残差：
+\begin{equation}
+  \mathcal{L}(\theta) = \mathbb{E}_{t,r,x_0,x_1}\left\|\,u_\theta(z,r,t,c)
+  - \left(v - (t-r)\frac{d}{dt}u_\theta(z,r,t,c)\right)\right\|^2, \qquad v = x_1 - x_0.
+\end{equation}
+单步推理为 $\hat{x}^{(1)} = x_1 - u_\theta(x_1,0,1,c)$；同网络两步推理（\texttt{direct\_two}）依次推进 $t=1\to 0.5\to 0$，不引入新参数。第二阶段 DP 修正器 $x_{\text{dp}}=\hat{x}^{(1)}+f_\phi(\hat{x}^{(1)},c)$ 在冻结 MeanFlow 输出上训练 $90{,}000$ 步（batch $2{,}000$，每 10 步于 CPU 求解精确 OT）。除物理空间 DP（\texttt{direct\_dp} 与 \texttt{dp\_then\_calibrated}）外，另在中心化单位 RMS 空间训练专属 \texttt{unit\_dp} 及其再归一化版本 \texttt{unit\_dp\_renorm}。
+
+在 40 格 LHS 设计与 160 留出格（三种子 88--90，$1.28\times 10^6$ 步 CUDA Graph）的前置对照 P1--P3 中（\texttt{results/fullscale/wave1\_review/review.json}），混格 $\log_{10}$ 基线取得 $\Wtwo=0.102984\pm 0.002111$；改用总体 Z-score 标准化升至 $0.111719$（$\Delta=-0.008735$，超过 $2\SE=0.006597$，3/3 更差），改为单格抽样升至 $0.118449$（$\Delta=-0.015465$，$2\SE=0.005575$，3/3 更差），直接将输入换为标准化无量纲 $(S,G)$ 升至 $0.128675\pm 0.023500$（方差放大 11 倍）。因此本文冻结混格 $\log_{10}$ 网络输入，转而在输出空间利用物理矩结构解耦外推。
+
+\section{输运误差分解与物理矩校准理论}
+
+\subsection{精确 \texorpdfstring{$\Wtwo^2$}{W2^2} 质心--尺度--形状恒等式与理论下限}
+
+设真实与预测经验测度 $P,Q$ 的质心为 $c_P,c_Q\in\mathbb{R}^3$，总体 RMS 半径为 $r=\sqrt{\mathbb{E}_P\|X-c_P\|^2}$ 与 $a=\sqrt{\mathbb{E}_Q\|Y-c_Q\|^2}$，对应的中心化单位尺度测度为 $\bar{P},\bar{Q}$。对任意耦合展开欧氏平方距离并取下确界，得到精确分解恒等式：
+\begin{equation}
+  \Wtwo^2(P,Q) = \underbrace{\|c_P - c_Q\|^2}_{\text{质心项}}
+  + \underbrace{(r - a)^2}_{\text{尺度项}}
+  + \underbrace{r a\, \Wtwo^2(\bar{P},\bar{Q})}_{\text{形状项}}.
+  \label{eq:decomp}
+\end{equation}
+记 $h\equiv\Wtwo^2(\bar{P},\bar{Q})$。当固定预测形状 $\bar{Q}$ 仅允许刚体平移与非负各向同性缩放 $a\ge 0$ 时，(\ref{eq:decomp}) 的全局解析最优解为 $c^*=c_P$ 及
+\begin{equation}
+  a^* = r\max\!\left(0,\;1 - \frac{h}{2}\right), \qquad W_{2,\text{opt}}^2 = r^2\left(h - \frac{h^2}{4}\right) \quad (h\le 2).
+  \label{eq:oracle}
+\end{equation}
+在连续经验测度下，(\ref{eq:decomp})--(\ref{eq:oracle}) 精确到机器精度（P4 400 条校验最大重构误差 $9.16\times 10^{-16}$），可直接量化冻结生成器纯矩后处理的理论天花板。
+
+\subsection{24 参数无量纲物理矩校准器与交叉消融设计}
+
+给定冻结 MeanFlow 输出云 $\hat{X}=\{\hat{x}_j\}_{j=1}^N$（样本质心 $\hat{c}$、半径 $\hat{a}$），物理矩校准（\texttt{calibrated}）将其仿射映射至预测矩 $(\tilde{c},\tilde{r})$：
+\begin{equation}
+  \tilde{x}_j = \tilde{c}(\sigma,\mu) + \frac{\tilde{r}(\sigma,\mu)}{\hat{a}}\bigl(\hat{x}_j - \hat{c}\bigr), \qquad j=1,\dots,N.
+\end{equation}
+定义无量纲扩散能量占比 $\eta = 6\mu T / b^2 \in (0,1)$，构造 6 维物理特征向量
+\begin{equation}
+  \phi_{\text{phys}}(\sigma,\mu) = \bigl[\,1,\; S,\; S^2,\; \eta,\; \eta S,\; \eta S^2\,\bigr]^\top \in \mathbb{R}^6,
+\end{equation}
+仅在 45 个训练格点上用岭惩罚 $\lambda=10^{-3}$（截距不罚）闭式回归目标 $\bigl(c_x, c_y, c_z, \log(r/b)\bigr)$，共得 $6\times 4=24$ 个标量系数（其中 $S$ 对 $c_x$ 主系数 $+0.6844$，$\eta S$ 对 $c_x$ 交互系数 $-0.0926$），推理时还原 $\tilde{r}=b\exp(\hat{y}_r)$。
+
+对照设计分为两层：（i）第二轮同容量普通岭回归（\texttt{log\_ridge}），使用 6 维对数二次基 $\phi_{\text{log}}=[1,\log_{10}\sigma,\log_{10}\mu,(\log_{10}\sigma)^2,(\log_{10}\sigma)(\log_{10}\mu),(\log_{10}\mu)^2]^\top$ 直接回归 $(c_x,c_y,c_z,\log r)$；（ii）第三轮 T2 的 $2\times 2$ 交叉消融，将特征基（\texttt{log} vs \texttt{phys}）与半径目标（$\log r$ vs $\log(r/b)$）正交组合，并加设固定物理质心的 \texttt{log\_abs\_fixed} 与 \texttt{log\_res\_fixed} 以纯隔离半径贡献。
+
+\section{三阶段冻结实验协议}
+
+全部外推实验固定同一 45 格训练设计（位于 $\sigma\le 150,\mu\le 3.98$ 凸包内）与 5 颗冻结的 \texttt{direct} MeanFlow 种子（88--92，每颗 $1.44\times 10^6$ 步，约 $8.1\ \mathrm{min}$/种子），绝不利用任何测试点调参。三轮云端独占队列（RTX 4090，CPU 精确 OT）按顺序推进：
+\begin{itemize}
+  \item \textbf{第一轮（\texttt{overnight\_v1}，11.5 h）}：补齐 155 格五种子主表与 \texttt{width=112}（26,547 参）容量对照；完成 80 次 $10^5$ 粒子独立模拟（中位 $19.50\ \mathrm{s}$/格），覆盖 24 格双重复盲测、8 点耦合半步长、16 格远外推失效边界与 8 格 $R_0\in\{0.7,1.3\}$ 零样本迁移；完成 $12^3/16^3/24^3$ 直方图与 $m=5000$ 粒子级 OT 四尺子校验；补齐物理 DP 与 \texttt{unit\_dp} 完整三种子（88--90）。
+  \item \textbf{第二轮（\texttt{round2\_v1}，2.05 h）}：冻结全新 $6\times 6$ 正交网格（$\sigma\in\{35,85,135,165,185,215\}\times\mu\in\{0.35,1.15,3.35,5.3,8.3,14.2\}$，清单 SHA256 \texttt{3e31fd3d...}），四区各 9 格 $\times$ 2 套独立模拟（共 72 次）。预登记区域主差 $D = G_{\text{仅剪切}} - G_{\text{角点}}$（$G = 1-\overline{W}_{2,\text{cal}}/\overline{W}_{2,\text{dir}}$），要求两套模拟均 $D>0$、五种子配对均值过 $2\SE$、合并相对及绝对差均正方记支持。另测真实权重从 CPU 输入到 CPU 输出（含整云归约）的端到端耗时与额外显存。
+  \item \textbf{第三轮（\texttt{round3\_v1}，1.50 h，T1--T4）}：T1 校验 36 格双重复全部 $3{,}384$ 条记录并做逐档留出敏感性；T2 执行 $2\times 2$ 交叉消融；T3 与 T4 在全部 18 个高剪切点 $\times$ 2 重复 $\times$ 3 种子上以高斯桥 $(Z\pm B)/\sqrt{2}$ 重建精确耦合细步长（$\Delta t=0.0025$），用每种子 3 组配对 $m=5000$ 粒子精确 OT 计算冻结形状 Oracle 下限及四种“步长 $\times$ 度量”组合的方向一致性。
+\end{itemize}
+
+\section{实验结果}
+
+\subsection{全新 \texorpdfstring{$6\times 6$}{6x6} 正交 36 格确认与区域主检验（R4/R5）}
+
+在全新 36 格双重复独立模拟上，一步物理矩校准使 27 个外推格平均 $\Wtwo$ 降低 $20.23\%$（$0.27761\to 0.22147$，5/5 胜，$\Delta=+0.05615$，配对 $2\SE=0.02201$），两步校准进一步降至 $0.20966$（$-24.48\%$，5/5 胜），内插区同步改善 $8.12\%$（两步 $17.35\%$，图~\ref{fig:fig1}，表~\ref{tab:r4}）。等参普通 $\log_{10}$ 岭回归（\texttt{log\_ridge}）使外推误差恶化 $13.49\%$（$0.31507$，0/5 胜），物理校准胜出 $29.71\%$（5/5 胜，$2\SE=0.00387$）。单项消融呈清晰正交分工：\texttt{center\_only} 贡献绝大部分仅剪切收益（$-26.82\%$）却在仅扩散与角点轻微恶化（$-1.27\%$、$-3.64\%$）；\texttt{radius\_only} 在仅扩散与角点分别改善 $24.30\%$ 与 $14.72\%$ 却在仅剪切轻微回弹（$-2.19\%$）；两者结合后全面占优。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_factorial36_heatmap.png}
+  \caption{全新 $6\times 6$ 正交 36 格（72 次独立模拟，5 种子均值）逐格 $16^3$ 直方图 $\Wtwo$ 误差热图。(a) 直接一步 MeanFlow；(b) 一步物理矩校准；(c) 相对改善率 $G(\%)$。虚线标示 45 格训练凸包边界（$\sigma=150,\mu=3.98$）。}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{全新 $6\times 6$ 正交 36 格（5 种子 88--92，共享 $16^3$ 箱边）分区域 $\Wtwo$、尾部分位数与外推平方误差分解}
+\label{tab:r4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrc}
+\toprule
+模型 (5 种子均值) & 内插 (9) & 仅剪切 (9) & 仅扩散 (9) & 角点 (9) & \textbf{外推 27 格} & 全 36 格 & 外推 P90 & 最差 10\% & 半径 RMSE & 外推占比 (质/尺/形) \\
+\midrule
+\texttt{direct} (1 步) & 0.09796 & 0.20044 & 0.28775 & 0.34465 & 0.27761 & 0.23270 & 0.46779 & 0.48770 & 0.13739 & 11.0 / 20.9 / 68.1\% \\
+\texttt{center\_only} & 0.09105 & 0.14668 & 0.29140 & 0.35720 & 0.26509 & 0.22158 & 0.48312 & 0.53122 & 0.13730 & 8.6 / 21.5 / 69.8\% \\
+\texttt{radius\_only} & 0.09743 & 0.20483 & 0.21783 & 0.29391 & 0.23886 & 0.20350 & 0.36147 & 0.38090 & 0.03454 & 15.9 / 1.9 / 82.3\% \\
+\texttt{log\_ridge} (24参) & 0.12535 & 0.32516 & 0.27897 & 0.34106 & 0.31507 & 0.26764 & 0.43097 & 0.44729 & 0.09943 & 32.6 / 9.2 / 58.2\% \\
+\textbf{\texttt{calibrated}} & \textbf{0.09000} & \textbf{0.13833} & \textbf{0.21993} & \textbf{0.30613} & \textbf{0.22147} & \textbf{0.18860} & \textbf{0.37226} & \textbf{0.42498} & \textbf{0.03444} & \textbf{13.2 / 2.0 / 84.8\%} \\
+\texttt{direct\_two} & 0.08938 & 0.19428 & 0.26479 & 0.32064 & 0.25990 & 0.21727 & 0.43790 & 0.45801 & 0.12040 & 11.6 / 18.2 / 70.2\% \\
+\textbf{\texttt{calibrated\_two}} & \textbf{0.08096} & \textbf{0.13347} & \textbf{0.20383} & \textbf{0.29168} & \textbf{0.20966} & \textbf{0.17748} & \textbf{0.35626} & \textbf{0.41105} & \textbf{0.03447} & \textbf{14.6 / 2.3 / 83.2\%} \\
+\midrule
+\texttt{cal} vs \texttt{dir} & +8.12\% & +30.99\% & +23.57\% & +11.17\% & \textbf{+20.23\%} & +18.95\% & +20.42\% & +12.86\% & $-$74.9\% & 5/5 种子 (角点 4/5) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+预登记的区域分化主检验获得支持（\texttt{supported: true}）：仅剪切改善 $30.99\%$，角点改善 $11.17\%$，合并主差 $D=+19.81$ 个百分点（绝对改善差 $\Delta_{\text{abs}}=+0.02360$）；两套独立模拟分别为 $+19.25$ 与 $+20.38$ 个百分点；五种子配对均值 $D=+19.10$ 个百分点，显著超过配对 $2\SE=7.87$ 个百分点（5/5 种子 $D>0$）。分档来看，$D$ 随 $\sigma$ 单调增大：$\sigma=165/185/215$ 依次为 $+7.67 / +19.43 / +24.63$ 个百分点（绝对差 $-0.00860 / +0.01969 / +0.05970$）。
+
+\subsection{T2 机理拆解：\texorpdfstring{$2\times 2$}{2x2} 物理特征基与扩散先验交叉消融}
+
+第三轮 T2 的 $2\times 2$ 交叉消融将物理先验的收益精确拆分为两条互补机制（图~\ref{fig:fig2}，表~\ref{tab:t2}）：
+\begin{enumerate}
+  \item \textbf{物理特征基主导剪切区质心与半径}：在仅剪切区，普通 $\log_{10}$ 二次基无法表达剪切位移随 $S$ 的线性增长，导致 \texttt{log\_abs} 与 \texttt{log\_res} 质心 $\RMSE$ 高达 $0.27557$（$\Wtwo=0.32457$）。换用物理基后质心 $\RMSE$ 压缩 24 倍至 $0.01133$；即便固定物理质心，物理基仍凭半径精度（$0.02020$ vs $0.06667$）在仅剪切区胜过 \texttt{log\_res\_fixed}（$\Delta=+0.02920$，$2\SE=0.00409$，5/5 胜）。
+  \item \textbf{自由扩散先验 $b$ 主导高扩散区尺度}：在仅扩散区，去掉先验 $b$ 的 \texttt{phys\_abs} 完全失效，半径 $\RMSE$ 达 $0.16991$（与 \texttt{direct} 持平），$\Wtwo=0.29665$ 反而略劣于直接生成，因为有界特征 $\eta=6\mu T/b^2\to 1$ 无法拟合无界的 $\log r\sim\frac{1}{2}\log\mu$。改拟合残差 $\log(r/b)$ 后，\texttt{calibrated} 半径 $\RMSE$ 暴降 12.4 倍至 $0.01365$，相对 \texttt{phys\_abs} 降低 $\Delta=+0.07672$（$2\SE=0.00792$，5/5 胜）。
+  \item \textbf{角点区截断与全局最优}：在角点区固定物理质心后，\texttt{log\_res\_fixed} 半径 $\RMSE$（$0.03513$，$\Wtwo=0.30107$）略低于 \texttt{calibrated}（$0.05549$，$0.30578$，$\Delta=-0.00471$，$2\SE=0.00498$，未过 2SE），显示 6 项物理基在强耦合角点区存在高阶截断误差；但在全部 27 外推格上，完整 \texttt{calibrated}（$0.22135$）仍以 5/5 种子全面胜过所有消融臂（胜 \texttt{phys\_abs} $+0.03931$，胜 \texttt{log\_res\_fixed} $+0.00846$，均远超 $2\SE$）。
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_t2_2x2_ablation.png}
+  \caption{第三轮 T2 的 $2\times 2$ 物理特征基 $\times$ 扩散半径先验交叉消融（36 格双重复，5 种子均值）。(a) $16^3$ 直方图 $\Wtwo$；(b) 质心预测 $\RMSE$；(c) 半径预测 $\RMSE$。}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{第三轮 T2 交叉消融各区 $\Wtwo$ 及质心/半径 $\RMSE$（5 种子均值）}
+\label{tab:t2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrrrr}
+\toprule
+消融臂 & 特征基 & 半径目标 & 质心 & 仅剪切 $\Wtwo$ (质/半) & 仅扩散 $\Wtwo$ (质/半) & 角点 $\Wtwo$ (质/半) & \textbf{27 外推格} \\
+\midrule
+\texttt{direct} & — & — & 网络 & 0.19998 (0.1295/0.0444) & 0.28775 (0.0594/0.1684) & 0.34454 (0.1018/0.1754) & 0.27742 \\
+\texttt{log\_abs} & Log 二次 & $\log r$ & Log & 0.32457 (0.2756/0.0670) & 0.27897 (0.0970/0.1083) & 0.34091 (0.1396/0.1185) & 0.31482 \\
+\texttt{log\_res} & Log 二次 & $\log(r/b)$ & Log & 0.32439 (0.2756/0.0667) & 0.23521 (0.0970/0.0255) & 0.30906 (0.1396/0.0351) & 0.28955 \\
+\texttt{phys\_abs} & 物理基 & $\log r$ & 物理 & 0.14174 (0.0113/0.0325) & 0.29665 (0.0693/0.1699) & 0.34361 (0.1347/0.1530) & 0.26066 \\
+\texttt{log\_abs\_fixed} & Log 二次 & $\log r$ & 物理 & 0.16781 (0.0113/0.0670) & 0.26299 (0.0693/0.1083) & 0.33817 (0.1347/0.1185) & 0.25632 \\
+\texttt{log\_res\_fixed} & Log 二次 & $\log(r/b)$ & 物理 & 0.16754 (0.0113/0.0667) & 0.22082 (0.0693/0.0255) & \textbf{0.30107} (0.1347/\textbf{0.0351}) & 0.22981 \\
+\textbf{\texttt{calibrated}} & \textbf{物理基} & \textbf{$\log(r/b)$} & \textbf{物理} & \textbf{0.13834 (0.0113/0.0202)} & \textbf{0.21993 (0.0693/0.0136)} & 0.30578 (0.1347/0.0555) & \textbf{0.22135} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{T3 粒子级精确 OT 理论下限与角点失效机制}
+
+在 18 个高剪切点 $\times$ 2 重复 $\times$ 3 种子上执行无分箱粒子级精确 OT（$m=5000$，3 次配对抽样），直接揭示了仅剪切与角点区截然不同的误差瓶颈（图~\ref{fig:fig3}，表~\ref{tab:t3}）。在仅剪切区，物理矩校准在粗、细步长下分别实现了冻结形状理论改善天花板（\texttt{direct} 至 \texttt{optimal}）的 $90.0\%$ 与 $89.1\%$，剩余矩差距仅 $0.00526$ 与 $0.00483$，校准后平方误差的 $94.4\%$--$94.5\%$ 为生成器固有单位形状误差（\texttt{unit\_shape} $\approx 0.1174$）。
+
+相反，在双参数角点区，校准仅实现理论上限的 $29.6\%$（粗步长）与 $1.3\%$（细步长），剩余差距扩大至 $0.04181$ 与 $0.06938$。平方误差分解明确指出两重阻碍：第一，尺度平方项已被压低（仅占 $2.4\%$--$4.4\%$），但\textbf{质心平方项在粗步长下达 $0.01908$（占 $25.1\%$），在细步长下翻倍至 $0.03810$（占 $41.6\%$）}。其物理原因在于：强扩散使粒子迅速横向脱离高斯剪切核 $e^{-y^2-z^2}$ 中心高速区，粗步长 4 步欧拉--丸山模拟高估了粒子在核内的滞留时间，导致基于粗步长 45 格拟合的质心回归在角点区严重过冲细步长真实位移。第二，角点区的单位形状平方项（$0.05362 / 0.05122$）是仅剪切区的 $2.7$ 倍，冻结网络的形状表征本身已存在大幅失真。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_t3_oracle_decomposition.png}
+  \caption{第三轮 T3 18 个高剪切点无分箱粒子级精确 OT（$m=5000$）理论下限与平方分解。(a) 校准误差与冻结形状 Oracle 下限对比；(b) 校准后平方误差按式~(\ref{eq:decomp}) 拆解为质心、尺度与形状三项。}
+  \label{fig:fig3}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{第三轮 T3 18 个高剪切点粒子级精确 OT（$m=5000$）理论下限与校准后平方误差分解}
+\label{tab:t3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+步长 & 区域 & \texttt{direct} & \texttt{cal} & \texttt{true\_m} & \texttt{opt} & 剩余差距 & 达上限 & 质心 $c^2$ (占比) & 尺度 $r^2$ (占比) & 形状 $s^2$ (占比) & 单位形状 \\
+\midrule
+粗 ($0.005$) & 仅剪切 & 0.18990 & \textbf{0.14241} & 0.13740 & 0.13714 & 0.00526 & \textbf{90.0\%} & 0.00067 (3.2\%) & 0.00051 (2.4\%) & 0.01984 (94.4\%) & 0.11743 \\
+细 ($0.0025$) & 仅剪切 & 0.18215 & \textbf{0.14287} & 0.13830 & 0.13804 & 0.00483 & \textbf{89.1\%} & 0.00085 (4.0\%) & 0.00032 (1.5\%) & 0.02002 (94.5\%) & 0.11749 \\
+粗 ($0.005$) & 角点 & 0.28255 & \textbf{0.26497} & 0.22378 & 0.22316 & 0.04181 & \textbf{29.6\%} & 0.01908 (25.1\%) & 0.00333 (4.4\%) & 0.05362 (70.5\%) & 0.14603 \\
+细 ($0.0025$) & 角点 & 0.28961 & \textbf{0.28869} & 0.21988 & 0.21930 & 0.06938 & \textbf{1.3\%} & 0.03810 (41.6\%) & 0.00223 (2.4\%) & 0.05122 (56.0\%) & 0.14245 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{T1 逐档留出稳健性与 T4 四口径耦合敏感性}
+
+T1 完整复核了第二轮 36 格双重复全部 $3{,}384$ 条记录（零误差）。依次剔除任一外推 $\sigma$ 或任一 $\mu$ 后，主差 $D$ 与绝对改善差 $\Delta_{\text{abs}}$ 在全部 9 次留出中均保持为正（图~\ref{fig:fig4}a）：$\sigma=215$ 贡献了约 $76.5\%$ 的绝对改善差，但将其剔除后仍保持 $D=+14.50$ 个百分点（$\Delta_{\text{abs}}=+0.00555$，合并 18 点降幅 $+14.61\%$）；剔除其他任一档位时 $D\in[+17.51,+22.94]$ 个百分点。
+
+T4 在全部 18 个高剪切点上完成了四种“步长 $\times$ 度量”耦合敏感性检验（图~\ref{fig:fig4}b，表~\ref{tab:t4}）。全部四个组合均满足合并校准收益为正且 $D>0$（\texttt{direction\_consistent: true}），两套模拟重复高度一致。但需明确限定：细步长粒子口径下角点区改善仅 $+0.32\%$（种子 88 为 $-9.06\%$），故物理矩校准在细步长下的稳健优势限定于仅剪切（$+21.56\%$--$+26.94\%$）及单轴外推区。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_t1_t4_robustness.png}
+  \caption{(a) T1 逐档留出敏感性：剔除任一外推 $\sigma$ 或任一 $\mu$ 后区域主差 $D$ 与绝对差均正；(b) T4 18 个高剪切点在四种耦合步长与度量口径下的相对收益与主差 $D$。}
+  \label{fig:fig4}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{第三轮 T4 18 个高剪切点（2 重复 $\times$ 3 种子 88--90）四种耦合步长与度量口径结果}
+\label{tab:t4}
+\scriptsize
+\begin{tabular}{lcccccc}
+\toprule
+步长 $\times$ 度量口径 & 仅剪切 $G_{\sigma}$ & 角点 $G_{\text{corner}}$ & 18 点合并收益 & 合并 $D$ (绝对差) & 3 种子均值 $D$ ($2\SE$) & 两套重复 $D$ \\
+\midrule
+粗步长 + $16^3$ 直方图 & \textbf{+33.76\%} & +10.74\% & +19.47\% & \textbf{+23.02 pp} (+0.03376) & +22.26 pp (12.61) & 22.44 / 23.60 pp \\
+粗步长 + 粒子 OT (5k) & \textbf{+25.01\%} & +6.22\% & +13.77\% & \textbf{+18.79 pp} (+0.02991) & +18.30 pp (10.28) & 18.35 / 19.22 pp \\
+细步长 + $16^3$ 直方图 & \textbf{+26.94\%} & +4.80\% & +12.71\% & \textbf{+22.14 pp} (+0.03600) & +21.58 pp (15.18) & 21.88 / 22.39 pp \\
+细步长 + 粒子 OT (5k) & \textbf{+21.56\%} & +0.32\% & +8.52\% & \textbf{+21.24 pp} (+0.03835) & +21.01 pp (12.62) & 20.80 / 21.69 pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{相同两次前向预算：DP 对决 \texttt{calibrated\_two} 与真实延迟}
+
+在 155 留出格、24 独立盲测格与 36 正交新格三套基准上（3 颗配对种子 88--90），物理空间 \texttt{dp\_then\_calibrated} 与标准化空间重训的 \texttt{unit\_dp\_renorm} 均未能胜过零额外训练的 \texttt{calibrated\_two}（图~\ref{fig:fig5}，表~\ref{tab:dp}）。这说明 DP 外推受限不只是输入尺度漂移所致，更在于其基于精确 OT 拟合的局部残差流形难以泛化至训练凸包之外。在加载真实权重的 CPU$\to$GPU$\to$CPU 端到端计时中，\texttt{calibrated}（$3.35\ \mathrm{ms}$）与 \texttt{calibrated\_two}（$4.05\ \mathrm{ms}$，额外显存 $53.4\ \mathrm{MiB}$）相对单次 10 万粒子 GPU 模拟（$19.50\ \mathrm{s}$）加速 $4810$--$5820\times$（单颗 MF 训练 $487\ \mathrm{s}$ 约 25 次查询摊平），在精度、时间与显存上全面支配两类 DP 方案（$5.40$--$6.76\ \mathrm{ms}$，$75.2\ \mathrm{MiB}$）。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_dp_vs_calibrated_two_and_cost.png}
+  \caption{(a) 三套基准上相同两次前向预算的 3 种子配对 $\Wtwo$ 比较；(b) 10 万粒子真实权重 CPU$\to$GPU$\to$CPU 端到端耗时与 27 外推格精度的帕累托前沿。}
+  \label{fig:fig5}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{相同两次前向预算精度（3 种子 88--90 配对）与真实权重端到端推理成本（10 万粒子）}
+\label{tab:dp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+方法 & 额外训练 & 155 格全均值 & 24 盲测 & 36 格外推 27 & 36 格仅扩散 & 相对 \texttt{cal\_two} (27格) & 耗时 (ms) & 显存 (MiB) \\
+\midrule
+\texttt{direct} (1 步) & 0 & 0.14046 & 0.19044 & 0.27705 & 0.28026 & — & 1.22 & 53.4 \\
+\texttt{direct\_two} (2 步) & 0 & 0.13081 & 0.17956 & 0.26213 & 0.26365 & — & 1.93 & 53.4 \\
+\texttt{calibrated} (1 步) & 0 (24参) & 0.11047 & 0.16610 & 0.21831 & 0.21269 & — & \textbf{3.35} & \textbf{53.4} \\
+\textbf{\texttt{calibrated\_two}} & \textbf{0 (24参)} & \textbf{0.10335} & \textbf{0.15676} & \textbf{0.20851} & \textbf{0.20126} & \textbf{基准} & \textbf{4.05} & \textbf{53.4} \\
+\texttt{direct\_dp} & $\sim$1.1 h/种 & 0.13044 & 0.18461 & 0.27364 & 0.28350 & — & 3.40 & 75.2 \\
+\texttt{dp\_then\_calibrated} & $\sim$1.1 h/种 & 0.10351 & 0.15813 & 0.21027 & 0.20452 & $-$0.84\% (1/3) & 5.40 & 75.2 \\
+\texttt{unit\_dp\_renorm} & $\sim$1.7 h/种 & 0.10385 & 0.15834 & 0.21077 & 0.20441 & $-$1.08\% (1/3) & 6.76 & 75.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{跨基准验证、容量对照、远外推边界与 \texorpdfstring{$R_0$}{R0} 零样本迁移}
+
+第一轮夜间队列补充的四项对照进一步巩固了上述结论（图~\ref{fig:fig6}，表~\ref{tab:extra}）：（i）将网络宽度扩至 $112$（$26{,}547$ 参数）反而使 155 格直接误差升至 $0.16757$（仅剪切 $0.24966$），排除了“增益来自少量参数容量”的替代解释；（ii）在 16 个远外推格上，物理矩校准总体降噪 $38.60\%$（两步 $41.25\%$），其中极高剪切（$\sigma\in\{250,300\}$）降 $42.18\%$、极高扩散（$\mu\in[12.6,20]$）降 $37.16\%$、低扩散（$\mu=0.05$）降 $20.35\%$，全部 3/3 种子过 $2\SE$；（iii）在未重训网络的情况下改变初始球半径至 $R_0\in\{0.7,1.3\}$，无量纲物理矩校准使 8 格误差降低 $37.54\%$（$R_0=1.3$ 降 $47.87\%$）；（iv）在 8 个代表盲测点上，$12^3/16^3/24^3$ 直方图与 $m=5000$ 粒子级 OT 四种度量给出完全一致的总体排序 \texttt{direct > direct\_two > calibrated > calibrated\_two}；而 24 格独立物理底噪均值（$0.0866$）与半步长离散差均值（$0.0976$，角点达 $0.1600$）表明 \texttt{calibrated\_two} 在内插区（$0.0783$）已逼近物理模拟自身的重复性极限。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_boundary_and_transfer.png}
+  \caption{(a) 16 格远外推失效边界与初始半径 $R_0\in\{0.7,1.3\}$ 零样本迁移；(b) 8 代表盲测点上四种度量尺子的排序一致性与独立物理底噪/半步长离散差参照。}
+  \label{fig:fig6}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{跨基准五种子/三种子结果、容量对照、16 格远外推与 $R_0$ 零样本迁移汇总}
+\label{tab:extra}
+\scriptsize
+\begin{tabular}{lcrrrrr}
+\toprule
+基准与实验 & 种子 & \texttt{direct} & \texttt{calibrated} & 降幅 (胜率, $2\SE$) & \texttt{cal\_two} & 两步降幅 \\
+\midrule
+原 155 留出格（全均值） & 5 & 0.13939 & 0.11193 & \textbf{+19.70\%} (5/5, 0.00959) & 0.10471 & +24.87\% \\
+首次连续确认 15 格（未达 20\% 门槛） & 3 & 0.21098 & 0.19126 & +9.35\% (3/3, 0.01445) & — & — \\
+24 格独立盲测（双重复共边） & 5 & 0.19206 & 0.16867 & \textbf{+12.18\%} (5/5, 0.01251) & 0.15812 & +17.67\% \\
+容量对照 \texttt{width=112}（155 格） & 3 & 0.16757 & 0.12845 & +23.34\% (3/3, 0.03278) & — & — \\
+16 远外推：低扩散 $\mu=0.05$ & 3 & 0.06201 & 0.04939 & +20.35\% (3/3, 0.01046) & 0.04848 & +21.82\% \\
+16 远外推：高扩散 $\mu\in[12.6,20]$ & 3 & 0.49544 & 0.31135 & \textbf{+37.16\%} (3/3, 0.05028) & 0.29525 & +40.41\% \\
+16 远外推：极高剪切 $\sigma\in\{250,300\}$ & 3 & 0.68483 & 0.39595 & \textbf{+42.18\%} (3/3, 0.06162) & 0.38632 & +43.59\% \\
+16 远外推：全部汇总 & 3 & 0.46152 & 0.28338 & \textbf{+38.60\%} (3/3, 0.02590) & 0.27114 & +41.25\% \\
+$R_0$ 零样本迁移：$0.7$ / $1.3$ & 3 & 0.47637 / 1.09571 & 0.41083 / 0.57115 & +13.76\% / \textbf{+47.87\%} (3/3) & — & — \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{讨论与局限}
+
+T2 与 T3 的机制结果构成了关于两步扩散外推能力的完整物理图景。当仅沿单轴（剪切 $\sigma$ 或扩散 $\mu$）外推时，系统的宏观一二阶矩遵循清晰的渐近标度律（轴向位移 $\propto S$、扩散半径 $\sim b$），而去中心化单位形状演化相对平缓；此时物理矩校准在仅剪切区拿下了冻结形状理论天花板的 $90\%$。但在强剪切与强扩散同时外推的双参数角点区，横向布朗运动快速将粒子带出高斯剪切核，引起强烈的平流--扩散耦合、单位形状大幅畸变（平方项为仅剪切的 $2.7$ 倍）及粗步长模拟自身的滞留时间高估，从而同时限制了矩回归与冻结形状的表现。
+
+本文完整记录并保留了全部六项负结果或限定条件：（1）P1--P3 输入 Z-score、单格抽样与物理数输入均未优于原混格 $\log_{10}$ 基线；（2）首次 15 格中度连续外推确认降幅仅 $9.35\%$，未达预定的 $20\%$ 门槛；（3）\texttt{width=112} 容量对照与标准化目标重训形状网络（P5 仅扩散 $0.26384$ vs 冻结校准 $0.22852$）均未胜出；（4）全协方差各向异性回归未过三种子 $2\SE$；（5）物理空间 DP 与 \texttt{unit\_dp} 在相同两步前向预算下均未胜过 \texttt{calibrated\_two}；（6）$\sigma=215$ 为高杠杆档（T1），且细步长粒子口径下角点区收益趋零（T4）。未来若需攻克强耦合角点区，应从加密角点精细步长训练数据（$\Delta t\le 0.0025$）与引入耦合核截断修正着手，而非叠加局部后处理网络。
+
+\section{结论}
+
+本文基于 2-Wasserstein 平方距离的精确质心--尺度--形状恒等式，为三维双参数 Keller--Segel 粒子系统的 MeanFlow 代理模型设计了零额外网络训练的 24 参数无量纲物理矩校准方法。三轮冻结云端验证表明：（i）一步校准在全新 36 格正交网格的 27 个外推格上降低误差 $20.23\%$（两步 $24.48\%$），大幅胜过同容量普通对数岭回归（$+29.71\%$）；（ii）物理特征基与自由扩散半径先验 $b$ 分别主导剪切区质心外推（$\RMSE$ 降 24 倍）与高扩散区半径外推（$\RMSE$ 降 12.4 倍），缺一不可；（iii）区域分化 $D=+19.81$ 个百分点在逐档留出与四种耦合步长/度量口径下方向全一致，且仅剪切区已达冻结形状理论后处理上限的 $89.1\%$--$90.0\%$，角点区瓶颈在于强耦合质心漂移与 $2.7$ 倍更高的形状误差；（iv）相同两次前向预算下，零额外训练的 \texttt{calibrated\_two}（$4.05\ \mathrm{ms}$，$53.4\ \mathrm{MiB}$）在精度、真实端到端延迟与显存上全面支配物理空间及单位尺度空间两类 DP 修正器。
+
+\begin{thebibliography}{9}
+\bibitem{wang2022deepparticle}
+Z.~Wang, J.~Xin, and Z.~Zhang, ``DeepParticle: Learning invariant measure by a deep neural network minimizing Wasserstein distance on data generated from an interacting particle method,'' \emph{Journal of Computational Physics}, vol.~464, p.~111309, 2022.
+
+\bibitem{geng2025meanflow}
+Z.~Geng, M.~Deng, X.~Bai, J.~Z.~Kolter, and K.~He, ``Mean Flows for One-step Generative Modeling,'' \emph{arXiv preprint arXiv:2505.13447}, 2025.
+
+\bibitem{peyre2019computational}
+G.~Peyr\'e and M.~Cuturi, ``Computational Optimal Transport: With Applications to Data Science,'' \emph{Foundations and Trends in Machine Learning}, vol.~11, no.~5--6, pp.~355--607, 2019.
+
+\bibitem{fournier2015rate}
+N.~Fournier and A.~Guillin, ``On the rate of convergence in Wasserstein distance of the empirical measure,'' \emph{Probability Theory and Related Fields}, vol.~162, no.~3--4, pp.~707--738, 2015.
+
+\bibitem{keller1970initiation}
+E.~F.~Keller and L.~A.~Segel, ``Initiation of slime mold aggregation viewed as an instability,'' \emph{Journal of Theoretical Biology}, vol.~26, no.~3, pp.~399--415, 1970.
+\end{thebibliography}
+
+\end{document}
