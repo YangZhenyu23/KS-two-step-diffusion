@@ -301,6 +301,7 @@ def train_one_param(
     lr: float = 1e-3,
     seed: int = 88,
     allow_mixed_mu: bool = False,
+    data_dir: Path | None = None,
 ) -> dict:
     """The upstream sigma-only architecture.
 
