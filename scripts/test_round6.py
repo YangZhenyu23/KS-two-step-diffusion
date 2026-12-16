@@ -9,6 +9,7 @@ import numpy as np
 
 from fullscale import model, scale_shape as ss
 from scripts import cloud_round6 as r6
+from scripts import pull_round6
 from scripts.dp_two_param import TwoParamCorrector
 from scripts.launch_research import followup_command
 
@@ -101,6 +102,42 @@ class Round6Tests(unittest.TestCase):
         rev = "6" * 40
         cmd = followup_command(rev, round6=True)
         self.assertTrue(cmd.strip().endswith(rev + " round6"))
+
+    def test_pull_round6_verify_and_extract(self):
+        import io
+        import json
+        import tarfile
+
+        payloads = {name: f"sample:{name}\n".encode("utf8")
+                    for name in pull_round6.EXPECTED_FILES}
+        done = {
+            "complete": True,
+            "protocol": "p" * 64,
+            "decision": {"multifidelity": {}, "attractive": {}},
+            "files": {k: pull_round6.sha256_bytes(v) for k, v in payloads.items()},
+        }
+        all_files = {"round6_finished.json": json.dumps(done).encode("utf8"), **payloads}
+
+        def build_tar(mapping):
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+                for rel, raw in mapping.items():
+                    info = tarfile.TarInfo(name=rel)
+                    info.size = len(raw)
+                    tf.addfile(info, io.BytesIO(raw))
+            return buf.getvalue()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "round6_v1"
+            out = pull_round6.verify_and_extract(build_tar(all_files), dest)
+            self.assertEqual(out["protocol"], "p" * 64)
+            for rel, raw in all_files.items():
+                self.assertEqual((dest / rel).read_bytes(), raw)
+
+            bad = dict(all_files)
+            bad["plan.json"] = b"tampered"
+            with self.assertRaises(ValueError):
+                pull_round6.verify_and_extract(build_tar(bad), dest)
 
 
 if __name__ == "__main__":

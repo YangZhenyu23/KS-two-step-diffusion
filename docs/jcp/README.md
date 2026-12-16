@@ -35,7 +35,7 @@ python scripts/jcp_build.py
 
 ## 第六轮补充实验（可选冲刺升级：`--round6`）
 
-为在投稿或审稿回复阶段彻底闭环“16 步训练矩多保真重拟合（$B_{16}$）”、“冻结确认权重双工况投影图”以及“经典远场吸引型 KS（$\chi\mapsto-\chi$）三种子独立验证”，已编写完整的第六轮云端自动实验脚本 `scripts/cloud_round6.py` 与本地测试 `scripts/test_round6.py`，详见[研究计划顶部第六轮章节](../RESEARCH_PLAN.md)。
+为在投稿或审稿回复阶段彻底闭环“16 步训练矩多保真重拟合（$B_{16}$）”、“冻结确认权重双工况投影图”以及“经典远场吸引型 KS（$\chi\mapsto-\chi$）三种子独立验证”，已编写完整的第六轮云端自动实验脚本 `scripts/cloud_round6.py`、轻量拉取与 SHA256 校验脚本 `scripts/pull_round6.py` 及本地测试 `scripts/test_round6.py`（详见[研究计划顶部第六轮章节](../RESEARCH_PLAN.md)）。云端跑完并确认主机指纹后执行 `python scripts/pull_round6.py --port 42087` 即可将 9 份轻量 JSON/CSV 结果拉入 `results/fullscale/round6_v1/`。
 
 ## 作者提交前最终核对项
 

@@ -17,6 +17,8 @@
 
 ### 新增
 
+- **第六轮云端轻量结果拉取与 SHA256 校验脚本**（`scripts/pull_round6.py`、`scripts/test_round6.py`）：通过交互式 OpenSSH（`StrictHostKeyChecking=yes`，不读取或存储密码，支持 `--port` 指定端口）仅拉取 `round6_v1` 的 9 份轻量 JSON/CSV 文件并逐一核对单文件 `< 5 MB` 限制与 `round6_finished.json` 中的 SHA256 清单后落盘至 `results/fullscale/round6_v1/`。
+
 - **第六轮多保真十六步矩重拟合、冻结确认投影与经典吸引型 KS 对照计划及代码**（`docs/RESEARCH_PLAN.md`、`scripts/cloud_round6.py`、`scripts/test_round6.py`、`fullscale/train.py`、`scripts/launch_research.py`、`scripts/queue_bitahub.sh`）：新增 `--round6` 云端队列入口与 `train_two_param(..., data_dir=...)` 可选数据目录参数。（A）保持 4 步 MeanFlow 权重冻结，用嵌套高斯桥生成 45 个训练格 16 步参考云重拟合 24 参数物理回归 $B_{16}$，在 36 套高剪切三档参考（逐套核验 `quarter_sha256`）上分离粗标签分裂偏差与多项式基截断误差；（B）用冻结 `mf88`/`dp88` 导出 $(215,1.15)$ 与 $(215,14.2)$ 双工况投影直方图与边际；（C）反转核符号（$\chi\mapsto-\chi$，经典远场吸引）在 45 训练格 + 32 套四区平衡测试云上训练三种子 MeanFlow 并检验物理矩校准泛化。52 项本地 CPU 测试全部通过。
 
 ### 修复
@@ -24,6 +26,8 @@
 - **`fullscale/train.py`**：单参数训练函数补上 `data_dir` 参数。第六轮只给双参数训练加了这个入口，原函数却已引用它，调用时会在开训前报错。
 
 ### 变更
+
+- **JCP 英文研究稿学术文风深度重构与技术细节全面精修**（`docs/jcp/{manuscript.tex,manuscript.pdf,jcp-source.zip,highlights.txt,cover-letter.txt,README.md}`）：在不改动任何既有实验数值与确认口径的前提下，系统重构标题、摘要（230 词）及第 1–6 章与附录 A–B 的学术叙事节奏，消除平铺直叙的碎片化短句、重复免责尾句与正文内部轮次术语（如 `Round 5`），强化高斯快流核停留机制、Taylor 型剪切弥散、一阶算子分裂滞后与固定形状最优传输分解（Proposition 1）之间的物理因果主线；明确 MeanFlow 反向区间推进算子 $x_s=x_t-(t-s)u_\theta(x_t,s,t,p)$ 与前向 JVP 切向量记号、阐明屏蔽 $\mu$ 基线的重心折中物理含义、统一全部参考文献 `\doi{...}` 宏，并同步升级 5 条紧凑 Highlights（74–79 字符）与投稿信。三遍 `pdflatex` 独立编译零警告通过（20 页 PDF，766 KB）。
 
 - **撤回审稿归因修订**：论文、投稿信、Highlights、说明和 PDF 恢复到 `e07684d`。不再保留“16 步反转尚未分离标签偏差与基函数截断”那一版表述。
 
