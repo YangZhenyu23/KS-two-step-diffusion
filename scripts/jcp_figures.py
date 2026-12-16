@@ -326,6 +326,73 @@ def seed_scores(df):
     return cells.groupby("seed").mean()
 
 
+def conditioning_controls(raw):
+    """Audit logged paired summaries; no reconstruction of missing case scores."""
+    run = load("round5_v1/logged_scores.json")
+    assert run["complete"] and run["trained"] == 9 and run["seeds"] == [88, 89, 90]
+    assert run["protocol"] == "695defbf62a977b628e197e5e90df9ea65d9c9ee2ed2ddedb4366713f0817625"
+    audit = run["round4_audit"]
+    old = load("round4_v1/quarter_particle_pooled.json")
+    assert audit["protocol"] == old["protocol"]
+    pooled = old["pooled"]
+    checks = audit["pooled_then_reps"]
+    assert len(checks) == 3
+    np.testing.assert_allclose([checks[0]["shear"], checks[0]["joint"], checks[0]["D"]],
+                               [pooled["sigma_extrap"]["gain"], pooled["corner"]["gain"], pooled["D"]],
+                               rtol=0, atol=1e-12)
+    for item in checks:
+        assert abs(item["shear"] - item["joint"] - item["D"]) < 1e-12
+    assert audit["positive"] == all(x["shear"] > 0 and x["D"] > 0 for x in checks)
+
+    # Coordinate moments, unlike histogram scores, do not depend on the other
+    # methods included in the grid. Check shared predictions against T2.
+    labels = {"log10": "MF", "sigma_mask": r"Masked $\mu$", "full": "Full fit",
+              "no_cross": "Neither", "linear_cross": r"$S\eta$ only",
+              "quadratic_cross": r"$S^2\eta$ only", "factor_cross": "Products",
+              "factor_separate": "Squares"}
+    rows, results = [], {}
+    for stage, zone, count in [("information", "all", 1), ("moments", "external", 4),
+                               ("encoding", "external", 3)]:
+        block = run[stage]
+        assert block["zone"] == zone and len(block["contrasts"]) == count
+        models = block["models"]
+        subset = raw[raw.seed.isin(run["seeds"])]
+        if zone == "external":
+            subset = subset[subset.region != "interpolation"]
+        for arm, previous in [("log10", "direct"), ("full", "calibrated")]:
+            if arm in models:
+                old_rows = subset[subset.model == previous]
+                assert len(old_rows) == 3*2*(36 if zone == "all" else 27)
+                rms = np.sqrt(old_rows[["center_sq", "radius_sq"]].mean())
+                np.testing.assert_allclose(rms, [models[arm]["center"], models[arm]["radius"]],
+                                           rtol=0, atol=1e-12)
+        if rows:
+            rows.append(r"\midrule")
+        for name, data in block["contrasts"].items():
+            candidate, baseline = name.split("_vs_")
+            a, b = models[candidate]["mean"], models[baseline]["mean"]
+            seeds, reps = np.array(data["seed_deltas"]), np.array(data["rep_deltas"])
+            assert seeds.shape == (3,) and reps.shape == (2,) and b > 0 and a > 0
+            gain, delta, spread = 1-a/b, b-a, 2*seeds.std(ddof=1)/np.sqrt(3)
+            np.testing.assert_allclose([gain, delta, delta, spread],
+                                       [data["gain"], seeds.mean(), reps.mean(), data["paired_2se"]],
+                                       rtol=0, atol=1e-12)
+            passed = bool(delta > spread and min(seeds) > 0 and min(reps) > 0)
+            assert passed == data["consistent"]
+            results[name] = dict(delta=delta, gain=gain, paired_2se=spread, consistent=passed)
+            rows.append(f"{labels[baseline]} & {labels[candidate]} & {b:.5f} & {a:.5f} & "
+                        f"${100*gain:+.2f}$ & ${delta:+.5f}$ & {spread:.5f} & "
+                        f"{sum(seeds>0)}/3 & {sum(reps>0)}/2"+r" \\")
+    decision = dict(information=results["log10_vs_sigma_mask"]["consistent"],
+                    moments=results["full_vs_no_cross"]["consistent"],
+                    encoding=all(results["factor_cross_vs_"+k]["consistent"]
+                                 for k in ("factor_separate", "log10")))
+    assert decision == run["decision"]
+    (OUT/"conditioning.tex").write_text("\n".join(rows)+"\n", encoding="ascii")
+    return dict(scope="logged contrasts; shared coordinate RMSE checked against T2",
+                contrasts=results, decision=decision)
+
+
 def tables(d):
     plan = load("round2_v1/plan.json")
     train = plan["training"]
@@ -388,7 +455,8 @@ def tables(d):
     sd = per_seed.groupby(["sigma", "mu"]).std()
     ratio = (sd.direct/sd.calibrated).loc[215]
     means = pair[pair.region != "interpolation"].groupby(["key", "model"]).w2.mean().unstack()
-    return dict(sd_reductions=int((sd.direct>sd.calibrated).sum()), sd_ratio_215=ratio.to_dict(),
+    return dict(conditioning=conditioning_controls(raw),
+                sd_reductions=int((sd.direct>sd.calibrated).sum()), sd_ratio_215=ratio.to_dict(),
                 three_seed_primary_edges_pct=(100*(1-same_edges.calibrated/same_edges.direct)).to_dict(),
                 exterior_p90=means.quantile(.9, interpolation="linear").to_dict(),
                 eta_one_log_radius=(coeff[:3, 3]+coeff[3:, 3]).tolist())

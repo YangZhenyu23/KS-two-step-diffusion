@@ -252,6 +252,64 @@
     }
   },
   "diagnostics": {
+    "conditioning": {
+      "scope": "logged contrasts; shared coordinate RMSE checked against T2",
+      "contrasts": {
+        "log10_vs_sigma_mask": {
+          "delta": 0.2075914134194713,
+          "gain": 0.4535901332665798,
+          "paired_2se": 0.12855986777522155,
+          "consistent": true
+        },
+        "full_vs_no_cross": {
+          "delta": 0.04191471043697509,
+          "gain": 0.16118528585676994,
+          "paired_2se": 0.0059123346018143475,
+          "consistent": true
+        },
+        "full_vs_linear_cross": {
+          "delta": 0.0031830754496233737,
+          "gain": 0.01438295174372839,
+          "paired_2se": 0.0009534819133872253,
+          "consistent": true
+        },
+        "full_vs_quadratic_cross": {
+          "delta": -0.006521661987025668,
+          "gain": -0.03082010030239557,
+          "paired_2se": 0.001218862275713643,
+          "consistent": false
+        },
+        "full_vs_log10": {
+          "delta": 0.0585591146104541,
+          "gain": 0.211645460515133,
+          "paired_2se": 0.018293632190596917,
+          "consistent": true
+        },
+        "factor_cross_vs_factor_separate": {
+          "delta": -0.028560411338263092,
+          "gain": -0.11104989280216992,
+          "paired_2se": 0.026330273658677787,
+          "consistent": false
+        },
+        "factor_cross_vs_log10": {
+          "delta": -0.008615469019367938,
+          "gain": -0.031088147478388395,
+          "paired_2se": 0.01780842025151744,
+          "consistent": false
+        },
+        "factor_separate_vs_log10": {
+          "delta": 0.019944942318895154,
+          "gain": 0.07196953605936707,
+          "paired_2se": 0.03176281800508568,
+          "consistent": false
+        }
+      },
+      "decision": {
+        "information": true,
+        "moments": true,
+        "encoding": false
+      }
+    },
     "sd_reductions": 27,
     "sd_ratio_215": {
       "0.35": 7.334601774723351,
@@ -286,8 +344,9 @@
     "round3_v1/t2/detail.csv": "9e59962e519bde868b32039bb1e3f0f03234dc03ca21fb41c1f046aebbce200c",
     "round2_v1/r3_latency.json": "96950f0f17e35772f1311f5f5ae9cd8cefb4155c54472ade3e5a5626a1e8a633",
     "overnight_v1/s4_physical_references.json": "cc6f79b1d4ddf2238c9760f0554072689c704319a0c5b1ccfbe7fa1c8f0020f4",
+    "round5_v1/logged_scores.json": "a1118c3dd2f7e65f4ae227734313769d0a0dac7a1be50e262ee51b7719073ec0",
+    "round4_v1/quarter_particle_pooled.json": "27592118568657cd35757bfe049530b675a65f968099b6d202f528668634b998",
     "overnight_v1/s4_boundary.json": "6cf30b13eab827da1529b83ea4aa63b9ec0fa54d50164e925c1ca1efbb3ff5d9",
-    "overnight_v1/s4_transfer.json": "f625e2f6302799acf1355b859aac949dc917fee4a73403f64f95ff32a8b44046",
-    "round4_v1/quarter_particle_pooled.json": "27592118568657cd35757bfe049530b675a65f968099b6d202f528668634b998"
+    "overnight_v1/s4_transfer.json": "f625e2f6302799acf1355b859aac949dc917fee4a73403f64f95ff32a8b44046"
   }
 }

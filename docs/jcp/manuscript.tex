@@ -23,31 +23,31 @@
 \raggedbottom
 \begin{document}
 \begin{frontmatter}
-\title{Moment calibration and fixed-shape transport error in a three-dimensional Keller--Segel particle benchmark}
+\title{Two-parameter MeanFlow maps for a Keller--Segel particle benchmark: moment calibration and extrapolation}
 % Confirm author order, affiliations and corresponding author before submission.
 \author{Zhenyu Yang}
 \begin{abstract}
-How much of a particle map's extrapolation error can be removed by
-translating and rescaling its output? We study a three-dimensional
-Keller--Segel benchmark with laminar shear and a regularized pair force
-that is repulsive beyond the regularization length. A 24-coefficient
-regression predicts the terminal centroid and the log radius relative
-to a freely diffusing ball. It uses the same 45 conditions as a frozen
-MeanFlow map. On 36 new parameter pairs, with two simulations per pair
-and five training seeds, calibration reduces the mean histogram
-Wasserstein distance by 30.99\% when only shear exceeds the training
-range and by 11.17\% when both shear and diffusivity do. On the 18
-high-shear pairs, we hold predictions fixed and refine the reference
-along coupled Brownian paths. With four, eight and sixteen time steps,
-the mean particle distance on subsamples falls by 25.01\%, 21.56\%
-and 19.47\% for shear alone. For joint extrapolation, reductions of
-6.22\% and 0.32\% give way to a 2.10\% increase. To distinguish errors
-in the fitted moments from limits of the predicted shape, we compute
-the optimal translation and isotropic scaling of each empirical shape.
-At eight steps, centroid error accounts for 90.9\% of the excess
-squared distance above this optimum in the joint region, but only
-41.6\% of total squared error. The regional ordering persists under
-refinement even when the correction increases error in one region.
+How should a particle map use shear and diffusivity to predict a terminal
+distribution outside its training range? We study a three-dimensional
+Keller--Segel benchmark whose regularized pair force is repulsive beyond
+the regularization length. A MeanFlow map learns from 45 parameter pairs.
+A regression fitted to the same clouds translates and rescales its output
+using the predicted centroid and radius. On 36 new pairs with two
+simulations each and five training seeds, calibration reduces the mean
+histogram Wasserstein distance by 30.99\% for shear extrapolation alone
+and 11.17\% for joint extrapolation. Three-seed controls on the same
+design distinguish the information supplied to the map from its encoding.
+Providing diffusivity instead of masking it reduces the uncalibrated
+distance by 45.36\% across all pairs. On the 27 exterior pairs, including
+shear--diffusion products in the regression reduces the distance by
+16.12\% relative to omitting both. Replacing separate squares by these
+products at the network input instead increases it by 11.10\%.
+The benefit of calibration also depends on the numerical reference.
+Refining it from four to sixteen steps at fixed predictions changes a
+6.22\% reduction in subsampled particle distance into a 2.10\% increase
+under joint extrapolation. At eight steps, centroid error accounts for
+90.9\% of the excess squared distance above the optimum over translations
+and isotropic scalings, but only 41.6\% of total squared error.
 \end{abstract}
 \begin{keyword}
 Keller--Segel system \sep Interacting particles \sep MeanFlow \sep
@@ -105,13 +105,17 @@ tail relative to the center. This restriction makes it possible to compute
 the best attainable error for each empirical shape and to measure how far
 the fitted correction falls short.
 
-We distinguish two questions. Does calibration help more for shear
-alone than for joint extrapolation? Does it help at all in the joint
-region when the reference time step decreases? The first comparison
-uses new parameter pairs. For the second, we keep the predictions fixed
-and refine only the reference. An empirical optimum for each normalized
-shape then distinguishes a poor moment fit from a shape that cannot be
-improved much by translation and rescaling.
+Our primary test asks whether calibration helps more for shear alone
+than for joint extrapolation on new parameter pairs. We then hold the
+predictions fixed and refine the reference to ask whether the joint
+gain persists. The empirical optimum for each normalized shape separates
+errors in the fitted moments from limits of the shape itself.
+
+The same design lets us distinguish two roles of diffusivity. Supplying
+its value lets one map represent different terminal laws at fixed shear.
+Forming products of the two parameters supplies no additional information,
+but changes the functions that are easy to fit. We test these products
+separately in the moment regression and at the network input.
 
 \section{Particle dynamics and frozen maps}
 \subsection{The numerical target}
@@ -385,8 +389,9 @@ Coupled subset of 24 & 8 & 1 & 3 & C, F & H, P\\
 \midrule
 Regional test & 36 & 2 & 5/3 & C & H\\
 Regression ablation, same 36 & 36 & 2 & 5 & C & H, moments\\
+Input and product controls, same 36 & 36 & 2 & 3 & C & H, moments\\
 High-shear subset of 36 & 18 & 2 & 3 & C, F & H, P\\
-Same high-shear subset & 18 & 2 & 3 & Q & P (pooled)\\
+Same high-shear subset & 18 & 2 & 3 & Q & P\\
 \midrule
 Far extrapolation & 16 & 1 & 3 & C & H\\
 Initial radius transfer & 8 & 1 & 3 & C & H\\
@@ -456,6 +461,37 @@ with the sample standard deviation across $k$ seeds. A win is a lower
 mean error on the same seed. The reported spreads condition on the
 shared training simulations and fitted regression.
 
+\subsection{Matched controls for the two parameters}\label{sec:controls}
+We reuse the 36 conditions at four steps for three diagnostic comparisons.
+All use one MF evaluation, the same 45 training pairs, seeds 88--90 and
+the training schedule of Eq.~\eqref{eq:mf}. We reuse the original MF
+weights and train three alternatives per seed. Each comparison has its
+own common histogram edges. We compare distances only within a group.
+
+First, we replace $\log_{10}\mu$ by zero during both training and
+prediction. Both networks have 9027 parameters, although the masked
+column makes no contribution. This control pools the same training
+clouds across diffusivities. It is not a collection of maps fitted
+separately at each diffusivity. We compare the uncalibrated maps on all
+36 conditions.
+
+Next, we refit Eq.~\eqref{eq:fit} with neither, either or both products
+$S\eta$ and $S^2\eta$, retaining $(1,S,S^2,\eta)$, the offset $\log b$
+and the same ridge penalty. We apply each fit to the same frozen MF
+outputs. Finally, we leave the output uncalibrated and augment the two
+logarithms at the network input with $(S,\eta)$ and either
+$(S^2,\eta^2)$ or $(S\eta,S^2\eta)$. Each augmented network has 9283
+parameters. Both can represent interactions through their hidden layers.
+These two comparisons use the 27 exterior conditions.
+
+Before these runs we required a positive mean reduction in distance
+for each seed and each simulation replicate, with the pooled reduction
+exceeding twice its standard error across the three paired seeds.
+The planned comparisons were MF against masking, the full regression
+against neither product, and the product network against \emph{both}
+the network with separate squares and MF. These checks reuse previously
+scored conditions and do not constitute independent validation.
+
 \subsection{Coupled references and particle transport}
 For the 18 high-shear conditions we score the same predictions from
 seeds 88--90 against references with 4, 8 and 16 steps to $T=0.02$.
@@ -480,9 +516,11 @@ size gives 324 paired comparisons, with 162 per region. The draws share
 simulations and retain finite-sample transport error \cite{empirical}.
 The second refinement reuses the first two sets of particle scores.
 Its prespecified check requires $G_{\rm shear}>0$ and $D>0$ both
-overall and in each simulation replicate. Only the pooled sixteen-step
-scores are available for this analysis, so we assess the pooled
-inequalities alone. Neither refinement is an independent regional test.
+overall and in each simulation replicate. We also check whether the
+regional means of the RMS displacement of paired particles and the
+centroid displacement decrease from the first refinement to the second.
+Pairing by particle index does not minimize transport cost.
+Neither refinement is an independent regional test.
 
 \subsection{Reference-to-reference comparisons}
 Two exploratory checks indicate the scale of variation in the numerical
@@ -682,8 +720,12 @@ resolutions, but the joint gain changes sign (Fig.~\ref{fig:sensitivity}a,b).
 At four, eight and sixteen steps, the shear-only gains are 25.01\%,
 21.56\% and 19.47\%, respectively. The joint gains are 6.22\%, 0.32\%
 and $-2.10\%$. Even at eight steps the three joint gains by seed range
-from $-9.06\%$ to $6.48\%$. The sign change concerns the mean, not
-necessarily each seed or simulation replicate.
+from $-9.06\%$ to $6.48\%$. At sixteen steps the two simulation
+replicates give shear-only gains of 19.04\% and 19.89\% and joint
+gains of $-2.04\%$ and $-2.17\%$, respectively. Both satisfy the
+positive shear and contrast criteria. In both regions, the mean
+paired particle RMS displacement and mean centroid displacement are
+smaller from eight to sixteen steps than from four to eight.
 
 At sixteen steps, calibration lowers the shear-only mean particle
 distance from 0.17953 to 0.14458 but raises the joint mean from
@@ -709,7 +751,7 @@ gains. The diffusion-only region was not included in this analysis.
 (b) joint extrapolation, each with nine conditions and two simulations
 per condition. Open symbols denote training seeds. Diamonds and adjacent
 percentages use pooled means. Symbols are offset vertically for clarity.
-Only pooled results are reported for
+Only pooled results are plotted for
 16 steps. Shaded rows use three paired draws of 5000 particles;
 unshaded rows use $16^3$ histograms. Values left of zero indicate
 higher error after calibration. The last column gives (a) minus (b)
@@ -835,7 +877,69 @@ These are online costs at a single particle count. They exclude generating
 the training data, fitting the networks and evaluating transport. They
 do not determine a break-even number of queries.
 
+\subsection{Diffusivity information and the choice of interaction terms}
+Providing diffusivity reduces the uncalibrated mean $\wh$ from 0.45766
+to 0.25007 over all 36 conditions (Table~\ref{tab:conditioning}).
+The reduction varies from 0.12777 to 0.33478 across seeds, but is
+positive for all three. The full-cloud centroid RMSE falls from 0.31143
+to 0.09288 and the radius RMSE from 0.30694 to 0.11754. At a fixed
+shear, the masked map applies the same transformation to the initial
+law at every diffusivity. It cannot adjust either population moment
+as diffusivity varies.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{3.8pt}
+\caption{Paired controls for one MF evaluation. The first block uses all
+36 conditions; the others use the 27 exterior conditions. Bin edges are
+shared within each block only. $B$ and $A$ are mean $\wh$ for the baseline
+and alternative. Gain is $100(1-A/B)$ and $\Delta=B-A$.
+$2\mathrm{SE}$ refers to $\Delta$. The last columns count positive
+differences by training seed and simulation replicate. The middle block
+varies the products in the regression; the last varies network inputs
+without calibration (Section~\ref{sec:controls}).}\label{tab:conditioning}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Baseline & Alternative & $B$ & $A$ & Gain (\%) & $\Delta$ & $2\mathrm{SE}$ & Seeds & Reps.\\
+\midrule
+\tablerows{conditioning.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Including both products in the moment regression lowers the exterior
+mean by 16.12\% relative to omitting both. Centroid RMSE falls from
+0.15240 to 0.08769 and radius RMSE from 0.09321 to 0.03499.
+The individual terms have different effects. Adding $S^2\eta$ to a fit
+that already includes $S\eta$ reduces the distance by 1.44\%.
+Adding $S\eta$ to a fit with $S^2\eta$ increases it by 3.08\%,
+with higher error for all three seeds. The fit with $S^2\eta$ as its
+only product has the lowest mean (0.21160), but choosing it would reuse the
+test set for model selection. We retain the original full regression
+for the regional and refinement comparisons.
+
+At the network input, replacing the separate squares by products
+increases the exterior mean by 11.10\%. Centroid RMSE decreases slightly
+(0.07851 to 0.07693), whereas radius RMSE increases from 0.11327 to
+0.14332. The product network also has a higher mean than MF. The
+network with separate squares improves on MF by 7.20\% on average,
+but loses on one seed and its mean reduction falls below
+$2\mathrm{SE}$. Neither encoding meets the criterion for improvement
+over MF.
+
 \section{Discussion and conclusions}
+\subsection{Where the products enter the map}
+Conditioning on both parameters and prescribing their products address
+different limitations. Without the products, the slope of each fitted
+response in $\eta$ is the same at every shear level. In the full fit
+this slope is $B_{4j}+S B_{5j}+S^2 B_{6j}$ for response $j$ in
+Eq.~\eqref{eq:fit}, with rows numbered from one.
+The nonlinear MF map already permits such dependence. Replacing its
+input squares by products also removes two features, so the comparison
+does not isolate the cost of adding products alone. For this benchmark
+the evidence favors retaining both logarithms in MF and testing the
+products in the moment fit. Whether the fit with $S^2\eta$ alone retains
+its advantage on new conditions and finer references remains open.
+
 \subsection{Moment error and reference discretization}
 At the training step the centroid fit already performs worse than the
 uncorrected map in the joint region: the full-cloud centroid RMSE
@@ -902,7 +1006,10 @@ contains $36\times2\times(7\times5+4\times3)=3384$ records. The
 first high-shear comparison contains $18\times2\times3\times2=216$
 histogram pairs and three times as many particle pairs. The sixteen-step
 extension adds 324 particle comparisons with the same sampled indices.
-It adds no new parameter pairs or trained maps. The original
+It adds no new parameter pairs or trained maps. The separate controls in
+Section~\ref{sec:controls} add nine trained maps and
+$36\times2\times3\times(2+5+3)=2160$ histogram scores, including
+interior scores not used in the exterior contrasts. The original
 grid example in Fig.~\ref{fig:project} uses an earlier checkpoint with
 the same training conditions. The local checkpoint hashes do not match
 those in the frozen plan. We use its projections and scores only to
@@ -966,15 +1073,19 @@ Under \texttt{results/fullscale}, the directories \texttt{round2\_v1}
 and \texttt{round3\_v1} contain the main evaluation records.
 For the sixteen-step extension, \texttt{round4\_v1} contains the
 pooled particle scores and protocol identifier from the run at commit
-\texttt{7427e67}, not the individual draws. The
+\texttt{7427e67}, not the individual draws. The run at \texttt{961022b}
+checked the archived file hashes and recomputed the sixteen-step
+comparison from 324 draws. The file \path{round5_v1/logged_scores.json}
+records its replicate gains, refinement checks and the paired summaries
+for Table~\ref{tab:conditioning}. The
 directories \texttt{wave1\_review} and \texttt{overnight\_v1} hold the
 exploratory summaries. The \texttt{jcp} directory contains projection
 counts and the squared-error audit. Running
 \path{scripts/jcp_figures.py} reproduces the figures and tables.
 Individual particle archives and the
 complete set of trained weights are not distributed with the score files.
-The sixteen-step means permit checks of the gains and
-Eq.~\eqref{eq:reference-bound}, but not of the replicate-level rule.
+The summaries permit checks of the decision rules but do not contain
+the individual scores for the new controls.
 Recomputing all transport problems requires the clouds and models.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}

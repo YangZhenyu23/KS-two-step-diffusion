@@ -1,12 +1,14 @@
 Dear Editors of the Journal of Computational Physics,
 
-Please consider the manuscript “Moment calibration and fixed-shape transport error in a three-dimensional Keller–Segel particle benchmark” for publication as a research article.
+Please consider the manuscript “Two-parameter MeanFlow maps for a Keller–Segel particle benchmark: moment calibration and extrapolation” for publication as a research article.
 
-When a learned particle map fails to extrapolate, should one improve the predicted shape or the moments used to position and scale it? We compute the minimum quadratic Wasserstein distance attainable by translating and isotropically scaling each empirical shape. We then measure how closely a regression fitted to the original training clouds approaches that minimum. The numerical target is a specific regularized particle benchmark, whose pair force is repulsive beyond the regularization length.
+Where should shear and diffusivity enter a particle surrogate? We train a single MeanFlow map across 45 parameter pairs and fit a regression to the terminal centroids and radii of the same clouds. The target is a three-dimensional particle benchmark whose pair force is repulsive beyond the regularization length.
 
 On 36 new parameter pairs, calibration reduces the mean histogram distance by 30.99% when only shear exceeds the training range and by 11.17% when both shear and diffusivity do. A paired study on the 18 high-shear pairs reveals a limitation of that comparison. With predictions held fixed, refining the reference from four to sixteen steps changes the mean gain on particle subsamples from 25.01% to 19.47% for shear alone. For joint extrapolation, a 6.22% reduction becomes a 2.10% increase. A positive contrast between regions can therefore persist even when the correction worsens one of them.
 
-At eight steps, centroid error accounts for 90.9% of the excess squared distance above the fixed-shape optimum in the joint region. This decomposition identifies which part of the correction merits further study at that resolution. For readers developing particle surrogates, the comparison also illustrates why the resolution of the reference solver matters when ranking corrections.
+Matched controls on the same 36 pairs distinguish parameter information from the choice of features. Providing diffusivity instead of masking it reduces mean histogram distance by 45.36%. On the 27 exterior pairs, including both shear–diffusion products in the regression lowers error by 16.12% relative to omitting both. Replacing separate squares by products at the network input raises error by 11.10%. These controls do not support a general prescription to add products to the network.
+
+For readers developing particle surrogates, we derive the minimum quadratic Wasserstein distance attainable by translating and isotropically scaling each empirical shape. At eight steps, centroid error accounts for 90.9% of the excess squared distance above this optimum in the joint region, but only 41.6% of total squared error. The distinction helps identify what a better calibration could repair.
 
 Thank you for considering the manuscript.
 
