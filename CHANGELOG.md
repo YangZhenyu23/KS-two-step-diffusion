@@ -21,6 +21,8 @@
 
 ### 新增
 
+- **第四轮实验方案（`scripts/cloud_round4.py`、`scripts/test_round4.py`）**：不训练，复用第三轮 36 个高剪切模拟对，增加双粒子符号自检、反号力敏感性对照和 τ=0.00125 的嵌套噪声第三档参考，并加入最细档粒子 OT 与三档直方图。新增 `--round4` 入口和队列 stage，`docs/RESEARCH_PLAN.md` 写明判据与耗时预算（约 1.5–2 小时，线性外推而非实测）。云端当前拒绝非交互 SSH 登录，尚未启动，无新结果。
+
 - **JCP 英文研究稿和投稿材料（`docs/jcp/`）**：按研究计划重新组织 12 页 `elsarticle` 英文稿，新增 6 幅独立 PDF 图、3 张可编辑表、Highlights、投稿信、作者核对清单及独立编译通过的源码包。`scripts/jcp_projection.py`、`scripts/jcp_figures.py`、`scripts/jcp_build.py` 从早期示例投影和归档分数重建图件与论文，忽略本稿的 `.spl` 中间文件。`results/fullscale/jcp/` 保存分箱计数、哈希与审计：核对 3,384 条主评分及 648 组粒子比较，细步长双外推区质心项占固定形状最优差额 90.9%、占总平方误差 41.6%，恒等式最大绝对残差 3.49×10⁻⁹。区分独立确认与事后分析，不改原实验数据及中文历史版本。
 
 - **最终论文与出版级主图（`docs/FINAL_PAPER.{md,tex,pdf}`、`scripts/plot_final_paper.py`、`results/fullscale/final_paper_figures/`）**：整合全部三轮冻结实验结果（P1–P4、夜间收口队列、`round2_v1` 36 格确认、`round3_v1` T1–T4 机制审计），产出完整中文学术论文 Markdown、XeLaTeX 源码与 11 页无溢出排版 PDF，以及 6 张由归档 JSON/CSV 直接生成的 300 DPI 论文主图（共 1.8 MB）。
