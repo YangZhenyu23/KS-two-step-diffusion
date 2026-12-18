@@ -1,0 +1,22 @@
+datasets:
+  - name: "原 10 万粒子验证"
+    path: results/fullscale/verification_v1
+    fields:
+      mode: "plus 正向5种子，matched 正向3种子，zero 正向模型直接反向，refit 只重拟合矩，adapt 反向重训"
+      arm: "MF 原生成器。B_L 直接回归质心和半径。A_L 只替换轴向为解析自由扩散项及残差。L 是训练标签步数。free_control 的 raw 是无相互作用。"
+      level: "参考时间步数。metric=particle 为精确 5000 对 5000 的经验 W2。hist16 为另一个指标。"
+  - name: "切向响应开发研究"
+    path: results/fullscale/response_validation_v1
+    fields:
+      g: "作用力系数 chi/(16 pi)，正号远场外推，负号远场内聚，短程符号相反"
+      qcross: "不同初态与布朗路径，16 方向投影距离"
+  - name: "随机批力投影"
+    path: results/fullscale/force_projection
+    fields:
+      cell: "固定参数点，rep 对应新的初态和噪声。两个方向共用路径。"
+      method: "p8d8 是组大小8、加权阶8的轴对称投影。c7m32 是组大小32的白化三维七阶基。cubic32 是三次粒子网格。"
+      path: "同初始同噪声，按相同粒子编号算均方距离再开根。它给出经验 W2 上界。"
+      paired: "同路径的 32 方向一维 W2 加权均方根。cross 针对 rep 异或 1 的独立参考，两个交换方向合成一个统计单元。"
+      w2: "matching_v1 是整云同路最优匹配。bridge_v1 的 rows 为5000粒子独立噪声抽样，proxy 为替换参考的敏感性。"
+      relative: "1 减候选均值除以对照均值，正值表示误差更小。两个力方向分报。"
+      fine_path: "和同一布朗路径上最细全粒子参考的终点 RMS。path 用相同步数参考。"

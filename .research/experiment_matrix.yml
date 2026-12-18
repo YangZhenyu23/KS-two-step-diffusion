@@ -1,0 +1,15 @@
+# 2026-12-18 09:26 +08:00 最终完结快照。实时核验见 python -m scripts.ks_projection.status 与 check_locks
+experiments:
+  - {id: paired_revision_v1, status: completed, output: results/fullscale/paired_revision_v1/conditions.csv}
+  - {id: verification_v1, status: completed, output: results/fullscale/verification_v1/audit.json}
+  - {id: free_control, status: completed, output: results/fullscale/verification_v1/free_control/audit.json}
+  - {id: response_validation_v1, status: completed, output: results/fullscale/response_validation_v1/audit.json}
+  - {id: conditional_v1, status: completed, output: results/fullscale/force_projection/conditional_v1/done.json}
+  - {id: virial_v2, status: completed, output: results/fullscale/force_projection/virial_v2/done.json}
+  - {id: panel_v1, status: audited_extended, output: results/fullscale/force_projection/tables/panel_audit_extended.json}
+  - {id: bridge_v1, status: audited, output: results/fullscale/force_projection/tables/bridge_audit.json}
+  - {id: matching_v1, status: audited, output: results/fullscale/force_projection/tables/matching_audit.json}
+  - {id: refinement_v1, status: audited, output: results/fullscale/force_projection/tables/refinement_audit.json}
+  - {id: time_pilot, status: completed, output: results/fullscale/force_projection/time_pilot.csv}
+  - {id: timing_v1, status: completed, output: results/fullscale/force_projection/timing_v1/audit.json}
+  - {id: time_budget_v1, status: completed, output: results/fullscale/force_projection/time_budget_v1/audit.json}

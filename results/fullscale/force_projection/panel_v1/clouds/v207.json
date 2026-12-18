@@ -1,0 +1,25 @@
+{
+  "protocol": "98e0804a27613fde7d3e8b7fb9227f22dbb9223591a83c0e5f5734c067604bb6",
+  "initial": "a7588082c215d3177c5c3a967b47488077282f8229a259c4c8793c408a30e128",
+  "sha256": "3823bf43787fddeb20ba3bbfa9cf73e107ae2d6e2c35de7038cdf613cf461411",
+  "rows": [
+    {
+      "key": "v207_p1_32",
+      "steps": 32,
+      "g": 1,
+      "seconds": 11.263996800000314,
+      "imbalance": 1.5612511283791264e-17,
+      "noise": "6175f7b04165c367890303231eb928db2d7c2f00489f6be10934e116daae322b",
+      "cloud": "8bdff7591c2ff408dd6c3a385db22969284ba6c0c51022c9a94e046b3b851c91"
+    },
+    {
+      "key": "v207_m1_32",
+      "steps": 32,
+      "g": -1,
+      "seconds": 11.265250000000378,
+      "imbalance": 4.7704895589362195e-18,
+      "noise": "6175f7b04165c367890303231eb928db2d7c2f00489f6be10934e116daae322b",
+      "cloud": "a07fe23f1215e403070f7e294f73d40951c787871167adf38c21a092d6eb2b8d"
+    }
+  ]
+}

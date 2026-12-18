@@ -1,0 +1,15 @@
+{
+  "protocol": "d534feaff40f0a39ad9c00b7a073684687ad45aae90acfbd7bd0e292a8d1e3b5",
+  "report": "b1d5d88b97e45e23af3eaff041a18f1f482a6546f622776fbab182a6df48cde4",
+  "files": {
+    "detail.csv": "fa8e77fe7daecbc85a25836c14b4a77939053f86128c61a429d424bf5cd19bac",
+    "regional.csv": "d6352d63eb2122ba7de2113be41dfdba0ba8dabc2b57e76d61b978c01ade5e53",
+    "paired.csv": "790761743492c5d2633ba1bd002925534d5e8615df6c15fd26abec111c03f504",
+    "conditions.csv": "1a38eee2a589d201de2fa1f403d77352824966a831e7eb56a219c1419a397606"
+  },
+  "max_gap": 4.672998099586323e-13,
+  "max_mass": 2.220446049250313e-16,
+  "checks": 96,
+  "max_direct": 7.771561172376096e-16,
+  "solves": 960
+}

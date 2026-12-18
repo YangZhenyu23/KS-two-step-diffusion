@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-18T09:18:13+0800",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu129",
+  "cuda": "12.9",
+  "numpy": "2.2.5",
+  "quick": false,
+  "forced": false,
+  "script": "f6df89717ff3167543e242c38c158633cd5e35233e7641ffa0e9536f80c4bb29",
+  "files": {
+    "timing_spatial.csv": "0eb0b6b64a33e472d3fc91dac2adf09a2de77dc1e46a6ba18563ba8ed314a31c",
+    "timing_temporal.csv": "da95b231bd47bb5a58c6a060d863209c71823320cde9988fe5725869f385b651"
+  },
+  "spatial_rows": 270,
+  "temporal_rows": 308
+}

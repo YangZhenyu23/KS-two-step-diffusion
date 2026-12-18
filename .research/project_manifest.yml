@@ -1,0 +1,30 @@
+project_name: "KS two-step diffusion / JCP"
+research_area: "计算物理、随机相互作用粒子方法与数值误差"
+research_question: "剪切扩散与相互作用下，如何以较少的力计算逼近全粒子终态，并区分投影偏差、时间误差、抽样与校准收益？"
+current_stage: audited_handoff_to_gpt
+last_updated: "2026-12-18"
+primary_tools: ["PowerShell", ".venv-gpu/Scripts/python.exe", "PyTorch CUDA", "NumPy", "SciPy", "POT"]
+main_entrypoints:
+  - "HANDOFF.md"
+  - "docs/FORCE_PROJECTION_FRAMEWORK.md"
+  - "scripts/ks_projection/check_locks.py"
+  - "scripts/ks_projection/status.py"
+  - ".research/RESUME.md"
+data_sources:
+  - "results/fullscale/verification_v1"
+  - "results/fullscale/response_validation_v1"
+  - "results/fullscale/force_projection"
+model_components: ["MeanFlow 后校准", "随机批作用力投影", "孤立三次样条粒子网格法", "布朗桥剪切积分与高斯卷积核", "加性噪声 SRA1"]
+important_outputs:
+  - "docs/FORCE_PROJECTION_FRAMEWORK.md"
+  - "docs/FORCE_PROJECTION_PLAN.md"
+  - "results/fullscale/verification_v1/free_control/regional.csv"
+  - "results/fullscale/force_projection/conditional_v1/risk.csv"
+  - "results/fullscale/force_projection/virial_v2/expectations.csv"
+  - "results/fullscale/force_projection/tables/panel_audit_extended.json"
+  - "results/fullscale/force_projection/tables/matching_audit.json"
+  - "results/fullscale/force_projection/tables/bridge_audit.json"
+  - "results/fullscale/force_projection/tables/refinement_audit.json"
+  - "results/fullscale/force_projection/timing_v1/audit.json"
+  - "results/fullscale/force_projection/time_budget_v1/audit.json"
+paper_or_deliverable: "全部实验、审计、框架与证据索引已交付并同步 GitHub，移交 GPT 接续论文主线确认、制图及后续撰稿"

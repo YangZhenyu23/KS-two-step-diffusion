@@ -1,0 +1,23 @@
+{
+  "protocol": "d96de86bec7cdc22ae46692035612ad2839a692e72f9bda68889cde115f4755f",
+  "source": "355940d4dd3490972e56cf2ab8ee58244af2219d3a8ab2b17301a54607ab1629",
+  "script": "ae2f2d3497eb27a0a7ab7b92b5a60e8b9c343cc9f757c31fcc5321661fe08ef5",
+  "files": {
+    "matching_raw.csv": "a8f321264b5d658e9f179966554fe9ce67ff504ebd062467e815fa0be9110acd",
+    "matching_means.csv": "31b326d8f72cf4be886654158b595a603bb07bff52b943d576ef5faadc1ac43a",
+    "matching_contrasts.csv": "3b45e7d43c0ec03675ace21b8bc61c7d51be29b45068e155151867108151541e",
+    "matching_cells.csv": "4c6e11eb412c6e8173ca125b5e8fe7fd815980382584fe7729a573ea83d0d6e8"
+  },
+  "rows": 2160,
+  "points_checked": 149829120,
+  "reference_unit": "One whole equal-weight empirical measure per cloud. Signs paired. Position error and empirical W2 are distinct. Common path only, not a weak or independent-cloud error guarantee. Intervals resample paths within fixed cells.",
+  "reverse": "Reconstruct tight source potentials from stored column prices and assignment. Reprice all columns in the reverse direction plus dense calculation of six random columns per solve. Check original and reverse gaps on squared cost. No random support subsampling used to produce these transport scores.",
+  "max_dense_benchmark": 5.551115123125783e-17,
+  "max_gaps": {
+    "gap": 2.710505431213761e-19,
+    "max_defect": 1.734723475976807e-18,
+    "reverse_gap": 4.87890977618477e-19,
+    "reverse_defect": 3.469446951953614e-18,
+    "reverse_dense_check": 8.673617379884035e-19
+  }
+}

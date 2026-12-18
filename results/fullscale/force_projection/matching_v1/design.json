@@ -1,0 +1,43 @@
+{
+  "protocol": "98e0804a27613fde7d3e8b7fb9227f22dbb9223591a83c0e5f5734c067604bb6",
+  "scores": "9d14478fcb769ae4321a36bd5a03d061c6ed154b237cc8f31b1c9752becd7540",
+  "mesh": "779bda927867100e7bca05198db58c83a55e38a5c40995bfaa0b064cd4531c80",
+  "archived": "6d9898b3845935b07d0a8e0c22e6de1e22b75c591342b299ffb2d1ea20e2e577",
+  "archived_clouds": "99e481dddc356900a0691a6ac3e7645897a792fe7e75c46c4263ea2b8cd0575a",
+  "code": {
+    "adaptive": "78bfce2dcfcef5ede596ee863a9be9e44b6472680e9b6be492a7971e1cb47541",
+    "anchors": "a4bc6da666394c2da409bc3a6d8f28b6262ccbd49f381c35f7df62d64b25cfed",
+    "assignment": "dfcf8e2724c6bbc1fb9c4e0162816f3b27c12df1d960576174c37c55d01871aa",
+    "full_transport": "10c0578d2d2ef0c45fe22ef1bab91b250d32e8b14bd18105c77b496c057fbe41",
+    "bridge": "fb79ba0011d8422ed6bd6c1b1e62963a19e21b74b56ae83954de0f0d2a0ca31d"
+  },
+  "numpy": "2.2.5",
+  "scipy": "1.15.3",
+  "torch": "2.8.0+cu129",
+  "main": [
+    "p8d8",
+    "p32d8",
+    "rbm8",
+    "rbm128",
+    "rbm512",
+    "cubic32",
+    "cubic64",
+    "c5m32",
+    "c7m32"
+  ],
+  "fine": [
+    "p8d8",
+    "p32d8",
+    "rbm128",
+    "rbm512"
+  ],
+  "historical": [
+    "p8d8",
+    "rbm8",
+    "rbm125",
+    "cubic32",
+    "cubic64"
+  ],
+  "role": "Additional endpoint after locking the primary and before aggregate review. Finite empirical equal-mass W2 on whole clouds, same Brownian noise and initial. Primary panel: all main, both signs, all 8 replicates, matched 32. Matched fine subset on the nested levels. Original 100000 particle cases: all shared proxies. No sign pooling. New c5m32 and c7m32 are exploratory general 3D polynomial projections selected from a separate ten-case development pilot; no claim of blind selection or dominance over the existing locked primary. Full panel only.",
+  "pricing": "Sparse assignment, restricted dual by difference constraints, exact nearest column search in 4D per row, no approximation epsilon. Upper from permutation, lower from row minima and column dual. Absolute mean squared gap <= 1e-15 and largest reduced-cost defect <= 2e-13. Floating point, not interval arithmetic. Archive every permutation, dual and the precise predicted cloud for independent recalculation. No confidence intervals formed from particles."
+}

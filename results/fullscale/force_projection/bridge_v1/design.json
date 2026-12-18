@@ -1,0 +1,60 @@
+{
+  "archive": "64539e763e9d408f84398bd8f0c35f5f05ca3e568e3ca1e62bcebbb05731e592",
+  "coef": "9ee7b2c092cbd5193d31329bbccf9a8d9d04a25058be916a27a2fc45690936d1",
+  "minus": "c44abcff774ceb5f8f3f10ec28d82c334834faddae8d86c22799d61a55956c16",
+  "scored": "f381a7414dfe9ecbd7ba92f80c146697afbd585ce584b3c7ac9d603648b9460c",
+  "free_scores": "c22cb8b9b1442a4ee972b8d72851d5c4165e4c9d7891cadf5ac11d05317f5ab2",
+  "code": {
+    "bridge": "fb79ba0011d8422ed6bd6c1b1e62963a19e21b74b56ae83954de0f0d2a0ca31d",
+    "mesh": "fa3e5c94b61c85a1c8170cb886986c8f0f4e094748f57776c83d9433cf42893e",
+    "physics": "b9e4086b63fb8fddf14f90693d17ffab8f69d7edfc6c595b5748347b85a0ed5a",
+    "field": "c0e8d15d76e973538687988803a0e4d127e52362a0326e7d2f4dcdf68d2a4da2",
+    "fast": "28208273a1b5f278a30bf198c4414914fb9370d57a0bc493f837d794684a7316",
+    "controls": "db7adc57aed82d84bec8865bdd650dc88b6162fab98ec116fc921d547a242c26",
+    "panel": "34e2650542b1f5f6695b135405c6c84b4453693fd8cc24c2e6505dfebf81b6a7"
+  },
+  "previous": {
+    "jcp_verify_refs": "90d254d58741f357580a232d553836248875444ca5d62a1fbc97db9873c7a61e",
+    "jcp_verify_free": "15e554f6bce992bffb43dbcb437cd809f95c34e0df74bf7454bc131fde6569af",
+    "jcp_verify_scores": "a1d2c437e0f91de117042271a67a6b4e90903939cb48b4d5a821c8c2373966d1",
+    "jcp_response_timing": "3c6c79cded79e720ff2e7d76f3cfc87da85681fc1e1c4f15f4cc13abfd020346",
+    "jcp_paired_scores": "47aeb02f62c14c5d62da7fde36a90e814194b476a0546e488c857eebb501eae8",
+    "cloud_round4": "072f3475f1ea4a631eb0250b2321795f90d63c1320fe9cc06913e22e854cb141"
+  },
+  "cases": 24,
+  "N": 100000,
+  "signs": {
+    "plus": 1,
+    "minus": -1
+  },
+  "seeds": [
+    88,
+    89,
+    90
+  ],
+  "independent": [
+    "p8d8",
+    "p32d8",
+    "rbm8",
+    "rbm125",
+    "tangent",
+    "cubic32",
+    "cubic64",
+    "free"
+  ],
+  "shared": [
+    "p8d8",
+    "rbm8",
+    "rbm125",
+    "cubic32",
+    "cubic64"
+  ],
+  "status": "Retrospective transfer of fixed algorithms. All archived cases included. No re-training or estimation from these targets. This is not a fresh holdout.",
+  "prediction": "Independent Brownian draws on the same archived initial cloud, identical to archived free32 with seeds 19000000+100*i+s. Permutations use 51000000+100*i+s. Three replicates per initial cloud. Free32 stored at the archived float32 precision. New integrators retain float64. RBM125 is a near 128 comparator since 100000 is divisible by 125 and not by 128.",
+  "proxy": "Shared archived initial and Brownian path, in-place reference replacement without changing any predictions or calibration. One proxy per archived reference. Permutation seed 52000000+i. Comparisons use the same three draws per seed.",
+  "software": {
+    "torch": "2.8.0+cu129",
+    "numpy": "2.2.5",
+    "cuda": "12.9"
+  }
+}

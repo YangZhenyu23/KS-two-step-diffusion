@@ -1,0 +1,30 @@
+{
+  "design": "d32f938aece69f55793e28ede9188825961e631a8e5e8f047bd4c0ffae095347",
+  "code": "52bf4c8d5c569fc1c4cfe87a8eab720e3f6fb8b8dea6143cc6bef316c75a09b9",
+  "source": "4a8470e1a97697fc445d17a2cc5c851116a0e84cbdb04190f3a5d341d8b82078",
+  "files": {
+    "bridge_scores.csv": "85d21524da76c384717ba26268976b058869dbf63004d2aad8adac385e5c0a45",
+    "bridge_proxy.csv": "e535af23fc28bb28141456ab340887e245edee65cae9fc512095a7cc7278f5d3",
+    "bridge_checks.csv": "136916a1c017fe45326e5ac3e7ff7f0025db40b61dde8dc8ffc2616d15881a06",
+    "bridge_means.csv": "a7776f6e5d7f75f42da4fc3721d566f3219aa7830bf143281c5b9fb15b43bd90",
+    "bridge_cells.csv": "c6710daca78d4f8687230de14dfb7f04cb7b48d411d8a623fa829953296773ec",
+    "bridge_contrasts.csv": "5506feeea36629a980cec3a46fd3b5cccdc66e13258b3cb3b85d3b61de4606c5",
+    "bridge_replacement.csv": "74a0e2676ba53c714dc7fc0c69977fda5b58f4ba1cfe0d7fb6eebfd17ac2889c",
+    "bridge_ranks.csv": "f60a10d7421f68c7820de4aba0cefe0b232a196e0d7f69bae828570370f7f571",
+    "bridge_rank_cells.csv": "72e93b85bdf7ea3f7d6cbecd129790af6e0ab2a902db8f628bb95be86a14c41b"
+  },
+  "independent_rows": 12960,
+  "proxy_rows": 30240,
+  "n": 5000,
+  "direct_solves": 8040,
+  "maxima": {
+    "mass": 0.0,
+    "gap": 6.325495682801829e-13,
+    "slack": 1.6166867844447097e-10,
+    "objective": 8.049116928532385e-16,
+    "negative": 0.0,
+    "check": 8.548717289613705e-15
+  },
+  "uncertainty": "Average three 5000 draws and three generator seeds per archived path before comparing two paths per fixed parameter cell. No pseudo-replication from draws, seeds or particles. With only two physical paths per parameter, all intervals are descriptive. Draws reuse the same reference. XOR 'other' comparisons reuse the other reference in the cell and are reduced to one cluster per cell.",
+  "notes": "MF raw plus weights on positive sign, negative weights on negative sign. free4_MF is legacy naming for raw 4-step noninteracting. self is a resampled same reference, other refers to another independent realization. Proxy upper is the matched 5000-index RMS. Guaranteed means a cell's original margin strictly exceeds twice the mean upper bound with tolerance."
+}

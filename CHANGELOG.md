@@ -17,6 +17,12 @@
 
 ### 新增
 
+- **3D 剪切-扩散 KS 力投影、粒子-网格与布朗桥剪切积分全量实验归档、独立审计与 GPT 交接**（`HANDOFF.md`、`AGENTS.md`、`.research/`、`docs/{FORCE_PROJECTION_PLAN,FORCE_PROJECTION_FRAMEWORK}.md`、`docs/jcp/{ORIGINALITY_AUDIT,PAIRED_PHASES_RESULTS,PEER_REVIEW_CODEX,PEER_REVIEW_DEEPSEEK,POSITIONING_AFTER_PHASES,PUBLICATION_REVIEW,REVISION_EXPERIMENT_PLAN}.md`、`scripts/{ks_projection/,jcp_*.py,ks_fp64_force.py,independent_centroid_audit.py}`、`results/fullscale/{paired_revision_v1,response_validation_v1,verification_v1,force_projection}/`）：
+  - 归档历史复核、阴性对照 `free_control`（100k 粒子、3 种子：`free32` 0.1924/0.1915 优于 MeanFlow A4 0.2247/0.2256）、条件方差恒等式 `conditional_v1` 与球初态解析检验 `virial_v2`。
+  - 完成全部 4 组锁定大实验及独立 CPU 审计（54/54 锁定哈希通过 `check_locks.py`）：`panel_v1`（216 参考云、208 锁定 3D 评分 + 8 二维 `planar_addendum`、208 网格评分，480 条参考轨迹与 8,336 次层次边界检验最大违例 `0.0`，透明记录锁定 `field.general_geometry` 在 `z=0` 奇异缺陷）、`matching_v1`（2,160 条 65k/100k 整云精确 3D $W_2$ 反向 KD-tree 证书，最大反向对偶间隙 `4.88e-19`）、`bridge_v1`（8,040 次 5,000 粒子精确 POT，最大对偶间隙 `6.33e-13`）与 `refinement_v1`（52 工况 4,896 云，最大重算误差 `0.0`）。
+  - 在空载 RTX 4060 Laptop GPU 完成独占计时 `timing_v1/`（空间 270 行 + 时间 308 行）与 Q4 等步/等力调用/等 RNG 预算 + `HeatMesh` + 非高斯剪切反例研究 `time_budget_v1/`（2,880 + 160 行，参考相邻收敛 `8.77e-5`）。
+  - 交付完整证据索引与 JCP 论文框架（`docs/FORCE_PROJECTION_FRAMEWORK.md`）并更新交接入口 `HANDOFF.md` 移交 GPT 接续；未修改既有 `docs/jcp/manuscript.tex` 或任何锁定文件。
+
 - **Grok 独立审稿意见**（`docs/jcp/PEER_REVIEW_GROK.md`）：针对 `bf6063e` 的 23 页稿，建议大修后可再审。主要意见是 52.8% 不能写成基函数截断、引言不宜用 proving 概括吸引型子网格、\(B_{16}\) 与发现反转使用同一批高剪切点，以及摘要对 DeepParticle 的比较说重了。文首标明作者是本次对话中的 Grok，不是 Antigravity，也不作为主要参考。
 
 - **最新 JCP 稿的中文译本与给张智文教授的讲解稿**（`docs/jcp/manuscript.zh.md`、`docs/jcp/讲解-张智文.md`）：按 `bf6063e` 的 23 页英文稿翻译章节、公式和全部主结果，包括 \(B_{16}\) 恢复的 +7.74% 与吸引型外推的 15.17%、20.02%。讲解稿约 8–10 分钟，说明双参数矩校准、固定形状分解、16 步反转和多保真修复，并标明与 Two-Step Diffusion 预印本的边界。未改英文稿数值。

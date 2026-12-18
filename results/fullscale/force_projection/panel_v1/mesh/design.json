@@ -1,0 +1,18 @@
+{
+  "parent": "98e0804a27613fde7d3e8b7fb9227f22dbb9223591a83c0e5f5734c067604bb6",
+  "code": {
+    "mesh": "fa3e5c94b61c85a1c8170cb886986c8f0f4e094748f57776c83d9433cf42893e",
+    "metrics": "527b108ad0b433302918f2e779e5132d1de74dc6e7327126865af466e0589687",
+    "mesh_panel": "feca8df58e9218a9c9006b80242f3edf4187585e626a7930b5f40f79ab2de1fe"
+  },
+  "designs": [
+    "cic32",
+    "cic64",
+    "cubic16",
+    "cubic24",
+    "cubic32",
+    "cubic48",
+    "cubic64"
+  ],
+  "design": "Supplementary screen after development pilot. All 3D main paths, both signs, all seven comparisons. Three cubic grids on the 3D secondary panels. Per-step grid recentering, spacing from parameter envelope enlarged if needed. No periodic wraparound in occupied cells. Host/device times in this file are operational diagnostics only, not latency claims."
+}

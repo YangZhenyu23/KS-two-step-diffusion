@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-18T09:24:55+0800",
+  "quick": false,
+  "forced": false,
+  "n": 4096,
+  "ref_steps": 512,
+  "nongauss_ref_steps": 256,
+  "gauss_rows": 2880,
+  "nongauss_rows": 160,
+  "max_ref_adj_rms": 8.773343143560256e-05,
+  "code": {
+    "time_budget_study": "abcabdb6f9db5135afe49a39ded24b32734a1185219151ee7aae1a5ddaa50e9e",
+    "shear_step": "41535d43d9ce3030d6b441f1986ff72dc6c2220e4c99b0385a5c17025cb6b6fe",
+    "gaussian_force": "a56d9b628b333e2db0c0cc867f2a9810ae86753079035d7e27c7c1c707052063"
+  },
+  "files": {
+    "rows.csv": "07bbcf8cfe57f7f62f046311b83ee6fe7b07946db26743d27d62d7dca3f22da2",
+    "nongauss_rows.csv": "d437c41ae6195355afaa40f8b45791c04c558b3a9c5e26f276bf143cd9d32059",
+    "ref_checks.csv": "7ae6ee8cfae8031ebbb4e2a1a0ffbc1408e8aebcdf4714f051bbe11da587c996",
+    "summary_by_steps.csv": "988e064023ca18392f60d55e8b88254e2ba142aa255950ea91d25b939597ed86",
+    "summary_by_calls.csv": "485f4a96471c3674bdd5254e8670d1b638be9c43335cf7e32404a712a734b935",
+    "summary_by_rng.csv": "e4e42e98efa281afa0bf3f34462e8aed96590213e5b48403991e8f2dbfd6827e",
+    "nongauss_summary.csv": "0c2cce5df2ba7f86aaef6805819c583c712c63c8c0bffaaf05f6ec406b1bb37e"
+  },
+  "note": "Exploratory Q4 budget study on fresh seeds 7950xxxx/7960xxxx. Reports equal-step, equal-force-call, and equal-RNG-draw summaries separately by sign."
+}

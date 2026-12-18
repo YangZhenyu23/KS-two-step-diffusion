@@ -1,0 +1,6092 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "key": "v000",
+      "panel": "main",
+      "cell": 0,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701000,
+      "noise": 30702000,
+      "rbm": 30703000,
+      "bridge": 30704000,
+      "draw": 30710000
+    },
+    {
+      "key": "v001",
+      "panel": "main",
+      "cell": 0,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701001,
+      "noise": 30702001,
+      "rbm": 30703001,
+      "bridge": 30704010,
+      "draw": 30710001
+    },
+    {
+      "key": "v002",
+      "panel": "main",
+      "cell": 0,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701002,
+      "noise": 30702002,
+      "rbm": 30703002,
+      "bridge": 30704020,
+      "draw": 30710002
+    },
+    {
+      "key": "v003",
+      "panel": "main",
+      "cell": 0,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701003,
+      "noise": 30702003,
+      "rbm": 30703003,
+      "bridge": 30704030,
+      "draw": 30710003
+    },
+    {
+      "key": "v004",
+      "panel": "main",
+      "cell": 0,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701004,
+      "noise": 30702004,
+      "rbm": 30703004,
+      "bridge": 30704040,
+      "draw": 30710004
+    },
+    {
+      "key": "v005",
+      "panel": "main",
+      "cell": 0,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701005,
+      "noise": 30702005,
+      "rbm": 30703005,
+      "bridge": 30704050,
+      "draw": 30710005
+    },
+    {
+      "key": "v006",
+      "panel": "main",
+      "cell": 0,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701006,
+      "noise": 30702006,
+      "rbm": 30703006,
+      "bridge": 30704060,
+      "draw": 30710006
+    },
+    {
+      "key": "v007",
+      "panel": "main",
+      "cell": 0,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701007,
+      "noise": 30702007,
+      "rbm": 30703007,
+      "bridge": 30704070,
+      "draw": 30710007
+    },
+    {
+      "key": "v008",
+      "panel": "main",
+      "cell": 1,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701008,
+      "noise": 30702008,
+      "rbm": 30703008,
+      "bridge": 30704080,
+      "draw": 30710008
+    },
+    {
+      "key": "v009",
+      "panel": "main",
+      "cell": 1,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701009,
+      "noise": 30702009,
+      "rbm": 30703009,
+      "bridge": 30704090,
+      "draw": 30710009
+    },
+    {
+      "key": "v010",
+      "panel": "main",
+      "cell": 1,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701010,
+      "noise": 30702010,
+      "rbm": 30703010,
+      "bridge": 30704100,
+      "draw": 30710010
+    },
+    {
+      "key": "v011",
+      "panel": "main",
+      "cell": 1,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701011,
+      "noise": 30702011,
+      "rbm": 30703011,
+      "bridge": 30704110,
+      "draw": 30710011
+    },
+    {
+      "key": "v012",
+      "panel": "main",
+      "cell": 1,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701012,
+      "noise": 30702012,
+      "rbm": 30703012,
+      "bridge": 30704120,
+      "draw": 30710012
+    },
+    {
+      "key": "v013",
+      "panel": "main",
+      "cell": 1,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701013,
+      "noise": 30702013,
+      "rbm": 30703013,
+      "bridge": 30704130,
+      "draw": 30710013
+    },
+    {
+      "key": "v014",
+      "panel": "main",
+      "cell": 1,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701014,
+      "noise": 30702014,
+      "rbm": 30703014,
+      "bridge": 30704140,
+      "draw": 30710014
+    },
+    {
+      "key": "v015",
+      "panel": "main",
+      "cell": 1,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 2.72,
+      "initial": 30701015,
+      "noise": 30702015,
+      "rbm": 30703015,
+      "bridge": 30704150,
+      "draw": 30710015
+    },
+    {
+      "key": "v016",
+      "panel": "main",
+      "cell": 2,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701016,
+      "noise": 30702016,
+      "rbm": 30703016,
+      "bridge": 30704160,
+      "draw": 30710016
+    },
+    {
+      "key": "v017",
+      "panel": "main",
+      "cell": 2,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701017,
+      "noise": 30702017,
+      "rbm": 30703017,
+      "bridge": 30704170,
+      "draw": 30710017
+    },
+    {
+      "key": "v018",
+      "panel": "main",
+      "cell": 2,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701018,
+      "noise": 30702018,
+      "rbm": 30703018,
+      "bridge": 30704180,
+      "draw": 30710018
+    },
+    {
+      "key": "v019",
+      "panel": "main",
+      "cell": 2,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701019,
+      "noise": 30702019,
+      "rbm": 30703019,
+      "bridge": 30704190,
+      "draw": 30710019
+    },
+    {
+      "key": "v020",
+      "panel": "main",
+      "cell": 2,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701020,
+      "noise": 30702020,
+      "rbm": 30703020,
+      "bridge": 30704200,
+      "draw": 30710020
+    },
+    {
+      "key": "v021",
+      "panel": "main",
+      "cell": 2,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701021,
+      "noise": 30702021,
+      "rbm": 30703021,
+      "bridge": 30704210,
+      "draw": 30710021
+    },
+    {
+      "key": "v022",
+      "panel": "main",
+      "cell": 2,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701022,
+      "noise": 30702022,
+      "rbm": 30703022,
+      "bridge": 30704220,
+      "draw": 30710022
+    },
+    {
+      "key": "v023",
+      "panel": "main",
+      "cell": 2,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 6.6,
+      "initial": 30701023,
+      "noise": 30702023,
+      "rbm": 30703023,
+      "bridge": 30704230,
+      "draw": 30710023
+    },
+    {
+      "key": "v024",
+      "panel": "main",
+      "cell": 3,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701024,
+      "noise": 30702024,
+      "rbm": 30703024,
+      "bridge": 30704240,
+      "draw": 30710024
+    },
+    {
+      "key": "v025",
+      "panel": "main",
+      "cell": 3,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701025,
+      "noise": 30702025,
+      "rbm": 30703025,
+      "bridge": 30704250,
+      "draw": 30710025
+    },
+    {
+      "key": "v026",
+      "panel": "main",
+      "cell": 3,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701026,
+      "noise": 30702026,
+      "rbm": 30703026,
+      "bridge": 30704260,
+      "draw": 30710026
+    },
+    {
+      "key": "v027",
+      "panel": "main",
+      "cell": 3,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701027,
+      "noise": 30702027,
+      "rbm": 30703027,
+      "bridge": 30704270,
+      "draw": 30710027
+    },
+    {
+      "key": "v028",
+      "panel": "main",
+      "cell": 3,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701028,
+      "noise": 30702028,
+      "rbm": 30703028,
+      "bridge": 30704280,
+      "draw": 30710028
+    },
+    {
+      "key": "v029",
+      "panel": "main",
+      "cell": 3,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701029,
+      "noise": 30702029,
+      "rbm": 30703029,
+      "bridge": 30704290,
+      "draw": 30710029
+    },
+    {
+      "key": "v030",
+      "panel": "main",
+      "cell": 3,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701030,
+      "noise": 30702030,
+      "rbm": 30703030,
+      "bridge": 30704300,
+      "draw": 30710030
+    },
+    {
+      "key": "v031",
+      "panel": "main",
+      "cell": 3,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701031,
+      "noise": 30702031,
+      "rbm": 30703031,
+      "bridge": 30704310,
+      "draw": 30710031
+    },
+    {
+      "key": "v032",
+      "panel": "main",
+      "cell": 4,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701032,
+      "noise": 30702032,
+      "rbm": 30703032,
+      "bridge": 30704320,
+      "draw": 30710032
+    },
+    {
+      "key": "v033",
+      "panel": "main",
+      "cell": 4,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701033,
+      "noise": 30702033,
+      "rbm": 30703033,
+      "bridge": 30704330,
+      "draw": 30710033
+    },
+    {
+      "key": "v034",
+      "panel": "main",
+      "cell": 4,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701034,
+      "noise": 30702034,
+      "rbm": 30703034,
+      "bridge": 30704340,
+      "draw": 30710034
+    },
+    {
+      "key": "v035",
+      "panel": "main",
+      "cell": 4,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701035,
+      "noise": 30702035,
+      "rbm": 30703035,
+      "bridge": 30704350,
+      "draw": 30710035
+    },
+    {
+      "key": "v036",
+      "panel": "main",
+      "cell": 4,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701036,
+      "noise": 30702036,
+      "rbm": 30703036,
+      "bridge": 30704360,
+      "draw": 30710036
+    },
+    {
+      "key": "v037",
+      "panel": "main",
+      "cell": 4,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701037,
+      "noise": 30702037,
+      "rbm": 30703037,
+      "bridge": 30704370,
+      "draw": 30710037
+    },
+    {
+      "key": "v038",
+      "panel": "main",
+      "cell": 4,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701038,
+      "noise": 30702038,
+      "rbm": 30703038,
+      "bridge": 30704380,
+      "draw": 30710038
+    },
+    {
+      "key": "v039",
+      "panel": "main",
+      "cell": 4,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701039,
+      "noise": 30702039,
+      "rbm": 30703039,
+      "bridge": 30704390,
+      "draw": 30710039
+    },
+    {
+      "key": "v040",
+      "panel": "main",
+      "cell": 5,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701040,
+      "noise": 30702040,
+      "rbm": 30703040,
+      "bridge": 30704400,
+      "draw": 30710040
+    },
+    {
+      "key": "v041",
+      "panel": "main",
+      "cell": 5,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701041,
+      "noise": 30702041,
+      "rbm": 30703041,
+      "bridge": 30704410,
+      "draw": 30710041
+    },
+    {
+      "key": "v042",
+      "panel": "main",
+      "cell": 5,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701042,
+      "noise": 30702042,
+      "rbm": 30703042,
+      "bridge": 30704420,
+      "draw": 30710042
+    },
+    {
+      "key": "v043",
+      "panel": "main",
+      "cell": 5,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701043,
+      "noise": 30702043,
+      "rbm": 30703043,
+      "bridge": 30704430,
+      "draw": 30710043
+    },
+    {
+      "key": "v044",
+      "panel": "main",
+      "cell": 5,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701044,
+      "noise": 30702044,
+      "rbm": 30703044,
+      "bridge": 30704440,
+      "draw": 30710044
+    },
+    {
+      "key": "v045",
+      "panel": "main",
+      "cell": 5,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701045,
+      "noise": 30702045,
+      "rbm": 30703045,
+      "bridge": 30704450,
+      "draw": 30710045
+    },
+    {
+      "key": "v046",
+      "panel": "main",
+      "cell": 5,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701046,
+      "noise": 30702046,
+      "rbm": 30703046,
+      "bridge": 30704460,
+      "draw": 30710046
+    },
+    {
+      "key": "v047",
+      "panel": "main",
+      "cell": 5,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 2.72,
+      "initial": 30701047,
+      "noise": 30702047,
+      "rbm": 30703047,
+      "bridge": 30704470,
+      "draw": 30710047
+    },
+    {
+      "key": "v048",
+      "panel": "main",
+      "cell": 6,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701048,
+      "noise": 30702048,
+      "rbm": 30703048,
+      "bridge": 30704480,
+      "draw": 30710048
+    },
+    {
+      "key": "v049",
+      "panel": "main",
+      "cell": 6,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701049,
+      "noise": 30702049,
+      "rbm": 30703049,
+      "bridge": 30704490,
+      "draw": 30710049
+    },
+    {
+      "key": "v050",
+      "panel": "main",
+      "cell": 6,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701050,
+      "noise": 30702050,
+      "rbm": 30703050,
+      "bridge": 30704500,
+      "draw": 30710050
+    },
+    {
+      "key": "v051",
+      "panel": "main",
+      "cell": 6,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701051,
+      "noise": 30702051,
+      "rbm": 30703051,
+      "bridge": 30704510,
+      "draw": 30710051
+    },
+    {
+      "key": "v052",
+      "panel": "main",
+      "cell": 6,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701052,
+      "noise": 30702052,
+      "rbm": 30703052,
+      "bridge": 30704520,
+      "draw": 30710052
+    },
+    {
+      "key": "v053",
+      "panel": "main",
+      "cell": 6,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701053,
+      "noise": 30702053,
+      "rbm": 30703053,
+      "bridge": 30704530,
+      "draw": 30710053
+    },
+    {
+      "key": "v054",
+      "panel": "main",
+      "cell": 6,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701054,
+      "noise": 30702054,
+      "rbm": 30703054,
+      "bridge": 30704540,
+      "draw": 30710054
+    },
+    {
+      "key": "v055",
+      "panel": "main",
+      "cell": 6,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 6.6,
+      "initial": 30701055,
+      "noise": 30702055,
+      "rbm": 30703055,
+      "bridge": 30704550,
+      "draw": 30710055
+    },
+    {
+      "key": "v056",
+      "panel": "main",
+      "cell": 7,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701056,
+      "noise": 30702056,
+      "rbm": 30703056,
+      "bridge": 30704560,
+      "draw": 30710056
+    },
+    {
+      "key": "v057",
+      "panel": "main",
+      "cell": 7,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701057,
+      "noise": 30702057,
+      "rbm": 30703057,
+      "bridge": 30704570,
+      "draw": 30710057
+    },
+    {
+      "key": "v058",
+      "panel": "main",
+      "cell": 7,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701058,
+      "noise": 30702058,
+      "rbm": 30703058,
+      "bridge": 30704580,
+      "draw": 30710058
+    },
+    {
+      "key": "v059",
+      "panel": "main",
+      "cell": 7,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701059,
+      "noise": 30702059,
+      "rbm": 30703059,
+      "bridge": 30704590,
+      "draw": 30710059
+    },
+    {
+      "key": "v060",
+      "panel": "main",
+      "cell": 7,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701060,
+      "noise": 30702060,
+      "rbm": 30703060,
+      "bridge": 30704600,
+      "draw": 30710060
+    },
+    {
+      "key": "v061",
+      "panel": "main",
+      "cell": 7,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701061,
+      "noise": 30702061,
+      "rbm": 30703061,
+      "bridge": 30704610,
+      "draw": 30710061
+    },
+    {
+      "key": "v062",
+      "panel": "main",
+      "cell": 7,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701062,
+      "noise": 30702062,
+      "rbm": 30703062,
+      "bridge": 30704620,
+      "draw": 30710062
+    },
+    {
+      "key": "v063",
+      "panel": "main",
+      "cell": 7,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 14.7,
+      "initial": 30701063,
+      "noise": 30702063,
+      "rbm": 30703063,
+      "bridge": 30704630,
+      "draw": 30710063
+    },
+    {
+      "key": "v064",
+      "panel": "main",
+      "cell": 8,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701064,
+      "noise": 30702064,
+      "rbm": 30703064,
+      "bridge": 30704640,
+      "draw": 30710064
+    },
+    {
+      "key": "v065",
+      "panel": "main",
+      "cell": 8,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701065,
+      "noise": 30702065,
+      "rbm": 30703065,
+      "bridge": 30704650,
+      "draw": 30710065
+    },
+    {
+      "key": "v066",
+      "panel": "main",
+      "cell": 8,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701066,
+      "noise": 30702066,
+      "rbm": 30703066,
+      "bridge": 30704660,
+      "draw": 30710066
+    },
+    {
+      "key": "v067",
+      "panel": "main",
+      "cell": 8,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701067,
+      "noise": 30702067,
+      "rbm": 30703067,
+      "bridge": 30704670,
+      "draw": 30710067
+    },
+    {
+      "key": "v068",
+      "panel": "main",
+      "cell": 8,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701068,
+      "noise": 30702068,
+      "rbm": 30703068,
+      "bridge": 30704680,
+      "draw": 30710068
+    },
+    {
+      "key": "v069",
+      "panel": "main",
+      "cell": 8,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701069,
+      "noise": 30702069,
+      "rbm": 30703069,
+      "bridge": 30704690,
+      "draw": 30710069
+    },
+    {
+      "key": "v070",
+      "panel": "main",
+      "cell": 8,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701070,
+      "noise": 30702070,
+      "rbm": 30703070,
+      "bridge": 30704700,
+      "draw": 30710070
+    },
+    {
+      "key": "v071",
+      "panel": "main",
+      "cell": 8,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701071,
+      "noise": 30702071,
+      "rbm": 30703071,
+      "bridge": 30704710,
+      "draw": 30710071
+    },
+    {
+      "key": "v072",
+      "panel": "main",
+      "cell": 9,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701072,
+      "noise": 30702072,
+      "rbm": 30703072,
+      "bridge": 30704720,
+      "draw": 30710072
+    },
+    {
+      "key": "v073",
+      "panel": "main",
+      "cell": 9,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701073,
+      "noise": 30702073,
+      "rbm": 30703073,
+      "bridge": 30704730,
+      "draw": 30710073
+    },
+    {
+      "key": "v074",
+      "panel": "main",
+      "cell": 9,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701074,
+      "noise": 30702074,
+      "rbm": 30703074,
+      "bridge": 30704740,
+      "draw": 30710074
+    },
+    {
+      "key": "v075",
+      "panel": "main",
+      "cell": 9,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701075,
+      "noise": 30702075,
+      "rbm": 30703075,
+      "bridge": 30704750,
+      "draw": 30710075
+    },
+    {
+      "key": "v076",
+      "panel": "main",
+      "cell": 9,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701076,
+      "noise": 30702076,
+      "rbm": 30703076,
+      "bridge": 30704760,
+      "draw": 30710076
+    },
+    {
+      "key": "v077",
+      "panel": "main",
+      "cell": 9,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701077,
+      "noise": 30702077,
+      "rbm": 30703077,
+      "bridge": 30704770,
+      "draw": 30710077
+    },
+    {
+      "key": "v078",
+      "panel": "main",
+      "cell": 9,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701078,
+      "noise": 30702078,
+      "rbm": 30703078,
+      "bridge": 30704780,
+      "draw": 30710078
+    },
+    {
+      "key": "v079",
+      "panel": "main",
+      "cell": 9,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 2.72,
+      "initial": 30701079,
+      "noise": 30702079,
+      "rbm": 30703079,
+      "bridge": 30704790,
+      "draw": 30710079
+    },
+    {
+      "key": "v080",
+      "panel": "main",
+      "cell": 10,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701080,
+      "noise": 30702080,
+      "rbm": 30703080,
+      "bridge": 30704800,
+      "draw": 30710080
+    },
+    {
+      "key": "v081",
+      "panel": "main",
+      "cell": 10,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701081,
+      "noise": 30702081,
+      "rbm": 30703081,
+      "bridge": 30704810,
+      "draw": 30710081
+    },
+    {
+      "key": "v082",
+      "panel": "main",
+      "cell": 10,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701082,
+      "noise": 30702082,
+      "rbm": 30703082,
+      "bridge": 30704820,
+      "draw": 30710082
+    },
+    {
+      "key": "v083",
+      "panel": "main",
+      "cell": 10,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701083,
+      "noise": 30702083,
+      "rbm": 30703083,
+      "bridge": 30704830,
+      "draw": 30710083
+    },
+    {
+      "key": "v084",
+      "panel": "main",
+      "cell": 10,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701084,
+      "noise": 30702084,
+      "rbm": 30703084,
+      "bridge": 30704840,
+      "draw": 30710084
+    },
+    {
+      "key": "v085",
+      "panel": "main",
+      "cell": 10,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701085,
+      "noise": 30702085,
+      "rbm": 30703085,
+      "bridge": 30704850,
+      "draw": 30710085
+    },
+    {
+      "key": "v086",
+      "panel": "main",
+      "cell": 10,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701086,
+      "noise": 30702086,
+      "rbm": 30703086,
+      "bridge": 30704860,
+      "draw": 30710086
+    },
+    {
+      "key": "v087",
+      "panel": "main",
+      "cell": 10,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 6.6,
+      "initial": 30701087,
+      "noise": 30702087,
+      "rbm": 30703087,
+      "bridge": 30704870,
+      "draw": 30710087
+    },
+    {
+      "key": "v088",
+      "panel": "main",
+      "cell": 11,
+      "rep": 0,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701088,
+      "noise": 30702088,
+      "rbm": 30703088,
+      "bridge": 30704880,
+      "draw": 30710088
+    },
+    {
+      "key": "v089",
+      "panel": "main",
+      "cell": 11,
+      "rep": 1,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701089,
+      "noise": 30702089,
+      "rbm": 30703089,
+      "bridge": 30704890,
+      "draw": 30710089
+    },
+    {
+      "key": "v090",
+      "panel": "main",
+      "cell": 11,
+      "rep": 2,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701090,
+      "noise": 30702090,
+      "rbm": 30703090,
+      "bridge": 30704900,
+      "draw": 30710090
+    },
+    {
+      "key": "v091",
+      "panel": "main",
+      "cell": 11,
+      "rep": 3,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32,
+        64,
+        128
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701091,
+      "noise": 30702091,
+      "rbm": 30703091,
+      "bridge": 30704910,
+      "draw": 30710091
+    },
+    {
+      "key": "v092",
+      "panel": "main",
+      "cell": 11,
+      "rep": 4,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701092,
+      "noise": 30702092,
+      "rbm": 30703092,
+      "bridge": 30704920,
+      "draw": 30710092
+    },
+    {
+      "key": "v093",
+      "panel": "main",
+      "cell": 11,
+      "rep": 5,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701093,
+      "noise": 30702093,
+      "rbm": 30703093,
+      "bridge": 30704930,
+      "draw": 30710093
+    },
+    {
+      "key": "v094",
+      "panel": "main",
+      "cell": 11,
+      "rep": 6,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701094,
+      "noise": 30702094,
+      "rbm": 30703094,
+      "bridge": 30704940,
+      "draw": 30710094
+    },
+    {
+      "key": "v095",
+      "panel": "main",
+      "cell": 11,
+      "rep": 7,
+      "n": 65536,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701095,
+      "noise": 30702095,
+      "rbm": 30703095,
+      "bridge": 30704950,
+      "draw": 30710095
+    },
+    {
+      "key": "v096",
+      "panel": "size",
+      "cell": 4,
+      "rep": 0,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701096,
+      "noise": 30702096,
+      "rbm": 30703096,
+      "bridge": 30704960,
+      "draw": 30710096
+    },
+    {
+      "key": "v097",
+      "panel": "size",
+      "cell": 4,
+      "rep": 1,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701097,
+      "noise": 30702097,
+      "rbm": 30703097,
+      "bridge": 30704970,
+      "draw": 30710097
+    },
+    {
+      "key": "v098",
+      "panel": "size",
+      "cell": 4,
+      "rep": 2,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701098,
+      "noise": 30702098,
+      "rbm": 30703098,
+      "bridge": 30704980,
+      "draw": 30710098
+    },
+    {
+      "key": "v099",
+      "panel": "size",
+      "cell": 4,
+      "rep": 3,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701099,
+      "noise": 30702099,
+      "rbm": 30703099,
+      "bridge": 30704990,
+      "draw": 30710099
+    },
+    {
+      "key": "v100",
+      "panel": "size",
+      "cell": 11,
+      "rep": 0,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701100,
+      "noise": 30702100,
+      "rbm": 30703100,
+      "bridge": 30705000,
+      "draw": 30710100
+    },
+    {
+      "key": "v101",
+      "panel": "size",
+      "cell": 11,
+      "rep": 1,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701101,
+      "noise": 30702101,
+      "rbm": 30703101,
+      "bridge": 30705010,
+      "draw": 30710101
+    },
+    {
+      "key": "v102",
+      "panel": "size",
+      "cell": 11,
+      "rep": 2,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701102,
+      "noise": 30702102,
+      "rbm": 30703102,
+      "bridge": 30705020,
+      "draw": 30710102
+    },
+    {
+      "key": "v103",
+      "panel": "size",
+      "cell": 11,
+      "rep": 3,
+      "n": 4096,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701103,
+      "noise": 30702103,
+      "rbm": 30703103,
+      "bridge": 30705030,
+      "draw": 30710103
+    },
+    {
+      "key": "v104",
+      "panel": "size",
+      "cell": 4,
+      "rep": 0,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701104,
+      "noise": 30702104,
+      "rbm": 30703104,
+      "bridge": 30705040,
+      "draw": 30710104
+    },
+    {
+      "key": "v105",
+      "panel": "size",
+      "cell": 4,
+      "rep": 1,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701105,
+      "noise": 30702105,
+      "rbm": 30703105,
+      "bridge": 30705050,
+      "draw": 30710105
+    },
+    {
+      "key": "v106",
+      "panel": "size",
+      "cell": 4,
+      "rep": 2,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701106,
+      "noise": 30702106,
+      "rbm": 30703106,
+      "bridge": 30705060,
+      "draw": 30710106
+    },
+    {
+      "key": "v107",
+      "panel": "size",
+      "cell": 4,
+      "rep": 3,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701107,
+      "noise": 30702107,
+      "rbm": 30703107,
+      "bridge": 30705070,
+      "draw": 30710107
+    },
+    {
+      "key": "v108",
+      "panel": "size",
+      "cell": 11,
+      "rep": 0,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701108,
+      "noise": 30702108,
+      "rbm": 30703108,
+      "bridge": 30705080,
+      "draw": 30710108
+    },
+    {
+      "key": "v109",
+      "panel": "size",
+      "cell": 11,
+      "rep": 1,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701109,
+      "noise": 30702109,
+      "rbm": 30703109,
+      "bridge": 30705090,
+      "draw": 30710109
+    },
+    {
+      "key": "v110",
+      "panel": "size",
+      "cell": 11,
+      "rep": 2,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701110,
+      "noise": 30702110,
+      "rbm": 30703110,
+      "bridge": 30705100,
+      "draw": 30710110
+    },
+    {
+      "key": "v111",
+      "panel": "size",
+      "cell": 11,
+      "rep": 3,
+      "n": 16384,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701111,
+      "noise": 30702111,
+      "rbm": 30703111,
+      "bridge": 30705110,
+      "draw": 30710111
+    },
+    {
+      "key": "v112",
+      "panel": "size",
+      "cell": 4,
+      "rep": 0,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701112,
+      "noise": 30702112,
+      "rbm": 30703112,
+      "bridge": 30705120,
+      "draw": 30710112
+    },
+    {
+      "key": "v113",
+      "panel": "size",
+      "cell": 4,
+      "rep": 1,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701113,
+      "noise": 30702113,
+      "rbm": 30703113,
+      "bridge": 30705130,
+      "draw": 30710113
+    },
+    {
+      "key": "v114",
+      "panel": "size",
+      "cell": 4,
+      "rep": 2,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701114,
+      "noise": 30702114,
+      "rbm": 30703114,
+      "bridge": 30705140,
+      "draw": 30710114
+    },
+    {
+      "key": "v115",
+      "panel": "size",
+      "cell": 4,
+      "rep": 3,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701115,
+      "noise": 30702115,
+      "rbm": 30703115,
+      "bridge": 30705150,
+      "draw": 30710115
+    },
+    {
+      "key": "v116",
+      "panel": "size",
+      "cell": 11,
+      "rep": 0,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701116,
+      "noise": 30702116,
+      "rbm": 30703116,
+      "bridge": 30705160,
+      "draw": 30710116
+    },
+    {
+      "key": "v117",
+      "panel": "size",
+      "cell": 11,
+      "rep": 1,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701117,
+      "noise": 30702117,
+      "rbm": 30703117,
+      "bridge": 30705170,
+      "draw": 30710117
+    },
+    {
+      "key": "v118",
+      "panel": "size",
+      "cell": 11,
+      "rep": 2,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701118,
+      "noise": 30702118,
+      "rbm": 30703118,
+      "bridge": 30705180,
+      "draw": 30710118
+    },
+    {
+      "key": "v119",
+      "panel": "size",
+      "cell": 11,
+      "rep": 3,
+      "n": 131072,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701119,
+      "noise": 30702119,
+      "rbm": 30703119,
+      "bridge": 30705190,
+      "draw": 30710119
+    },
+    {
+      "key": "v120",
+      "panel": "double",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701120,
+      "noise": 30702120,
+      "rbm": 30703120,
+      "bridge": 30705200,
+      "draw": 30710120
+    },
+    {
+      "key": "v121",
+      "panel": "double",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701121,
+      "noise": 30702121,
+      "rbm": 30703121,
+      "bridge": 30705210,
+      "draw": 30710121
+    },
+    {
+      "key": "v122",
+      "panel": "double",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701122,
+      "noise": 30702122,
+      "rbm": 30703122,
+      "bridge": 30705220,
+      "draw": 30710122
+    },
+    {
+      "key": "v123",
+      "panel": "double",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701123,
+      "noise": 30702123,
+      "rbm": 30703123,
+      "bridge": 30705230,
+      "draw": 30710123
+    },
+    {
+      "key": "v124",
+      "panel": "narrow",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701124,
+      "noise": 30702124,
+      "rbm": 30703124,
+      "bridge": 30705240,
+      "draw": 30710124
+    },
+    {
+      "key": "v125",
+      "panel": "narrow",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701125,
+      "noise": 30702125,
+      "rbm": 30703125,
+      "bridge": 30705250,
+      "draw": 30710125
+    },
+    {
+      "key": "v126",
+      "panel": "narrow",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701126,
+      "noise": 30702126,
+      "rbm": 30703126,
+      "bridge": 30705260,
+      "draw": 30710126
+    },
+    {
+      "key": "v127",
+      "panel": "narrow",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701127,
+      "noise": 30702127,
+      "rbm": 30703127,
+      "bridge": 30705270,
+      "draw": 30710127
+    },
+    {
+      "key": "v128",
+      "panel": "broad",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701128,
+      "noise": 30702128,
+      "rbm": 30703128,
+      "bridge": 30705280,
+      "draw": 30710128
+    },
+    {
+      "key": "v129",
+      "panel": "broad",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701129,
+      "noise": 30702129,
+      "rbm": 30703129,
+      "bridge": 30705290,
+      "draw": 30710129
+    },
+    {
+      "key": "v130",
+      "panel": "broad",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701130,
+      "noise": 30702130,
+      "rbm": 30703130,
+      "bridge": 30705300,
+      "draw": 30710130
+    },
+    {
+      "key": "v131",
+      "panel": "broad",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701131,
+      "noise": 30702131,
+      "rbm": 30703131,
+      "bridge": 30705310,
+      "draw": 30710131
+    },
+    {
+      "key": "v132",
+      "panel": "long",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701132,
+      "noise": 30702132,
+      "rbm": 30703132,
+      "bridge": 30705320,
+      "draw": 30710132
+    },
+    {
+      "key": "v133",
+      "panel": "long",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701133,
+      "noise": 30702133,
+      "rbm": 30703133,
+      "bridge": 30705330,
+      "draw": 30710133
+    },
+    {
+      "key": "v134",
+      "panel": "long",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701134,
+      "noise": 30702134,
+      "rbm": 30703134,
+      "bridge": 30705340,
+      "draw": 30710134
+    },
+    {
+      "key": "v135",
+      "panel": "long",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701135,
+      "noise": 30702135,
+      "rbm": 30703135,
+      "bridge": 30705350,
+      "draw": 30710135
+    },
+    {
+      "key": "v136",
+      "panel": "gauss",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701136,
+      "noise": 30702136,
+      "rbm": 30703136,
+      "bridge": 30705360,
+      "draw": 30710136
+    },
+    {
+      "key": "v137",
+      "panel": "gauss",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701137,
+      "noise": 30702137,
+      "rbm": 30703137,
+      "bridge": 30705370,
+      "draw": 30710137
+    },
+    {
+      "key": "v138",
+      "panel": "gauss",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701138,
+      "noise": 30702138,
+      "rbm": 30703138,
+      "bridge": 30705380,
+      "draw": 30710138
+    },
+    {
+      "key": "v139",
+      "panel": "gauss",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701139,
+      "noise": 30702139,
+      "rbm": 30703139,
+      "bridge": 30705390,
+      "draw": 30710139
+    },
+    {
+      "key": "v140",
+      "panel": "lorentz",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701140,
+      "noise": 30702140,
+      "rbm": 30703140,
+      "bridge": 30705400,
+      "draw": 30710140
+    },
+    {
+      "key": "v141",
+      "panel": "lorentz",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701141,
+      "noise": 30702141,
+      "rbm": 30703141,
+      "bridge": 30705410,
+      "draw": 30710141
+    },
+    {
+      "key": "v142",
+      "panel": "lorentz",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701142,
+      "noise": 30702142,
+      "rbm": 30703142,
+      "bridge": 30705420,
+      "draw": 30710142
+    },
+    {
+      "key": "v143",
+      "panel": "lorentz",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701143,
+      "noise": 30702143,
+      "rbm": 30703143,
+      "bridge": 30705430,
+      "draw": 30710143
+    },
+    {
+      "key": "v144",
+      "panel": "plummer",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701144,
+      "noise": 30702144,
+      "rbm": 30703144,
+      "bridge": 30705440,
+      "draw": 30710144
+    },
+    {
+      "key": "v145",
+      "panel": "plummer",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701145,
+      "noise": 30702145,
+      "rbm": 30703145,
+      "bridge": 30705450,
+      "draw": 30710145
+    },
+    {
+      "key": "v146",
+      "panel": "plummer",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701146,
+      "noise": 30702146,
+      "rbm": 30703146,
+      "bridge": 30705460,
+      "draw": 30710146
+    },
+    {
+      "key": "v147",
+      "panel": "plummer",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701147,
+      "noise": 30702147,
+      "rbm": 30703147,
+      "bridge": 30705470,
+      "draw": 30710147
+    },
+    {
+      "key": "v148",
+      "panel": "planar",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701148,
+      "noise": 30702148,
+      "rbm": 30703148,
+      "bridge": 30705480,
+      "draw": 30710148
+    },
+    {
+      "key": "v149",
+      "panel": "planar",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701149,
+      "noise": 30702149,
+      "rbm": 30703149,
+      "bridge": 30705490,
+      "draw": 30710149
+    },
+    {
+      "key": "v150",
+      "panel": "planar",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701150,
+      "noise": 30702150,
+      "rbm": 30703150,
+      "bridge": 30705500,
+      "draw": 30710150
+    },
+    {
+      "key": "v151",
+      "panel": "planar",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701151,
+      "noise": 30702151,
+      "rbm": 30703151,
+      "bridge": 30705510,
+      "draw": 30710151
+    },
+    {
+      "key": "v152",
+      "panel": "broken",
+      "cell": 4,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701152,
+      "noise": 30702152,
+      "rbm": 30703152,
+      "bridge": 30705520,
+      "draw": 30710152
+    },
+    {
+      "key": "v153",
+      "panel": "broken",
+      "cell": 4,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701153,
+      "noise": 30702153,
+      "rbm": 30703153,
+      "bridge": 30705530,
+      "draw": 30710153
+    },
+    {
+      "key": "v154",
+      "panel": "broken",
+      "cell": 4,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701154,
+      "noise": 30702154,
+      "rbm": 30703154,
+      "bridge": 30705540,
+      "draw": 30710154
+    },
+    {
+      "key": "v155",
+      "panel": "broken",
+      "cell": 4,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 174.0,
+      "mu": 0.43,
+      "initial": 30701155,
+      "noise": 30702155,
+      "rbm": 30703155,
+      "bridge": 30705550,
+      "draw": 30710155
+    },
+    {
+      "key": "v156",
+      "panel": "double",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701156,
+      "noise": 30702156,
+      "rbm": 30703156,
+      "bridge": 30705560,
+      "draw": 30710156
+    },
+    {
+      "key": "v157",
+      "panel": "double",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701157,
+      "noise": 30702157,
+      "rbm": 30703157,
+      "bridge": 30705570,
+      "draw": 30710157
+    },
+    {
+      "key": "v158",
+      "panel": "double",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701158,
+      "noise": 30702158,
+      "rbm": 30703158,
+      "bridge": 30705580,
+      "draw": 30710158
+    },
+    {
+      "key": "v159",
+      "panel": "double",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        2,
+        -2
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701159,
+      "noise": 30702159,
+      "rbm": 30703159,
+      "bridge": 30705590,
+      "draw": 30710159
+    },
+    {
+      "key": "v160",
+      "panel": "narrow",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701160,
+      "noise": 30702160,
+      "rbm": 30703160,
+      "bridge": 30705600,
+      "draw": 30710160
+    },
+    {
+      "key": "v161",
+      "panel": "narrow",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701161,
+      "noise": 30702161,
+      "rbm": 30703161,
+      "bridge": 30705610,
+      "draw": 30710161
+    },
+    {
+      "key": "v162",
+      "panel": "narrow",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701162,
+      "noise": 30702162,
+      "rbm": 30703162,
+      "bridge": 30705620,
+      "draw": 30710162
+    },
+    {
+      "key": "v163",
+      "panel": "narrow",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.025,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701163,
+      "noise": 30702163,
+      "rbm": 30703163,
+      "bridge": 30705630,
+      "draw": 30710163
+    },
+    {
+      "key": "v164",
+      "panel": "broad",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701164,
+      "noise": 30702164,
+      "rbm": 30703164,
+      "bridge": 30705640,
+      "draw": 30710164
+    },
+    {
+      "key": "v165",
+      "panel": "broad",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701165,
+      "noise": 30702165,
+      "rbm": 30703165,
+      "bridge": 30705650,
+      "draw": 30710165
+    },
+    {
+      "key": "v166",
+      "panel": "broad",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701166,
+      "noise": 30702166,
+      "rbm": 30703166,
+      "bridge": 30705660,
+      "draw": 30710166
+    },
+    {
+      "key": "v167",
+      "panel": "broad",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.2,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701167,
+      "noise": 30702167,
+      "rbm": 30703167,
+      "bridge": 30705670,
+      "draw": 30710167
+    },
+    {
+      "key": "v168",
+      "panel": "long",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701168,
+      "noise": 30702168,
+      "rbm": 30703168,
+      "bridge": 30705680,
+      "draw": 30710168
+    },
+    {
+      "key": "v169",
+      "panel": "long",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701169,
+      "noise": 30702169,
+      "rbm": 30703169,
+      "bridge": 30705690,
+      "draw": 30710169
+    },
+    {
+      "key": "v170",
+      "panel": "long",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701170,
+      "noise": 30702170,
+      "rbm": 30703170,
+      "bridge": 30705700,
+      "draw": 30710170
+    },
+    {
+      "key": "v171",
+      "panel": "long",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 64,
+      "levels": [
+        64
+      ],
+      "T": 0.06,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701171,
+      "noise": 30702171,
+      "rbm": 30703171,
+      "bridge": 30705710,
+      "draw": 30710171
+    },
+    {
+      "key": "v172",
+      "panel": "gauss",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701172,
+      "noise": 30702172,
+      "rbm": 30703172,
+      "bridge": 30705720,
+      "draw": 30710172
+    },
+    {
+      "key": "v173",
+      "panel": "gauss",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701173,
+      "noise": 30702173,
+      "rbm": 30703173,
+      "bridge": 30705730,
+      "draw": 30710173
+    },
+    {
+      "key": "v174",
+      "panel": "gauss",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701174,
+      "noise": 30702174,
+      "rbm": 30703174,
+      "bridge": 30705740,
+      "draw": 30710174
+    },
+    {
+      "key": "v175",
+      "panel": "gauss",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701175,
+      "noise": 30702175,
+      "rbm": 30703175,
+      "bridge": 30705750,
+      "draw": 30710175
+    },
+    {
+      "key": "v176",
+      "panel": "lorentz",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701176,
+      "noise": 30702176,
+      "rbm": 30703176,
+      "bridge": 30705760,
+      "draw": 30710176
+    },
+    {
+      "key": "v177",
+      "panel": "lorentz",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701177,
+      "noise": 30702177,
+      "rbm": 30703177,
+      "bridge": 30705770,
+      "draw": 30710177
+    },
+    {
+      "key": "v178",
+      "panel": "lorentz",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701178,
+      "noise": 30702178,
+      "rbm": 30703178,
+      "bridge": 30705780,
+      "draw": 30710178
+    },
+    {
+      "key": "v179",
+      "panel": "lorentz",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701179,
+      "noise": 30702179,
+      "rbm": 30703179,
+      "bridge": 30705790,
+      "draw": 30710179
+    },
+    {
+      "key": "v180",
+      "panel": "plummer",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701180,
+      "noise": 30702180,
+      "rbm": 30703180,
+      "bridge": 30705800,
+      "draw": 30710180
+    },
+    {
+      "key": "v181",
+      "panel": "plummer",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701181,
+      "noise": 30702181,
+      "rbm": 30703181,
+      "bridge": 30705810,
+      "draw": 30710181
+    },
+    {
+      "key": "v182",
+      "panel": "plummer",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701182,
+      "noise": 30702182,
+      "rbm": 30703182,
+      "bridge": 30705820,
+      "draw": 30710182
+    },
+    {
+      "key": "v183",
+      "panel": "plummer",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701183,
+      "noise": 30702183,
+      "rbm": 30703183,
+      "bridge": 30705830,
+      "draw": 30710183
+    },
+    {
+      "key": "v184",
+      "panel": "planar",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701184,
+      "noise": 30702184,
+      "rbm": 30703184,
+      "bridge": 30705840,
+      "draw": 30710184
+    },
+    {
+      "key": "v185",
+      "panel": "planar",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701185,
+      "noise": 30702185,
+      "rbm": 30703185,
+      "bridge": 30705850,
+      "draw": 30710185
+    },
+    {
+      "key": "v186",
+      "panel": "planar",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701186,
+      "noise": 30702186,
+      "rbm": 30703186,
+      "bridge": 30705860,
+      "draw": 30710186
+    },
+    {
+      "key": "v187",
+      "panel": "planar",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 2,
+      "kernel": "log",
+      "delta": 0.1,
+      "profile": "gaussian",
+      "initial_law": "ball",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701187,
+      "noise": 30702187,
+      "rbm": 30703187,
+      "bridge": 30705870,
+      "draw": 30710187
+    },
+    {
+      "key": "v188",
+      "panel": "broken",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701188,
+      "noise": 30702188,
+      "rbm": 30703188,
+      "bridge": 30705880,
+      "draw": 30710188
+    },
+    {
+      "key": "v189",
+      "panel": "broken",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701189,
+      "noise": 30702189,
+      "rbm": 30703189,
+      "bridge": 30705890,
+      "draw": 30710189
+    },
+    {
+      "key": "v190",
+      "panel": "broken",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701190,
+      "noise": 30702190,
+      "rbm": 30703190,
+      "bridge": 30705900,
+      "draw": 30710190
+    },
+    {
+      "key": "v191",
+      "panel": "broken",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "ks",
+      "delta": 0.1,
+      "profile": "tilted",
+      "initial_law": "lobes",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701191,
+      "noise": 30702191,
+      "rbm": 30703191,
+      "bridge": 30705910,
+      "draw": 30710191
+    },
+    {
+      "key": "v192",
+      "panel": "external",
+      "cell": 0,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701192,
+      "noise": 30702192,
+      "rbm": 30703192,
+      "bridge": 30705920,
+      "draw": 30710192
+    },
+    {
+      "key": "v193",
+      "panel": "external",
+      "cell": 0,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701193,
+      "noise": 30702193,
+      "rbm": 30703193,
+      "bridge": 30705930,
+      "draw": 30710193
+    },
+    {
+      "key": "v194",
+      "panel": "external",
+      "cell": 0,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701194,
+      "noise": 30702194,
+      "rbm": 30703194,
+      "bridge": 30705940,
+      "draw": 30710194
+    },
+    {
+      "key": "v195",
+      "panel": "external",
+      "cell": 0,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701195,
+      "noise": 30702195,
+      "rbm": 30703195,
+      "bridge": 30705950,
+      "draw": 30710195
+    },
+    {
+      "key": "v196",
+      "panel": "external",
+      "cell": 0,
+      "rep": 4,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701196,
+      "noise": 30702196,
+      "rbm": 30703196,
+      "bridge": 30705960,
+      "draw": 30710196
+    },
+    {
+      "key": "v197",
+      "panel": "external",
+      "cell": 0,
+      "rep": 5,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 0.43,
+      "initial": 30701197,
+      "noise": 30702197,
+      "rbm": 30703197,
+      "bridge": 30705970,
+      "draw": 30710197
+    },
+    {
+      "key": "v198",
+      "panel": "external",
+      "cell": 3,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701198,
+      "noise": 30702198,
+      "rbm": 30703198,
+      "bridge": 30705980,
+      "draw": 30710198
+    },
+    {
+      "key": "v199",
+      "panel": "external",
+      "cell": 3,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701199,
+      "noise": 30702199,
+      "rbm": 30703199,
+      "bridge": 30705990,
+      "draw": 30710199
+    },
+    {
+      "key": "v200",
+      "panel": "external",
+      "cell": 3,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701200,
+      "noise": 30702200,
+      "rbm": 30703200,
+      "bridge": 30706000,
+      "draw": 30710200
+    },
+    {
+      "key": "v201",
+      "panel": "external",
+      "cell": 3,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701201,
+      "noise": 30702201,
+      "rbm": 30703201,
+      "bridge": 30706010,
+      "draw": 30710201
+    },
+    {
+      "key": "v202",
+      "panel": "external",
+      "cell": 3,
+      "rep": 4,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701202,
+      "noise": 30702202,
+      "rbm": 30703202,
+      "bridge": 30706020,
+      "draw": 30710202
+    },
+    {
+      "key": "v203",
+      "panel": "external",
+      "cell": 3,
+      "rep": 5,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 96.0,
+      "mu": 14.7,
+      "initial": 30701203,
+      "noise": 30702203,
+      "rbm": 30703203,
+      "bridge": 30706030,
+      "draw": 30710203
+    },
+    {
+      "key": "v204",
+      "panel": "external",
+      "cell": 8,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701204,
+      "noise": 30702204,
+      "rbm": 30703204,
+      "bridge": 30706040,
+      "draw": 30710204
+    },
+    {
+      "key": "v205",
+      "panel": "external",
+      "cell": 8,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701205,
+      "noise": 30702205,
+      "rbm": 30703205,
+      "bridge": 30706050,
+      "draw": 30710205
+    },
+    {
+      "key": "v206",
+      "panel": "external",
+      "cell": 8,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701206,
+      "noise": 30702206,
+      "rbm": 30703206,
+      "bridge": 30706060,
+      "draw": 30710206
+    },
+    {
+      "key": "v207",
+      "panel": "external",
+      "cell": 8,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701207,
+      "noise": 30702207,
+      "rbm": 30703207,
+      "bridge": 30706070,
+      "draw": 30710207
+    },
+    {
+      "key": "v208",
+      "panel": "external",
+      "cell": 8,
+      "rep": 4,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701208,
+      "noise": 30702208,
+      "rbm": 30703208,
+      "bridge": 30706080,
+      "draw": 30710208
+    },
+    {
+      "key": "v209",
+      "panel": "external",
+      "cell": 8,
+      "rep": 5,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 0.43,
+      "initial": 30701209,
+      "noise": 30702209,
+      "rbm": 30703209,
+      "bridge": 30706090,
+      "draw": 30710209
+    },
+    {
+      "key": "v210",
+      "panel": "external",
+      "cell": 11,
+      "rep": 0,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701210,
+      "noise": 30702210,
+      "rbm": 30703210,
+      "bridge": 30706100,
+      "draw": 30710210
+    },
+    {
+      "key": "v211",
+      "panel": "external",
+      "cell": 11,
+      "rep": 1,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701211,
+      "noise": 30702211,
+      "rbm": 30703211,
+      "bridge": 30706110,
+      "draw": 30710211
+    },
+    {
+      "key": "v212",
+      "panel": "external",
+      "cell": 11,
+      "rep": 2,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701212,
+      "noise": 30702212,
+      "rbm": 30703212,
+      "bridge": 30706120,
+      "draw": 30710212
+    },
+    {
+      "key": "v213",
+      "panel": "external",
+      "cell": 11,
+      "rep": 3,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701213,
+      "noise": 30702213,
+      "rbm": 30703213,
+      "bridge": 30706130,
+      "draw": 30710213
+    },
+    {
+      "key": "v214",
+      "panel": "external",
+      "cell": 11,
+      "rep": 4,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701214,
+      "noise": 30702214,
+      "rbm": 30703214,
+      "bridge": 30706140,
+      "draw": 30710214
+    },
+    {
+      "key": "v215",
+      "panel": "external",
+      "cell": 11,
+      "rep": 5,
+      "n": 32768,
+      "steps": 32,
+      "levels": [
+        32
+      ],
+      "T": 0.02,
+      "dim": 3,
+      "kernel": "plummer",
+      "delta": 0.1,
+      "profile": "lorentz",
+      "initial_law": "gauss",
+      "magnitudes": [
+        1,
+        -1
+      ],
+      "sigma": 228.0,
+      "mu": 14.7,
+      "initial": 30701215,
+      "noise": 30702215,
+      "rbm": 30703215,
+      "bridge": 30706150,
+      "draw": 30710215
+    }
+  ],
+  "code": {
+    "physics": "b9e4086b63fb8fddf14f90693d17ffab8f69d7edfc6c595b5748347b85a0ed5a",
+    "field": "c0e8d15d76e973538687988803a0e4d127e52362a0326e7d2f4dcdf68d2a4da2",
+    "fast": "28208273a1b5f278a30bf198c4414914fb9370d57a0bc493f837d794684a7316",
+    "panel": "34e2650542b1f5f6695b135405c6c84b4453693fd8cc24c2e6505dfebf81b6a7"
+  },
+  "old": "9ee7b2c092cbd5193d31329bbccf9a8d9d04a25058be916a27a2fc45690936d1",
+  "trained": "None. 8-cell response_validation_v1 is a development panel for this extension. No rows, labels or predictions from its held-out test are pooled with the new grid.",
+  "signs": "g multiplies K(z) = 4 z (r^2-delta^2)/(r(r^2+delta^2)^2), K(0)=0. Positive g is outward at large distances. For Plummer K=4 z/(r^2+delta^2)^1.5. Planar K=4 z/(r^2+delta^2) on an initial disk, z3 fixed to zero.",
+  "main": "32 steps, 12 parameter pairs x 8 paths, 65536 particles, 3D original KS, g=+1 and -1 separately. Primary comparison projection (m=8, total degree 8, scale 1, rank at most 50, empirical centering, no regularizer) vs RBM8 and RBM128. Same initial, Brownian increments, same time grid. Same partition as RBM8. Primary metric mean of per-run RMS terminal particle difference vs all-pairs on same path. Compare ratios of means, report wins per cell and nested dispersion. Do not use relative error vs a noisy reference from an independent path.",
+  "second": "Also paired and independent projected transport and axial errors, full-cloud centroid and radius, shape, diagnostics for statistical floor, latency grid. Other batch sizes, degree and scalar controls, particle mesh, and nearest competitors are supplementary. Report failures. No speed claims from force counts, use measured time. Scoring uses equal weights within each panel.",
+  "reference": "Nested Brownian bridges from 32 to 64 and to 128 at designated cells/paths. Compare both fixed coarse predictions against refined reference and matched-level predictions. Reference itself has finite time-step and N errors.",
+  "stress": "All non-main panels are secondary, separate estimands. Additional datasets will use their own seeds and labels. No adaptation, no training on this panel.",
+  "diagnostic": "The same model must report its failures on non-axisymmetric initial conditions and shear. An unrestricted spatial basis is a separate control.",
+  "rng": "default_rng PCG64 for initial and Brownian noise. torch CUDA seeded permutation per step using the same random stream for all batch sizes. Separate seeds for physical trajectories. Sign and time steps are paired and never counted as independent."
+}

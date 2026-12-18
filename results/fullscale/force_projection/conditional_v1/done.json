@@ -1,0 +1,10 @@
+{
+  "protocol": "015606e5cd73bdc71cea90ae898715becaa2e1bad5e19bcf9a36a81150d278f3",
+  "files": {
+    "risk.csv": "244f0686cd582d846edf71b236ca1bbc9730989eec3ecfe3cced11ba0c5bfcc4",
+    "check.csv": "7401e6b19c2e4fa334011ab72793bacd67952ac9f30b35af0967cbcd53ee8a39"
+  },
+  "n_rows": 1536,
+  "enum": "dcf018cae2da7c05cef6085d9762e840674c80417ac9bd00b76f076a5e2e3580",
+  "max_mc_z": 2.4033124490098356
+}

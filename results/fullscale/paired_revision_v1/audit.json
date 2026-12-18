@@ -1,0 +1,19 @@
+{
+  "protocol": "0e924e50f0b879637c6ed286a4ee1b3166cb24ab11b20e19a68e8f9669a4861e",
+  "files": {
+    "detail.csv": "225f138563eba769f14a8b37b5a450e9a6d7f1baa7e064865bbea1c9ff4c6445",
+    "regional.csv": "ad825e55922f9dfef74221d5eebf0d97d258557f03deffad7aa6c5e0fceb0cdb",
+    "paired.csv": "e52e348f9d4d5c3b86b77f2664ed6fbca4599aba6509354424ad79dc511ee65d",
+    "conditions.csv": "dad6bac97eca61902c43996617275d8be029dd6b66199d24a63db198a7892dcd",
+    "references.csv": "9e6d92ce4777987dd6e44a64a844513a21b9a94f03341939c032e4e03030e5af"
+  },
+  "rows": 7680,
+  "cases": 24,
+  "report_script": "23c154806bae0531e288c2e17a8eb119a4965c15584d0ed217a670819a3a392a",
+  "solves": 2688,
+  "max_gap": 4.354266947004248e-12,
+  "max_mass_error": 2.220446049250313e-16,
+  "max_direct_check": 3.913536161803677e-15,
+  "simulation_seconds": 9591.645622999982,
+  "scoring_seconds": 2767.672562800006
+}

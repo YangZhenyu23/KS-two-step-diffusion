@@ -1,0 +1,16 @@
+{
+  "protocol": "9ee7b2c092cbd5193d31329bbccf9a8d9d04a25058be916a27a2fc45690936d1",
+  "report_script": "cacb79cbb5b546ce0e9ef9a9c8415db1858ac12ceac0a48941190a05a247d30a",
+  "files": {
+    "detail.csv": "aa6271b107f662be5738f087cd2e8431b23283b120876582b28113d335fee3dd",
+    "regional.csv": "dc1e9df3ddf7455ab5261eeaba6d01e9e0a343c8c57ecb8f6d58cb121f6c4ccb",
+    "paired.csv": "d0a8f1dfb84a8862688d6b69243ef7a8ce3c79e08560539af3e3285346976d12",
+    "conditions.csv": "b7a98fa677fb975cb439da28fadd259b0161d62e630cdbff200bd8b748565dad",
+    "reuse.csv": "2dbdfc692eff53585532f99138217faf34796ab89b25f7a8fe199bfe366d9ed3",
+    "reuse_regional.csv": "b7aa9f6dff9ec739366954fdddb19a90ba7b484f7326e604f20f908d2aa8514d"
+  },
+  "n_ref": 176,
+  "seconds_ref": 2291.791845600077,
+  "n_scores": 1360,
+  "n_reuse": 240
+}

@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-18T08:55:19+0800",
+  "protocol": "98e0804a27613fde7d3e8b7fb9227f22dbb9223591a83c0e5f5734c067604bb6",
+  "reference_runs": 480,
+  "locked_3d_cases": 208,
+  "planar_addendum_cases": 8,
+  "locked_3d_score_rows": 6096,
+  "planar_addendum_score_rows": 176,
+  "mesh_rows": 2016,
+  "reconstructed_frozen_references": 48,
+  "bound_checks": 8336,
+  "max_violation": 0.0,
+  "max_transverse_imbalance": 1.9081958235744878e-16,
+  "upstream_defect_note": "Locked score.py crashed with AssertionError (NaN) on v148 (planar, dim=2) inside locked field.general_geometry because 3D Chebyshev basis evaluated at z==0 has zero and collinear columns, making Gram singular under reg=0 in torch.linalg.solve_ex. All 208 3D cases (including all 96 main + 24 size cases) were scored with untouched locked score.evaluate; the 8 planar cases were scored separately in planar_addendum/ with all 9 valid locked arms plus diagnostic cart3_2d. Zero locked files were altered.",
+  "metric": "Common index path and exact equal-mass measures must satisfy max(center/radius lower bound, axial, sqrt(dim)*paired) <= W2 <= path. The full matching certificate is checked separately.",
+  "files": {
+    "panel_raw.csv": "7533027f72a6bcf99311ba7364461ab92a01352fccdb4af350094b187dfb040f",
+    "panel_reference.csv": "408545abe0154f3f6ce26b85fd0a7b12c132968456033c0cd2182bcfc827cd7b",
+    "panel_means.csv": "ea7696dae90bcdec8d814eecfa77a4caf9c70884cc0a8ee35fb8567e89428068",
+    "panel_cells.csv": "a21c66742fba0c4585d4954e82f0a6c01d96bdbbd350feb63891916c68b3dbd0",
+    "panel_contrasts.csv": "99cf07f8ec829147159e76adfa03a2039ff58ea26396a7b3149b8b300ddfe269",
+    "panel_refinement.csv": "fd821b2669d9c3f9a432757cbd04a74446fcd6ab43be4924a26b2342a2505744",
+    "panel_paired_sign.csv": "9ccaf04ff07f7b7075ba5209b9785b467235d2c35139828f7605f99f024eab88"
+  },
+  "source": {
+    "refs": "3224ba20bdf97d69dbb866614076a16a6cce23e569e34b9a3ac7dca7ed8171fb",
+    "scores_3d": "22573312539c6fbe6ba816359b2307ed14507c64412ab8b14fdd7f1d722b21e0",
+    "planar_addendum": "e0fa504f5b9cf4f646a9ef5af113c6279534621a7c746835e9cbb026f5fd6e11",
+    "mesh": "5945e2d3d9b1f811ba254a4cec809798959756181a08df2a93825cadd6b0655d"
+  },
+  "code": {
+    "panel_audit_extended": "1e96528a0f80cdf690bbfd75207dda472c9c37d593483844b0c38d0221b6d49b",
+    "score_3d_remaining": "57693486b9feaf3a94a67a1162922e261798d1b939da425b9bb462fc335114de",
+    "panel_report": "588048322a3807dd151eac87f02e7b45fe1ec37c0a9363306577c02ec43bd70a",
+    "paired_statistics": "6d22df1e6308a2fd917947152dd383976a1e4d622d5c4e2bddbee8a7e6975e26"
+  },
+  "statistics": "Identical to locked panel_report.summarize: cell means with equal fixed design weights; benefit = control - projection; relative = 1 - ratio of means; 12000 stratified percentile bootstrap resamples within fixed cells."
+}

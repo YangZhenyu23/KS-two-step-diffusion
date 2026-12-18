@@ -1,0 +1,49 @@
+{
+  "protocol": "64539e763e9d408f84398bd8f0c35f5f05ca3e568e3ca1e62bcebbb05731e592",
+  "tests": [
+    {
+      "n": 4097,
+      "level": 32,
+      "sign": 1,
+      "max_diff": 0.0
+    },
+    {
+      "n": 4097,
+      "level": 32,
+      "sign": -1,
+      "max_diff": 0.0
+    },
+    {
+      "n": 100000,
+      "key": "p00_0",
+      "level": 4,
+      "sign": 1,
+      "max_diff": 0.0,
+      "n_different": 0
+    },
+    {
+      "n": 100000,
+      "key": "p00_0",
+      "level": 16,
+      "sign": 1,
+      "max_diff": 0.0,
+      "n_different": 0
+    },
+    {
+      "n": 100000,
+      "key": "p11_1",
+      "level": 4,
+      "sign": 1,
+      "max_diff": 0.0,
+      "n_different": 0
+    },
+    {
+      "n": 100000,
+      "key": "p11_1",
+      "level": 16,
+      "sign": 1,
+      "max_diff": 0.0,
+      "n_different": 0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "protocol": "98e0804a27613fde7d3e8b7fb9227f22dbb9223591a83c0e5f5734c067604bb6",
+  "tangent": "9ee7b2c092cbd5193d31329bbccf9a8d9d04a25058be916a27a2fc45690936d1",
+  "code": {
+    "controls": "db7adc57aed82d84bec8865bdd650dc88b6162fab98ec116fc921d547a242c26",
+    "metrics": "527b108ad0b433302918f2e779e5132d1de74dc6e7327126865af466e0589687",
+    "score": "4faf97e918e5668ba7fccb80e45defc985800a84a5b9236668727af9161b7e0e"
+  },
+  "extras": {
+    "jcp_response_timing.py": "3c6c79cded79e720ff2e7d76f3cfc87da85681fc1e1c4f15f4cc13abfd020346",
+    "jcp_response.py": "cff5b55c12fcb9941774acb12007d6a759dfd748e2449b1fc6c1ba9999969be5"
+  },
+  "main": [
+    "free",
+    "rbm8",
+    "rbm32",
+    "rbm128",
+    "rbm256",
+    "rbm512",
+    "p8d8",
+    "p8d4",
+    "p2d8",
+    "p32d8",
+    "cart3",
+    "cv8",
+    "scalar8",
+    "tangent"
+  ],
+  "secondary": [
+    "free",
+    "rbm8",
+    "rbm128",
+    "rbm512",
+    "p8d8",
+    "p8d4",
+    "p32d8",
+    "cart3",
+    "cv8",
+    "scalar8"
+  ],
+  "deep": [
+    "rbm8",
+    "rbm128",
+    "rbm512",
+    "p8d8",
+    "p32d8"
+  ],
+  "estimator": "projected trial field evaluated at current positions, centered within the current cloud. No reference input. p8d8 is the only primary candidate. Relative improvements use one minus ratio of means, not mean of ratios.",
+  "metrics": "Path is RMS of same-index differences, an upper bound for empirical W2. Paired projection quadrature and independent-cloud cross quadrature are RMS of one-dimensional sorted empirical W2 along 32 directions. Also exact axial W2, centroid, radius and tail quantile. Rep i vs i xor 1 for cross. Finite quadrature is not exact 3D W2. Matched levels plus frozen coarse on finer.",
+  "controls": "rbm8/32/128/256/512 are unbiased raw random batches. cv8 uses two independent probes per step for a linear pair control variate. scalar8 uses the same probes for a clipped scalar plug-in. Neither claims to reproduce a paper's full tuning or data-dependent guarantee. cart3 is a degree-three Cartesian polynomial control with centered basis. Tangent is the fixed four-step force response trained only on original positive labels."
+}

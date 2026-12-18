@@ -1,0 +1,25 @@
+{
+  "protocol": "3dfb1b959ac6832db3312a07990ed9a509f6412218ddabdcbd8841306072d848",
+  "cases_checked": 52,
+  "clouds_checked": 4896,
+  "raw_rows": 4896,
+  "diagnostic_rows": 384,
+  "bound_checks": 9792,
+  "max_metric_recompute_error": 0.0,
+  "max_adjacent_recompute_error": 0.0,
+  "max_bound_gap": 0.0,
+  "max_centroid_imbalance": 1.4210854715202004e-14,
+  "files": {
+    "refinement_raw.csv": "9488052c0bf18943b7c7f1ada76fd4c6bb7a05b6d4260f77254a1539a9e8ae97",
+    "refinement_diagnostics.csv": "bc19107732a12651ae758789293dc254772302b1c30c4d3412a5dd59f34e2cd6",
+    "refinement_means.csv": "d8fd0a8b17854cfcfa3e01a9d9c41ee8153ed03df09e1b687bdce3fe6daa8021",
+    "refinement_contrasts.csv": "9dd671b1410b22c77cc5a38b6ab0647d915a0cf6222487678fb38ecf9427e634",
+    "refinement_rates.csv": "adfcc0f39c93b9203a181c86585b6207c8452f8cdf50494d5fa7ed6d37057f78"
+  },
+  "source": "64a550059b8f68a7c536b14ea047b59b534a7025617f0efeb95bb1169018a414",
+  "code": {
+    "refinement_report": "2e2a46ba6ec0722b76d67d05f69493b7a21fec4647399fae6b913996eb601956",
+    "paired_statistics": "6d22df1e6308a2fd917947152dd383976a1e4d622d5c4e2bddbee8a7e6975e26"
+  },
+  "note": "Fixed-N coupled time refinement audit. Panels with different N, geometries, or step grids are never pooled. Signs g=+1 and g=-1 are reported separately. Literal full-force projections (a8full, c7full) have zero batch variance and serve as finite-rank bias diagnostics only."
+}

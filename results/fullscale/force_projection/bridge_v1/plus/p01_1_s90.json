@@ -1,0 +1,10 @@
+{
+  "design": "6d9898b3845935b07d0a8e0c22e6de1e22b75c591342b299ffb2d1ea20e2e577",
+  "source": "917b478083cc913ac1c72305025cc7252c4fbc38fb9fdeebaa0080c5feb76a87",
+  "initial": "057d89131470f7d13a1bcbf6c6f6abe59e74feb78e228d46b2a5cd79838967dd",
+  "noise": "6232fff9aeb3e021de04acad46faa55b36b0dfcd3c816b2b98b7d6ac5063b37f",
+  "sha256": "793abd1bfbd2ae09b5956dc6b5d228e57091eb7a50787055362b3da2ac039c6b",
+  "seconds": 2.8423791999998684,
+  "sign": "plus",
+  "seed": 90
+}

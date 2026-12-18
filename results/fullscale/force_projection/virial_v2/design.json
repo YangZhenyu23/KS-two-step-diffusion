@@ -1,0 +1,65 @@
+{
+  "code": "2c85f6f7054a6afdd2d920537c551fb9fd91ce180040efb0fd8770683608b23a",
+  "previous": "v1 stopped before Monte Carlo on the exact force check at delta=0, max abs discrepancy 1.29e-8. Refine inner partial shell to 2^-36, same tolerance, grid and seeds.",
+  "delta": [
+    0.4,
+    0.2,
+    0.1,
+    0.05,
+    0.025,
+    0.0125,
+    0.00625,
+    0.003125,
+    0.001,
+    0.0001,
+    1e-05,
+    0.0
+  ],
+  "comparisons": [
+    0.2,
+    0.1,
+    0.05,
+    0.025
+  ],
+  "orders": [
+    16,
+    32
+  ],
+  "mc": [
+    [
+      64,
+      8,
+      32768,
+      71100091
+    ],
+    [
+      256,
+      16,
+      8192,
+      71100092
+    ]
+  ],
+  "analytic": [
+    [
+      64,
+      8
+    ],
+    [
+      256,
+      16
+    ],
+    [
+      2048,
+      8
+    ],
+    [
+      65536,
+      8
+    ],
+    [
+      100000,
+      125
+    ]
+  ],
+  "design": "Initial cloud only. Unconditional mean of variances conditional on X. Two independent random partitions of each cloud give unbiased checks using half squared differences. Dilation is an orthogonal rank-one projection. No regularization-free claim on the full vector MSE or time propagation."
+}

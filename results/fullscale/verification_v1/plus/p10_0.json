@@ -1,0 +1,10 @@
+{
+  "protocol": "64539e763e9d408f84398bd8f0c35f5f05ca3e568e3ca1e62bcebbb05731e592",
+  "sha256": "2396ba4c5b12d920c08026f471abfa98ff17b8b9b3ce79c600c0eeaf28397b16",
+  "seconds": {
+    "ref8": 28.227721999995993,
+    "ref32": 112.55545169999823
+  },
+  "sign": "plus",
+  "key": "p10_0"
+}

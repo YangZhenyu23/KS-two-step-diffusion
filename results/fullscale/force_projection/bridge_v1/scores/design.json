@@ -1,0 +1,22 @@
+{
+  "parent": "6d9898b3845935b07d0a8e0c22e6de1e22b75c591342b299ffb2d1ea20e2e577",
+  "script": "4825423bb1149e611ce4baca9f18c8b2162cef651c23310911c1fe7258d12fe9",
+  "numpy": "2.2.5",
+  "pot": "0.9.7.post1",
+  "scipy": "1.15.3",
+  "draws": 3,
+  "M": 5000,
+  "arms": [
+    "MF",
+    "B4",
+    "A4",
+    "B16",
+    "A16",
+    "A4K32",
+    "A16K32"
+  ],
+  "primary": "Exact empirical W2 for 5000 particles drawn from each 100000 cloud. Independent noise, shared initial. All independent generators vs the same ref32. No angle, histogram, extrapolation or entropic regularization. Compare with archived 3-seed matched MF, B4, A4, B16 and A16. Analyze each sign and region separately with the parameter pair as unit. No inferential use of draw count.",
+  "scale": "Self uses reference indices a and b drawn separately without replacement within each sample. Other uses b from the other initial and Brownian realization of the same parameter cell. Neither is a lower bound or a bias correction.",
+  "sensitivity": "Replace ref32 by five approximations computed on identical initial, Brownian increments and reference indices. Use the frozen calibrated network clouds for plus/zero/refit/adapt, compute shape OT once per distinct raw shape per proxy. Direct check A16 for s88,d0. Check each shift against a same-index upper bound on empirical W2. No assumption that a proxy preserves rankings.",
+  "solver": "POT network simplex. All nonnegative plans, actual row and column sums, objective vs reported, primal-dual gap and all dual inequalities checked. Record absolute errors on the solved costs, including normalized costs. Finite arithmetic tolerances. Self, other, archived free32 and normalized scores re-use the exact same frozen draw indices."
+}

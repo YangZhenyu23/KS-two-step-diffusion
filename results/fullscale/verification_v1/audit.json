@@ -1,0 +1,26 @@
+{
+  "protocol": "64539e763e9d408f84398bd8f0c35f5f05ca3e568e3ca1e62bcebbb05731e592",
+  "files": {
+    "detail.csv": "b6bfee30bdd45f0adb2b365379feebf80eca28026b6972f438d05de593e4eb64",
+    "references.csv": "ba63757e8dbf386fc02e40d86d8facdc2bcf9582134c5a1c22a51307fb7ef551",
+    "exact.csv": "4c053ef6e1199561debd487d5b50edef3c774fe7c66404469196c7f567a73356",
+    "paths.csv": "98368b11ca1c7da7ab5fd58dd75239ee2f526cd6c26c3b727d3b4d4bdbe026e2",
+    "regional.csv": "c3b2c8bf6ba989fb82eb28ec04190101c447f23ab5f8e1a696c7336e438ee6c0",
+    "paired.csv": "abf02c441e22b8da1f37c7a79fceaf2d95903efba352cd094dd423f41827ce13",
+    "conditions.csv": "1caed8465369ce89447c410ab7214f7cfae9bca3145d52675c6ad07e26067c7e",
+    "transfer.csv": "192fc69b6a85708de19eadc8089a458798cf133cfae378fdb890caf26b37f958"
+  },
+  "report_script": "93a68d93a034ccd82a6648191650a2771551e50137844529383a41c2e0e02208",
+  "scores_version": "a1d2c437e0f91de117042271a67a6b4e90903939cb48b4d5a821c8c2373966d1",
+  "n_rows": 30240,
+  "paths": 48,
+  "max_direct": 5.329070518200751e-15,
+  "max_gap": 8.571532372769752e-12,
+  "max_mass": 2.220446049250313e-16,
+  "max_replay": 0.0,
+  "minus_B4_replay": 3.497899163235063e-07,
+  "solves": 9558,
+  "sim_seconds": 10979.027183400016,
+  "score_seconds": 5768.584870999999,
+  "n_checks": 216
+}

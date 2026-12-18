@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "code": {
+    "physics": "b9e4086b63fb8fddf14f90693d17ffab8f69d7edfc6c595b5748347b85a0ed5a",
+    "fast": "28208273a1b5f278a30bf198c4414914fb9370d57a0bc493f837d794684a7316",
+    "risk": "23ca20047ae9e2d8c4e2ea4b463eb2588ec35438bb3967e488a54ffa260b7cf8"
+  },
+  "sizes": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "reps": 8,
+  "degrees": [
+    4,
+    8
+  ],
+  "states": [
+    "initial",
+    "shear"
+  ],
+  "batches": [
+    2,
+    8,
+    32,
+    128
+  ],
+  "delta": [
+    0.2,
+    0.1,
+    0.05,
+    0.025,
+    0.0125
+  ],
+  "kernel": "ks",
+  "goal": "Exact conditional variance vs rank, cutoff, and N. Projection on current state, fixed degree, independently simulated initial samples and free shear states. Delta panel uses the same cloud at all values. Reps for the variance formula check are independent random partitions."
+}

@@ -1,0 +1,43 @@
+{
+  "protocol": "98e0804a27613fde7d3e8b7fb9227f22dbb9223591a83c0e5f5734c067604bb6",
+  "initial": "0da569c1d281e7406af72448bd385100a9a476f55f107df28386984d33f522d7",
+  "sha256": "3350ff51f5cd5573ae9a51287b6d44640a429b453b4737ed6b1c89945b0a945d",
+  "rows": [
+    {
+      "key": "v083_p1_32",
+      "steps": 32,
+      "g": 1,
+      "seconds": 49.30864809999912,
+      "imbalance": 2.949029909160572e-17,
+      "noise": "953e5bbe173a059c3107b1503f45449370383d04109f47fd789a976b841923d1",
+      "cloud": "ab561137875ce28ba80ae33677f955944b8535ff088f1fd0366b1db1ae6db1f9"
+    },
+    {
+      "key": "v083_m1_32",
+      "steps": 32,
+      "g": -1,
+      "seconds": 49.34964310000214,
+      "imbalance": 1.5612511283791264e-17,
+      "noise": "953e5bbe173a059c3107b1503f45449370383d04109f47fd789a976b841923d1",
+      "cloud": "0eb926a82bcaa2cec9d1faed6fb0dd94bade892ffc0ccedbca07f945220f1e6c"
+    },
+    {
+      "key": "v083_p1_64",
+      "steps": 64,
+      "g": 1,
+      "seconds": 98.693274199999,
+      "imbalance": 3.0357660829594124e-17,
+      "noise": "d79c79d5cb230d74961ed044fdca7b9ef4cadc893f65bfee3f69fe527ec72778",
+      "cloud": "9e377d2d9d32e236f97065e8dbcb71630b88d240e9767e070ac72685e4e7b8d3"
+    },
+    {
+      "key": "v083_m1_64",
+      "steps": 64,
+      "g": -1,
+      "seconds": 98.6995917000022,
+      "imbalance": 3.0357660829594124e-17,
+      "noise": "d79c79d5cb230d74961ed044fdca7b9ef4cadc893f65bfee3f69fe527ec72778",
+      "cloud": "cbf0db472817275086aca6ff129b3e89dc86c49d742b30535206dd1ddcbc3c6a"
+    }
+  ]
+}

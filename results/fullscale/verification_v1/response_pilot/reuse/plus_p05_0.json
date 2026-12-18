@@ -1,0 +1,87 @@
+{
+  "version": "6529e5713618513b7c64bf6759c7acb112973762e7bd819f18151bd4419628f9",
+  "source": [
+    "f9154131db30fa151db80fc6fb6d319916310365cb7c3290548b7df32f790702",
+    "0492dc3bfc949b1227c22138281dcd3ace27abf902565feeb17b24591cbe5304"
+  ],
+  "models": "94544bba08790f83e90b2b5ac6d1aae82944cfb879a598b3cf928252c0f083a3",
+  "protocol": "64539e763e9d408f84398bd8f0c35f5f05ca3e568e3ca1e62bcebbb05731e592",
+  "rows": [
+    {
+      "key": "p05_0",
+      "sigma": 173,
+      "mu": 13.6,
+      "region": "joint",
+      "rep": 0,
+      "deep": false,
+      "sign": "plus",
+      "name": "reference",
+      "dx": 0.0,
+      "path": 0.0,
+      "qcross": 0.008686771205706705,
+      "xcross": 0.007008287530157836,
+      "xpaired": 0.0
+    },
+    {
+      "key": "p05_0",
+      "sigma": 173,
+      "mu": 13.6,
+      "region": "joint",
+      "rep": 0,
+      "deep": false,
+      "sign": "plus",
+      "name": "free",
+      "dx": 0.021472796541324713,
+      "path": 0.03570550662214766,
+      "qcross": 0.02078711070301147,
+      "xcross": 0.02897582962710023,
+      "xpaired": 0.02494485775075519
+    },
+    {
+      "key": "p05_0",
+      "sigma": 173,
+      "mu": 13.6,
+      "region": "joint",
+      "rep": 0,
+      "deep": false,
+      "sign": "plus",
+      "name": "A4",
+      "dx": 0.0011440534800996323,
+      "path": 0.044989211051586056,
+      "qcross": 0.02331767448973185,
+      "xcross": 0.02932083348176084,
+      "xpaired": 0.02926561522282287
+    },
+    {
+      "key": "p05_0",
+      "sigma": 173,
+      "mu": 13.6,
+      "region": "joint",
+      "rep": 0,
+      "deep": false,
+      "sign": "plus",
+      "name": "coarse_response",
+      "dx": 0.003066205269183423,
+      "path": 0.009392833196960299,
+      "qcross": 0.0091686095998171,
+      "xcross": 0.00855750440423595,
+      "xpaired": 0.003190717742630862
+    },
+    {
+      "key": "p05_0",
+      "sigma": 173,
+      "mu": 13.6,
+      "region": "joint",
+      "rep": 0,
+      "deep": false,
+      "sign": "plus",
+      "name": "tangent",
+      "dx": -0.00022881513942250487,
+      "path": 0.002048343732282789,
+      "qcross": 0.008649909782640857,
+      "xcross": 0.006757816902643888,
+      "xpaired": 0.0010548847786213296
+    }
+  ],
+  "coarse_path": 0.0021538648335776987
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "64539e763e9d408f84398bd8f0c35f5f05ca3e568e3ca1e62bcebbb05731e592",
+  "version": "15e554f6bce992bffb43dbcb437cd809f95c34e0df74bf7454bc131fde6569af",
+  "scorer": "a1d2c437e0f91de117042271a67a6b4e90903939cb48b4d5a821c8c2373966d1",
+  "exploratory": true,
+  "steps": [
+    4,
+    32
+  ],
+  "arms": [
+    "MF",
+    "B4",
+    "A4",
+    "A4K32",
+    "B16",
+    "A16",
+    "A16K32"
+  ],
+  "seeds": [
+    88,
+    89,
+    90
+  ],
+  "reference": 32,
+  "design": "Use the same initial as MF. Independent chi=0 trajectories, seed 19000000+100*case_index+seed, increments summed from 32 to 4, no force. Same raw predictions across signs. Score three matched draws of 5000 at each cell and seed. MF here denotes raw free cloud. Other arms only use the sign-specific target moments computed for MF. Compare with matched plus or adapted minus on the SAME 3 seeds.",
+  "pot": "0.9.7.post1",
+  "numpy": "2.2.5"
+}

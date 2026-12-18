@@ -1,0 +1,61 @@
+{
+  "protocol": "98e0804a27613fde7d3e8b7fb9227f22dbb9223591a83c0e5f5734c067604bb6",
+  "initial": "f1a8aaca0c805bf486f05f864c5e4e8fbe6eace92d2582f8524f5bc120e6e727",
+  "sha256": "5bcd66dbddc3e4907b73d868c64281c03a268f1cab59eb0719c583a77b66899b",
+  "rows": [
+    {
+      "key": "v032_p1_32",
+      "steps": 32,
+      "g": 1,
+      "seconds": 105.91459489999943,
+      "imbalance": 2.3418766925686896e-17,
+      "noise": "ee925191ad72a6119a47f305ba4ec12f03dbc1199b85a97b9d4194e0f8060ee2",
+      "cloud": "5f19c048f5f800f9a70e979a3295cb58f201f077282a20b398a2c8879933248f"
+    },
+    {
+      "key": "v032_m1_32",
+      "steps": 32,
+      "g": -1,
+      "seconds": 85.6440461000002,
+      "imbalance": 6.071532165918825e-18,
+      "noise": "ee925191ad72a6119a47f305ba4ec12f03dbc1199b85a97b9d4194e0f8060ee2",
+      "cloud": "f062159d97215009a24c21d6c1dd13bd82491873f40de1071b719767ef247e82"
+    },
+    {
+      "key": "v032_p1_64",
+      "steps": 64,
+      "g": 1,
+      "seconds": 171.13293819999944,
+      "imbalance": 3.187554387107383e-17,
+      "noise": "dc4fe802dc6bc585347a5c430e414fad64ed3da11fbedba9e35cd6dc9bf235be",
+      "cloud": "fd5aae80585e74635c7827a2250c959c0bfa5b49a3a824b534b5871adae67d81"
+    },
+    {
+      "key": "v032_m1_64",
+      "steps": 64,
+      "g": -1,
+      "seconds": 170.5507181999992,
+      "imbalance": 2.7755575615628914e-17,
+      "noise": "dc4fe802dc6bc585347a5c430e414fad64ed3da11fbedba9e35cd6dc9bf235be",
+      "cloud": "f132ac535faa726a78c73f8a3d23c85b8202cc858210f02e03ca6c40bf6722b4"
+    },
+    {
+      "key": "v032_p1_128",
+      "steps": 128,
+      "g": 1,
+      "seconds": 342.80269879999923,
+      "imbalance": 3.252606517456513e-17,
+      "noise": "b5cdf81d485ab550d718b0e649bb986291f2b09bea7b9de97c6c02b271e72119",
+      "cloud": "696e7204f83d9d34b8d3ad23a655cb2959e7878d4c60333a78d4d32c7c662d38"
+    },
+    {
+      "key": "v032_m1_128",
+      "steps": 128,
+      "g": -1,
+      "seconds": 317.26951539999936,
+      "imbalance": 1.214306433183765e-17,
+      "noise": "b5cdf81d485ab550d718b0e649bb986291f2b09bea7b9de97c6c02b271e72119",
+      "cloud": "15fc83320d97afe959ecd50e7e3690dc1d4a8e2724afd3ca5706af0b9290d5a7"
+    }
+  ]
+}
